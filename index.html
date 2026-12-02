@@ -719,17 +719,18 @@ function render(){
   FrenchMedMCQA:`<g font-family="IBM Plex Mono" font-size="9" text-anchor="middle">${["A","B","C","D","E"].map((l,i)=>`<rect x="${4+i*12}" y="16" width="9" height="9" rx="2" fill="${i==1||i==3?"var(--c)":"none"}" stroke="var(--c)"/><text x="${8.5+i*12}" y="40" fill="currentColor">${l}</text>`).join("")}</g>`,
   "MedCalc-Bench":`<rect x="10" y="6" width="44" height="34" rx="5" fill="none" stroke="var(--c)"/><text x="32" y="28" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="var(--c)">= 27.4</text>`,
   Medbullets:`<g font-family="IBM Plex Mono" font-size="8" text-anchor="middle">${["A","B","C","D","E"].map((l,i)=>`<circle cx="${8+i*12}" cy="23" r="5" fill="${i==4?"var(--c)":"none"}" stroke="var(--c)"/>`).join("")}</g>`,
-  PubMedQA:`<g font-family="IBM Plex Mono" font-size="8" text-anchor="middle">${["yes","no","maybe"].map((l,i)=>`<rect x="${1+i*21}" y="16" width="${i==2?22:18}" height="13" rx="6" fill="${i==0?"var(--c)":"none"}" stroke="var(--c)"/><text x="${(i==2?12:10)+i*21}" y="25.5" fill="${i==0?"var(--paper)":"currentColor"}">${l}</text>`).join("")}</g>`,
+  PubMedQA:`<g font-family="IBM Plex Mono" font-size="8" text-anchor="middle">${["yes","no","maybe"].map((l,i)=>`<rect x="11" y="${3+i*14}" width="42" height="11" rx="5.5" fill="${i==0?"var(--c)":"none"}" stroke="var(--c)"/><text x="32" y="${11+i*14}" style="fill:${i==0?"var(--paper)":"var(--muted)"}">${l}</text>`).join("")}</g>`,
   EHRSQL:`<text x="4" y="20" font-family="IBM Plex Mono" font-size="9" fill="var(--c)">SELECT</text><text x="4" y="32" font-family="IBM Plex Mono" font-size="9" fill="currentColor">COUNT(*)</text><rect x="48" y="25" width="2" height="9" fill="var(--c)"/>`,
   MEDEC:`${[10,18,26,34].map((y,i)=>`<rect x="8" y="${y}" width="${i==2?40:48}" height="4" rx="2" fill="${i==2?"var(--ds)":"currentColor"}" opacity="${i==2?1:.35}"/>`).join("")}<circle cx="54" cy="28" r="5" fill="none" stroke="var(--ds)" stroke-width="1.5"/>`,
   RaceBias:`<line x1="32" y1="8" x2="32" y2="40" stroke="var(--c)"/><line x1="12" y1="14" x2="52" y2="14" stroke="var(--c)"/><path d="M6 26 L12 14 L18 26 Z M46 26 L52 14 L58 26 Z" fill="none" stroke="var(--c)"/><line x1="22" y1="40" x2="42" y2="40" stroke="var(--c)"/>`,
   MedHallu:`<rect x="4" y="8" width="26" height="16" rx="5" fill="none" stroke="currentColor" opacity=".5"/><rect x="32" y="22" width="28" height="16" rx="5" fill="none" stroke="var(--c)" stroke-dasharray="3 2"/><text x="46" y="33.5" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="var(--c)">?!</text>`};
  const strip=(j,dl)=>{const W=300,x0=6,x1=W-6,sx=v=>x0+v/100*(x1-x0),pts=M.filter(m=>m.s[j]!=null);
    const best=pts.reduce((a,b)=>b.s[j]>a.s[j]?b:a,pts[0]);
-   let s=`<svg viewBox="0 0 ${W} 46"><line x1="${x0}" x2="${x1}" y1="20" y2="20" stroke="var(--rule)" stroke-width="6" stroke-linecap="round"/>`;
-   pts.forEach((m,k)=>s+=`<circle class="dot" style="--dl:${dl+k*60}ms" cx="${sx(m.s[j])}" cy="20" r="${m===best?7:5}" fill="${col(m.w)}" stroke="var(--paper)" stroke-width="1.5"><title>${m.n}: ${m.s[j].toFixed(1)}</title></circle>`);
-   s+=`<text x="${x0}" y="42" fill="var(--muted)">0</text><text x="${x1}" y="42" text-anchor="end" fill="var(--muted)">100</text>`;
-   s+=`<text x="${Math.min(sx(best.s[j]),x1-60)}" y="42" text-anchor="middle" fill="var(--ink)">${best.n.split(" ")[0]} ${best.s[j].toFixed(1)}</text></svg>`;
+   let s=`<svg viewBox="0 0 ${W} 46"><line x1="${x0}" x2="${x1}" y1="24" y2="24" stroke="var(--rule)" stroke-width="6" stroke-linecap="round"/>`;
+   pts.forEach((m,k)=>s+=`<circle class="dot" style="--dl:${dl+k*60}ms" cx="${sx(m.s[j])}" cy="24" r="${m===best?7:5}" fill="${col(m.w)}" stroke="var(--paper)" stroke-width="1.5"><title>${m.n}: ${m.s[j].toFixed(1)}</title></circle>`);
+   s+=`<text x="${x0}" y="44" fill="var(--muted)">0</text><text x="${x1}" y="44" text-anchor="end" fill="var(--muted)">100</text>`;
+   const bx=sx(best.s[j]),anc=bx>W*.7?"end":bx<W*.3?"start":"middle",tx=anc==="end"?Math.min(bx+7,x1):anc==="start"?Math.max(bx-7,x0):bx;
+   s+=`<text x="${tx}" y="10" text-anchor="${anc}" fill="var(--ink)">${best.n} · ${best.s[j].toFixed(1)}</text></svg>`;
    return s+(pts.length<9?`<div class="chip" style="width:fit-content">${pts.length}/9 ${L==="en"?"models so far":"modèles pour l'instant"}</div>`:"")};
  document.getElementById("benches").innerHTML=BENCH.map(([n,d,lg,it,x],i)=>{const [w,h,sc]=x[L],dl=i*70;
    return `<div class="bench" style="--c:${DC[d]};--dl:${dl}ms"><div class="bhead"><div class="glyph" style="color:var(--muted)"><svg viewBox="0 0 64 46">${G[n]}</svg></div>
