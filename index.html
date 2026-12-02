@@ -661,8 +661,12 @@ function render(){
   done.forEach((m,k)=>{el(s,"rect",{x:p+k*170,y:H-14,width:10,height:10,rx:2,fill:pal[k]});el(s,"text",{x:p+k*170+16,y:H-5},m.n)});
   document.getElementById("c_helm").replaceChildren(s)}
 }
+// Contact address: assembled in the browser so address-harvesting robots reading the HTML do not find it.
+const MAIL="";
+document.getElementById("mail").textContent=MAIL;
+document.getElementById("mailto").href="mailto:"+MAIL+"?subject=Medical%20AI%20benchmark";
 document.getElementById("copy").onclick=()=>{const done=()=>{document.getElementById("copied").textContent=T[L].copied};
- try{navigator.clipboard.writeText("").then(done,()=>{const r=document.createRange();r.selectNodeContents(document.getElementById("mail"));const sel=getSelection();sel.removeAllRanges();sel.addRange(r)})}
+ try{navigator.clipboard.writeText(MAIL).then(done,()=>{const r=document.createRange();r.selectNodeContents(document.getElementById("mail"));const sel=getSelection();sel.removeAllRanges();sel.addRange(r)})}
  catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById("mail"));const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}};
 document.getElementById("b-en").onclick=()=>{L="en";render()};
 document.getElementById("b-fr").onclick=()=>{L="fr";render()};
