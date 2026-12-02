@@ -343,7 +343,7 @@ table.about tr.tot td{font-weight:500;border-top:2px solid var(--rule)}
 
 <section data-tab="tests"><h2 data-i="t_bench"></h2><div class="legend"><span><i style="background:var(--dk)"></i><span data-i="lk"></span></span><span><i style="background:var(--dt)"></i><span data-i="lt"></span></span><span><i style="background:var(--ds)"></i><span data-i="ls"></span></span><span><i style="background:var(--local);border-radius:50%"></i>local</span><span><i style="background:var(--cloud);border-radius:50%"></i>cloud</span></div><p class="note" data-i="n_bench"></p><div class="benches" id="benches"></div></section>
 
-<section data-tab="about"><h2 data-i="t_about"></h2><p class="note" data-i="n_about"></p>
+<section data-tab="about"><h2 data-i="t_about"></h2>
   <div class="benches" id="about"></div>
   <div class="minis" id="estim"></div></section>
 
@@ -421,7 +421,6 @@ const T={en:{
  t_lang:"English vs French",n_lang:"MedQA (English) vs FrenchMedMCQA exact match (French, 1–5 correct answers among 5, much harder to get fully right). Below the dashed line: relatively weaker in French.",
  t_helm:"MedHELM profiles",n_helm:"The seven automatic MedHELM tasks for the models that have completed them.",
  t_about:"About this benchmark",
- n_about:"Designed and run by Jean-Emmanuel Bibault, MD, PhD. Run since 30 November 2026 on three machines at home: a Windows PC with an RTX 4070 SUPER (12 GB) running every local model, a laptop with a GTX 1060 playing the simulated patient, and a MacBook Air orchestrating. Cloud models were called through their own subscriptions or API.",
  n_about2:"Estimates. Compute time from the run logs. Tokens from items × typical prompt length (MedQA ≈ 250, FrenchMedMCQA ≈ 200, MedHELM ≈ 600 tokens) plus answers, reasoning tokens included for cloud models. Energy: PC under load ≈ 350 W (GPU ≈ 220 W + CPU and system), laptop ≈ 120 W; ≈ 25 kWh for the whole campaign, about €6 of electricity and ≈ 1.3 kg CO₂ on the French grid (≈ 50 g/kWh). Cloud providers do not publish per-request energy, so cloud energy is not counted (n/d).",
  t_nut:"Results in a nutshell",
  t_x:"Nine stories in one chart",n_x:"Each dot is a model. Pick a question on the left, or press ▶ for a guided tour: the dots move to their new place.",
@@ -481,7 +480,6 @@ fr:{
  t_lang:"Anglais vs français",n_lang:"MedQA (anglais) vs FrenchMedMCQA réponse exacte (français, 1 à 5 bonnes réponses sur 5, bien plus dur à réussir entièrement). Sous la diagonale : relativement moins bon en français.",
  t_helm:"Profils MedHELM",n_helm:"Les sept tâches automatiques de MedHELM pour les modèles qui les ont terminées.",
  t_about:"À propos de ce benchmark",
- n_about:"Conçu et mené par Jean-Emmanuel Bibault, MD, PhD. Exécuté depuis le 30 novembre 2026 sur trois machines à domicile : un PC Windows avec une RTX 4070 SUPER (12 Go) pour tous les modèles locaux, un portable avec une GTX 1060 qui joue le patient simulé, et un MacBook Air pour l'orchestration. Les modèles cloud ont été appelés via leurs propres abonnements ou API.",
  n_about2:"Estimations. Temps de calcul d'après les journaux. Tokens = items × longueur typique du prompt (MedQA ≈ 250, FrenchMedMCQA ≈ 200, MedHELM ≈ 600 tokens) plus les réponses, tokens de raisonnement compris pour les modèles cloud. Énergie : PC en charge ≈ 350 W (GPU ≈ 220 W + CPU et système), portable ≈ 120 W ; ≈ 25 kWh pour toute la campagne, soit environ 6 € d'électricité et ≈ 1,3 kg de CO₂ sur le réseau français (≈ 50 g/kWh). Les fournisseurs cloud ne publient pas l'énergie par requête : elle n'est pas comptée (n/d).",
  t_nut:"Les résultats en bref",
  t_x:"Neuf histoires en un graphique",n_x:"Chaque point est un modèle. Choisissez une question à gauche, ou ▶ pour une visite guidée : les points glissent vers leur nouvelle place.",
@@ -680,8 +678,8 @@ const XV=[
   tx:{en:"Every model sits below the dashed line: French costs points, and the smaller the model, the more it costs (Qwen3-4B drops from 61% to 26%).",fr:"Tous les modèles sont sous la ligne pointillée : le français coûte des points, d'autant plus que le modèle est petit (Qwen3-4B passe de 61 % à 26 %)."},
   n:{en:"FrenchMedMCQA exact match: 1–5 correct answers among 5, all must be found.",fr:"FrenchMedMCQA en réponse exacte : 1 à 5 bonnes réponses sur 5, toutes à trouver."}},
  {k:"size",t:{en:"Size vs knowledge",fr:"Taille et connaissances"},
-  x:{l:{en:"Memory at 4-bit (GB)",fr:"Mémoire en 4 bits (Go)"},f:m=>m.gb,d:[0,24],tk:[0,4,8,12,16,20,24]},y:{l:{en:"Exams EN + FR",fr:"Examens EN + FR"},f:m=>m.kq,d:[35,80],tk:[40,50,60,70,80]},hollow:1,vline:[12,{en:"12 GB card",fr:"carte 12 Go"}],
-  tx:{en:"Mixture-of-experts models (hollow) get more knowledge per gigabyte. Only Qwen3-4B fits entirely in the 12 GB graphics card.",fr:"Les modèles à mélange d'experts (creux) tirent plus de connaissances de chaque gigaoctet. Seul Qwen3-4B tient entièrement dans la carte graphique de 12 Go."},
+  x:{l:{en:"Memory at 4-bit (GB)",fr:"Mémoire en 4 bits (Go)"},f:m=>m.gb,d:[0,24],tk:[0,4,8,12,16,20,24]},y:{l:{en:"Exams EN + FR",fr:"Examens EN + FR"},f:m=>m.kq,d:[35,80],tk:[40,50,60,70,80]},hollow:1,
+  tx:{en:"Mixture-of-experts models (hollow) get more knowledge per gigabyte.",fr:"Les modèles à mélange d'experts (creux) tirent plus de connaissances de chaque gigaoctet."},
   n:{en:"Local models only. Exams EN + FR = mean of MedQA and FrenchMedMCQA.",fr:"Modèles locaux seulement. Examens EN + FR = moyenne de MedQA et FrenchMedMCQA."}},
  {k:"params",t:{en:"Parameters used per word",fr:"Paramètres utilisés par mot"},
   x:{l:{en:"Active parameters (billions, log scale)",fr:"Paramètres actifs (milliards, échelle log)"},f:m=>ACT[m.n],d:[2,80],log:1,tk:[2,4,8,16,32,64]},y:{l:{en:"Exams EN + FR",fr:"Examens EN + FR"},f:m=>m.kq,d:[35,100],tk:[40,60,80,100]},hollow:1,
@@ -699,12 +697,12 @@ const XV=[
  {k:"speed",t:{en:"Speed vs accuracy",fr:"Vitesse et justesse"},
   x:{l:{en:"Seconds per French exam question (log scale)",fr:"Secondes par question d'examen français (échelle log)"},f:m=>SPD[m.n],d:[0.1,6],log:1,tk:[0.1,0.25,0.5,1,2,4],fmt:v=>v<1?String(v).replace(".",L==="fr"?",":"."):v},
   y:{l:"FrenchMedMCQA (FR)",f:m=>SPD[m.n]!=null?m.s[1]:null,d:[20,75],tk:[20,40,60]},
-  tx:{en:"Reasoning is slow: gpt-oss takes 3× longer per question than Qwen3.6 for a lower score. Dense 24–27 B models spill out of the 12 GB card and are the slowest.",fr:"Le raisonnement est lent : gpt-oss met 3× plus de temps par question que Qwen3.6, pour un score plus bas. Les modèles denses de 24–27 B débordent de la carte de 12 Go et sont les plus lents."},
+  tx:{en:"Reasoning is slow: gpt-oss takes 3× longer per question than Qwen3.6 for a lower score.",fr:"Le raisonnement est lent : gpt-oss met 3× plus de temps par question que Qwen3.6, pour un score plus bas."},
   n:{en:"Measured on this PC (RTX 4070 SUPER, 12 GB), model alone, one run. Cloud times depend on the provider's load and are not comparable.",fr:"Mesuré sur ce PC (RTX 4070 SUPER, 12 Go), modèle seul, une passe. Les temps cloud dépendent de la charge du fournisseur et ne sont pas comparables."}},
  {k:"energy",t:{en:"Energy per correct answer",fr:"Énergie par bonne réponse"},
   x:{l:{en:"Wh per 100 correct French answers (log scale)",fr:"Wh pour 100 bonnes réponses en français (échelle log)"},f:wh,d:[3,120],log:1,tk:[4,8,16,32,64]},
   y:{l:{en:"Exams EN + FR",fr:"Examens EN + FR"},f:m=>wh(m)!=null?m.kq:null,d:[35,80],tk:[40,50,60,70,80]},
-  tx:{en:"Qwen3.6 gets 100 correct French answers for ≈ 7 Wh, about one minute of a microwave; MedGemma-27B needs ten times more.",fr:"Qwen3.6 donne 100 bonnes réponses en français pour ≈ 7 Wh, environ une minute de micro-ondes ; MedGemma-27B en demande dix fois plus."},
+  tx:{en:"Qwen3.6 gets 100 correct French answers for ≈ 7 Wh; MedGemma-27B needs ten times more.",fr:"Qwen3.6 donne 100 bonnes réponses en français pour ≈ 7 Wh ; MedGemma-27B en demande dix fois plus."},
   n:{en:"Estimate: measured time × 350 W (PC under load). Cloud energy is not published.",fr:"Estimation : temps mesuré × 350 W (PC en charge). L'énergie des modèles cloud n'est pas publiée."}},
  {k:"pairs",t:{en:"Medical vs general, side by side",fr:"Médical contre généraliste, côte à côte"},pairs:1,
   x:{l:{en:"Exams EN + FR",fr:"Examens EN + FR"},d:[35,85],tk:[40,50,60,70,80]},y:{l:"",d:[0,1],tk:[]},
