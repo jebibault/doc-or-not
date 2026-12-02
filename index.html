@@ -156,6 +156,31 @@ footer{display:none}
 .mini{background:var(--soft);border-radius:12px;padding:14px;display:grid;gap:6px;align-content:start}
 .mini b{font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c,var(--muted))}
 .mini p{margin:0;font-size:14px;line-height:1.55}
+.explorer .xwrap{display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:start}
+.xsteps{display:grid;gap:4px;counter-reset:x}
+.xsteps button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:baseline;padding:9px 12px;border-radius:10px;color:var(--muted);font:400 14px/1.3 var(--sans);transition:background .25s,color .25s}
+.xsteps button span{font:400 11px var(--mono);opacity:.7}
+.xsteps button b{font-weight:400}
+.xsteps button:hover{background:var(--soft);color:var(--ink)}
+.xsteps button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.xsteps button:focus-visible{outline:2px solid var(--cloud)}
+.xhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.xhead h3{font:300 24px/1.2 var(--sans);margin:0;animation:fadein .5s both}
+.xctl{display:flex;gap:6px;align-items:center;font:400 12px var(--mono);color:var(--muted)}
+.xctl button{all:unset;cursor:pointer;border:1px solid var(--rule);border-radius:999px;padding:4px 11px;color:var(--ink)}
+.xctl button:hover{background:var(--soft)}
+.xctl .xplay{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#xchart{margin-top:8px;outline:none}
+.xsvg{width:100%;height:auto;overflow:visible}
+.xsvg .axl{fill:var(--muted);font:400 11.5px var(--sans)}
+.xdot{transition:transform .9s cubic-bezier(.65,0,.25,1),opacity .5s,fill .5s}
+.xsvg [data-k="xlab"]{opacity:0;transition:opacity .4s}
+.xsvg [data-k="xlab"].show{opacity:1}
+.xsvg .fadein{animation:fadein .6s .35s both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.xtext{font:300 18px/1.5 var(--sans);margin:10px 0 4px;max-width:70ch;animation:fadein .6s both}
+@media (max-width:760px){.explorer .xwrap{grid-template-columns:1fr}.xsteps{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px;scrollbar-width:none}.xsteps button{white-space:nowrap;border:1px solid var(--rule)}}
+@media (prefers-reduced-motion:reduce){.xdot{transition:none}.xsvg .fadein,.xtext,.xhead h3{animation:none}}
 .next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
 .next .bench{gap:6px;border-style:dashed}
 .next .bench h3{font:400 16px/1.3 var(--sans);margin:0}
@@ -306,11 +331,12 @@ table.about tr.tot td{font-weight:500;border-top:2px solid var(--rule)}
   <div class="grid2" id="c_gm"></div>
   <div class="legend"><span><i style="background:var(--local)"></i><span data-i="gm_l1"></span></span><span><i style="background:var(--pend)"></i><span data-i="gm_l2"></span></span></div></section>
 
-<div class="grid2" data-tab="compare">
-<section><h2 data-i="t_size"></h2><p class="note" data-i="n_size"></p><div id="c_size"></div></section>
-<section><h2 data-i="t_lang"></h2><p class="note" data-i="n_lang"></p><div id="c_lang"></div>
-  <div class="legend"><span><i style="background:var(--local)"></i>local</span><span><i style="background:var(--cloud)"></i>cloud</span></div></section>
-</div>
+<section data-tab="compare" class="explorer"><h2 data-i="t_x"></h2><p class="note" data-i="n_x"></p>
+  <div class="xwrap"><div class="xsteps" id="xsteps" role="tablist"></div>
+  <div class="xmain"><div class="xhead"><h3 id="xtitle"></h3><div class="xctl"><button type="button" id="xprev" aria-label="Previous">←</button><span id="xcount"></span><button type="button" id="xnext" aria-label="Next">→</button><button type="button" id="xplay" class="xplay"></button></div></div>
+  <div id="xchart" tabindex="0"></div>
+  <div class="legend"><span><i style="background:var(--local)"></i>local</span><span><i style="background:var(--cloud)"></i>cloud</span><span><i style="background:var(--paper);border:2px solid var(--local)"></i><span data-i="x_moe"></span></span></div>
+  <p class="xtext" id="xtext"></p><p class="note" id="xnote"></p></div></div></section>
 
 <section data-tab="next" id="next-models"><h2 data-i="t_next"></h2><p class="note" data-i="n_next"></p><div class="qbar" id="qbar"></div><div class="next" id="next"></div>
   <h3 class="sub3" data-i="t_next_c"></h3><p class="note" data-i="n_next_c"></p><div class="next" id="nextc"></div></section>
@@ -398,6 +424,8 @@ const T={en:{
  n_about:"Designed and run by Jean-Emmanuel Bibault, MD, PhD. Run since 30 November 2026 on three machines at home: a Windows PC with an RTX 4070 SUPER (12 GB) running every local model, a laptop with a GTX 1060 playing the simulated patient, and a MacBook Air orchestrating. Cloud models were called through their own subscriptions or API.",
  n_about2:"Estimates. Compute time from the run logs. Tokens from items × typical prompt length (MedQA ≈ 250, FrenchMedMCQA ≈ 200, MedHELM ≈ 600 tokens) plus answers, reasoning tokens included for cloud models. Energy: PC under load ≈ 350 W (GPU ≈ 220 W + CPU and system), laptop ≈ 120 W; ≈ 25 kWh for the whole campaign, about €6 of electricity and ≈ 1.3 kg CO₂ on the French grid (≈ 50 g/kWh). Cloud providers do not publish per-request energy, so cloud energy is not counted (n/d).",
  t_nut:"Results in a nutshell",
+ t_x:"Nine stories in one chart",n_x:"Each dot is a model. Pick a question on the left, or press ▶ for a guided tour: the dots move to their new place.",
+ x_gen:"general",x_med:"medical",x_cal1:"Calibration curves are being computed",x_play:"▶ Tour",x_stop:"❚❚ Pause",x_moe:"mixture of experts (when shown)",
  t_next:"Coming next · 14 models being tested",
  n_next:"Each model runs alone on the same PC, on MedQA, FrenchMedMCQA and the seven MedHELM tasks, one after the other, while the next one downloads. Progress and arrival times are estimates from typical run times (Paris time) and can slip; results join the other tabs as each model finishes.",
  t_next_c:"Cloud",n_next_c:"Gemini models, under the same protocol as the other cloud models.",
@@ -456,6 +484,8 @@ fr:{
  n_about:"Conçu et mené par Jean-Emmanuel Bibault, MD, PhD. Exécuté depuis le 30 novembre 2026 sur trois machines à domicile : un PC Windows avec une RTX 4070 SUPER (12 Go) pour tous les modèles locaux, un portable avec une GTX 1060 qui joue le patient simulé, et un MacBook Air pour l'orchestration. Les modèles cloud ont été appelés via leurs propres abonnements ou API.",
  n_about2:"Estimations. Temps de calcul d'après les journaux. Tokens = items × longueur typique du prompt (MedQA ≈ 250, FrenchMedMCQA ≈ 200, MedHELM ≈ 600 tokens) plus les réponses, tokens de raisonnement compris pour les modèles cloud. Énergie : PC en charge ≈ 350 W (GPU ≈ 220 W + CPU et système), portable ≈ 120 W ; ≈ 25 kWh pour toute la campagne, soit environ 6 € d'électricité et ≈ 1,3 kg de CO₂ sur le réseau français (≈ 50 g/kWh). Les fournisseurs cloud ne publient pas l'énergie par requête : elle n'est pas comptée (n/d).",
  t_nut:"Les résultats en bref",
+ t_x:"Neuf histoires en un graphique",n_x:"Chaque point est un modèle. Choisissez une question à gauche, ou ▶ pour une visite guidée : les points glissent vers leur nouvelle place.",
+ x_gen:"généraliste",x_med:"médical",x_cal1:"Les courbes de calibration sont en cours de calcul",x_play:"▶ Visite",x_stop:"❚❚ Pause",x_moe:"mélange d'experts (quand indiqué)",
  t_next:"À venir · 14 modèles en cours de test",
  n_next:"Chaque modèle tourne seul sur le même PC, sur MedQA, FrenchMedMCQA et les sept tâches MedHELM, l'un après l'autre, pendant que le suivant se télécharge. Avancement et heures d'arrivée sont des estimations à partir des durées habituelles (heure de Paris) et peuvent glisser ; les résultats rejoignent les autres onglets dès qu'un modèle a fini.",
  t_next_c:"Cloud",n_next_c:"Les modèles Gemini, avec le même protocole que les autres modèles cloud.",
@@ -636,6 +666,122 @@ function drawNext(){
  document.getElementById("next").innerHTML=cards;
  document.getElementById("nextc").innerHTML=NEXTC.map(([n,p,we,wf],i)=>`<div class="bench cloud" style="--c:var(--cloud);--dl:${i*50}ms"><div class="pmeta"><span>${t.q_cred}</span><span>${t.eta} ${t.q_tbd}</span></div><h3>${n[L]||n}</h3><div class="chips"><span class="chip">${p}</span></div><p>${L==="en"?we:wf}</p><div class="pbar wait"><i data-w="0"></i></div></div>`).join("");
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll("#next-models .pbar i").forEach(e=>e.style.width=e.dataset.w+"%")))}
+// ── Explorer: one animated chart, nine stories. The dots are the models; they glide from one view to the next. ──
+// Measured inputs not stored in M: seconds per French exam question on the PC (run logs, model alone), release dates,
+// parameters computed per word. Energy = seconds × 350 W (PC under load, see About).
+const SPD={"Qwen3-4B":0.14,"Qwen3.6-35B-A3B":0.49,"gpt-oss-20b":1.68,"Qwen3-30B-A3B":2.5,"Mistral-Small-3.2":3.0,"MedGemma-27B":4.1};
+const REL={"MedGemma-27B":"2025-05-20","Mistral-Small-3.2":"2025-06-20","Qwen3-30B-A3B":"2025-07-29","gpt-oss-20b":"2025-08-05","Qwen3-4B":"2025-08-06","Qwen3.6-35B-A3B":"2026-04-16","Mistral Large 4":"2026-10-06","Fable 5.2":"2026-11-09","Astra 6.2":"2026-11-17"};
+const ACT={"Qwen3.6-35B-A3B":3,"Qwen3-30B-A3B":3.3,"gpt-oss-20b":3.6,"Qwen3-4B":4,"Mistral-Small-3.2":24,"MedGemma-27B":27,"Mistral Large 4":50};
+const wh=m=>SPD[m.n]!=null?SPD[m.n]*350/3600*100/(m.s[1]/100):null;
+const day=d=>+new Date(d)/864e5;
+const XV=[
+ {k:"lang",t:{en:"English vs French",fr:"Anglais contre français"},
+  x:{l:"MedQA (EN)",f:m=>m.s[0],d:[55,100],tk:[60,70,80,90,100]},y:{l:"FrenchMedMCQA (FR)",f:m=>m.s[1],d:[20,100],tk:[20,40,60,80,100]},diag:1,
+  tx:{en:"Every model sits below the dashed line: French costs points, and the smaller the model, the more it costs (Qwen3-4B drops from 61% to 26%).",fr:"Tous les modèles sont sous la ligne pointillée : le français coûte des points, d'autant plus que le modèle est petit (Qwen3-4B passe de 61 % à 26 %)."},
+  n:{en:"FrenchMedMCQA exact match: 1–5 correct answers among 5, all must be found.",fr:"FrenchMedMCQA en réponse exacte : 1 à 5 bonnes réponses sur 5, toutes à trouver."}},
+ {k:"size",t:{en:"Size vs knowledge",fr:"Taille et connaissances"},
+  x:{l:{en:"Memory at 4-bit (GB)",fr:"Mémoire en 4 bits (Go)"},f:m=>m.gb,d:[0,24],tk:[0,4,8,12,16,20,24]},y:{l:{en:"Exams EN + FR",fr:"Examens EN + FR"},f:m=>m.kq,d:[35,80],tk:[40,50,60,70,80]},hollow:1,vline:[12,{en:"12 GB card",fr:"carte 12 Go"}],
+  tx:{en:"Mixture-of-experts models (hollow) get more knowledge per gigabyte. Only Qwen3-4B fits entirely in the 12 GB graphics card.",fr:"Les modèles à mélange d'experts (creux) tirent plus de connaissances de chaque gigaoctet. Seul Qwen3-4B tient entièrement dans la carte graphique de 12 Go."},
+  n:{en:"Local models only. Exams EN + FR = mean of MedQA and FrenchMedMCQA.",fr:"Modèles locaux seulement. Examens EN + FR = moyenne de MedQA et FrenchMedMCQA."}},
+ {k:"params",t:{en:"Parameters used per word",fr:"Paramètres utilisés par mot"},
+  x:{l:{en:"Active parameters (billions, log scale)",fr:"Paramètres actifs (milliards, échelle log)"},f:m=>ACT[m.n],d:[2,80],log:1,tk:[2,4,8,16,32,64]},y:{l:{en:"Exams EN + FR",fr:"Examens EN + FR"},f:m=>m.kq,d:[35,100],tk:[40,60,80,100]},hollow:1,
+  tx:{en:"Training matters more than raw size: computing only 3 B parameters per word, Qwen3.6 beats dense 24–27 B models. Mistral Large 4 uses ≈ 50 B to reach 90.",fr:"L'entraînement compte plus que la taille : avec 3 B de paramètres par mot, Qwen3.6 bat des modèles denses de 24–27 B. Mistral Large 4 en utilise ≈ 50 B pour atteindre 90."},
+  n:{en:"Fable 5.2 and Astra 6.2 do not disclose their size. Mistral Large 4: ≈ 50 B active of ≈ 1,050 B.",fr:"Fable 5.2 et Astra 6.2 ne publient pas leur taille. Mistral Large 4 : ≈ 50 B actifs sur ≈ 1 050 B."}},
+ {k:"time",t:{en:"Open vs closed over time",fr:"Ouverts contre fermés dans le temps"},
+  x:{l:{en:"Release date",fr:"Date de sortie"},f:m=>REL[m.n]?day(REL[m.n]):null,d:[day("2025-04-01"),day("2026-12-31")],tk:["2025-04-01","2025-10-01","2026-04-01","2026-10-01"].map(day),fmt:v=>new Intl.DateTimeFormat(L==="en"?"en-GB":"fr-FR",{month:"short",year:"numeric"}).format(new Date(v*864e5))},
+  y:{l:{en:"Exams EN + FR",fr:"Examens EN + FR"},f:m=>m.kq,d:[35,100],tk:[40,60,80,100]},
+  tx:{en:"The best model you can run at home (Qwen3.6, April 2026) is still 13–18 points behind the cloud models released this autumn.",fr:"Le meilleur modèle utilisable chez soi (Qwen3.6, avril 2026) reste à 13–18 points des modèles cloud sortis cet automne."},
+  n:{en:"Green: open weights run on this PC. Blue: cloud. Dates: public release (Mistral Large 4: API preview).",fr:"Vert : poids ouverts, sur ce PC. Bleu : cloud. Dates : sortie publique (Mistral Large 4 : aperçu API)."}},
+ {k:"tasks",t:{en:"Exam vs clinical tasks",fr:"Examen contre tâches cliniques"},
+  x:{l:{en:"Exams EN + FR",fr:"Examens EN + FR"},f:m=>m.dom.tasks!=null?m.kq:null,d:[35,100],tk:[40,60,80,100]},y:{l:{en:"Clinical tasks (MedCalc, EHRSQL, MEDEC)",fr:"Tâches cliniques (MedCalc, EHRSQL, MEDEC)"},f:m=>m.dom.tasks,d:[0,60],tk:[0,20,40,60]},
+  tx:{en:"Knowing the exam is not doing the job: Qwen3.6 knows the most, but gpt-oss, which reasons before answering, does the clinical tasks best.",fr:"Connaître l'examen n'est pas faire le travail : Qwen3.6 en sait le plus, mais gpt-oss, qui raisonne avant de répondre, réussit le mieux les tâches cliniques."},
+  n:{en:"Models whose three MedHELM task runs are finished; the others join as their runs end.",fr:"Modèles dont les trois tâches MedHELM sont terminées ; les autres arrivent à la fin de leurs runs."}},
+ {k:"speed",t:{en:"Speed vs accuracy",fr:"Vitesse et justesse"},
+  x:{l:{en:"Seconds per French exam question (log scale)",fr:"Secondes par question d'examen français (échelle log)"},f:m=>SPD[m.n],d:[0.1,6],log:1,tk:[0.1,0.25,0.5,1,2,4],fmt:v=>v<1?String(v).replace(".",L==="fr"?",":"."):v},
+  y:{l:"FrenchMedMCQA (FR)",f:m=>SPD[m.n]!=null?m.s[1]:null,d:[20,75],tk:[20,40,60]},
+  tx:{en:"Reasoning is slow: gpt-oss takes 3× longer per question than Qwen3.6 for a lower score. Dense 24–27 B models spill out of the 12 GB card and are the slowest.",fr:"Le raisonnement est lent : gpt-oss met 3× plus de temps par question que Qwen3.6, pour un score plus bas. Les modèles denses de 24–27 B débordent de la carte de 12 Go et sont les plus lents."},
+  n:{en:"Measured on this PC (RTX 4070 SUPER, 12 GB), model alone, one run. Cloud times depend on the provider's load and are not comparable.",fr:"Mesuré sur ce PC (RTX 4070 SUPER, 12 Go), modèle seul, une passe. Les temps cloud dépendent de la charge du fournisseur et ne sont pas comparables."}},
+ {k:"energy",t:{en:"Energy per correct answer",fr:"Énergie par bonne réponse"},
+  x:{l:{en:"Wh per 100 correct French answers (log scale)",fr:"Wh pour 100 bonnes réponses en français (échelle log)"},f:wh,d:[3,120],log:1,tk:[4,8,16,32,64]},
+  y:{l:{en:"Exams EN + FR",fr:"Examens EN + FR"},f:m=>wh(m)!=null?m.kq:null,d:[35,80],tk:[40,50,60,70,80]},
+  tx:{en:"Qwen3.6 gets 100 correct French answers for ≈ 7 Wh, about one minute of a microwave; MedGemma-27B needs ten times more.",fr:"Qwen3.6 donne 100 bonnes réponses en français pour ≈ 7 Wh, environ une minute de micro-ondes ; MedGemma-27B en demande dix fois plus."},
+  n:{en:"Estimate: measured time × 350 W (PC under load). Cloud energy is not published.",fr:"Estimation : temps mesuré × 350 W (PC en charge). L'énergie des modèles cloud n'est pas publiée."}},
+ {k:"pairs",t:{en:"Medical vs general, side by side",fr:"Médical contre généraliste, côte à côte"},pairs:1,
+  x:{l:{en:"Exams EN + FR",fr:"Examens EN + FR"},d:[35,85],tk:[40,50,60,70,80]},y:{l:"",d:[0,1],tk:[]},
+  tx:{en:"MedGemma-27B, trained for medicine, scores no higher than a general model of its size. Its own base model, Gemma 3 27B, and MedGemma-4B arrive on 3 December.",fr:"MedGemma-27B, entraîné pour la médecine, ne fait pas mieux qu'un modèle généraliste de même taille. Son propre modèle de base, Gemma 3 27B, et MedGemma-4B arrivent le 3 décembre."},
+  n:{en:"Arrow: from the general model to the medical one. Dashed: being tested now.",fr:"Flèche : du modèle généraliste vers le médical. Pointillés : en cours de test."}},
+ {k:"calib",t:{en:"Does it know when it is wrong?",fr:"Sait-il quand il se trompe ?"},calib:1,
+  x:{l:{en:"Confidence in its answer",fr:"Confiance dans sa réponse"},d:[25,100],tk:[25,50,75,100]},y:{l:{en:"Actually correct (%)",fr:"Réellement juste (%)"},d:[0,100],tk:[0,25,50,75,100]},diag:1,
+  tx:{en:"A well-calibrated model sits on the diagonal: when it says 90%, it is right 90% of the time. Computed from each local model's answer probabilities on MedQA; the curves arrive with the 3 December runs.",fr:"Un modèle bien calibré suit la diagonale : quand il se dit sûr à 90 %, il a raison 90 % du temps. Calculé à partir des probabilités de réponse de chaque modèle local sur MedQA ; les courbes arrivent avec les runs du 3 décembre."},
+  n:{en:"Cloud models do not return probabilities.",fr:"Les modèles cloud ne renvoient pas de probabilités."}}];
+const PAIRS=[["Mistral-Small-3.2","MedGemma-27B",{en:"24–27 B",fr:"24–27 B"}],[["Gemma 3 27B","2026-12-03T10:00+01:00"],"MedGemma-27B",{en:"same base",fr:"même base"}],["Qwen3-4B",["MedGemma-4B","2026-12-03T04:00+01:00"],{en:"≈ 4 B",fr:"≈ 4 B"}]];
+let XI=0,XTOUR=null;
+const tr=v=>v&&typeof v==="object"?v[L]:v;
+function drawExplorer(){
+ const host=document.getElementById("xchart");if(!host)return;xtourBtn();
+ const v=XV[XI],t=T[L],W=Math.max(340,Math.min(720,host.clientWidth||640)),H=Math.round(W*(W<520?0.9:0.62)),pl=W<520?40:52,pr=14,pt=16,pb=44;
+ document.querySelectorAll("#xsteps button").forEach((b,i)=>{b.setAttribute("aria-selected",i===XI);b.querySelector("b").textContent=tr(XV[i].t)});
+ document.getElementById("xtitle").textContent=tr(v.t);
+ document.getElementById("xtext").textContent=tr(v.tx);document.getElementById("xnote").textContent=tr(v.n);
+ document.getElementById("xcount").textContent=`${XI+1} / ${XV.length}`;
+ let s=host.querySelector("svg");
+ if(!s||+s.dataset.w!==W){host.innerHTML="";s=svg(W,H);s.dataset.w=W;s.classList.add("xsvg");
+  const df=el(s,"defs",{}),mk=el(df,"marker",{id:"xarr",viewBox:"0 0 10 10",refX:5,refY:5,markerWidth:5,markerHeight:5,orient:"auto-start-reverse"});el(mk,"path",{d:"M0 0 L10 5 L0 10 z",fill:"context-stroke"});
+  ["xa","xx","xl","xp","xlab"].forEach(id=>{const g=el(s,"g",{});g.dataset.k=id});host.appendChild(s)}
+ const G=k=>s.querySelector(`[data-k="${k}"]`),ax=G("xa"),xx=G("xx"),pts=G("xp"),lab=G("xlab");
+ ax.innerHTML="";xx.innerHTML="";lab.innerHTML="";lab.classList.remove("show");
+ const sc=(a,d,r0,r1)=>a.log?(val=>r0+(Math.log(val)-Math.log(d[0]))/(Math.log(d[1])-Math.log(d[0]))*(r1-r0)):(val=>r0+(val-d[0])/(d[1]-d[0])*(r1-r0));
+ const sy=sc(v.y,v.y.d,H-pb,pt);
+ v.y.tk.forEach(k=>{el(ax,"line",{x1:pl,x2:W-pr,y1:sy(k),y2:sy(k),stroke:"var(--rule)"});el(ax,"text",{x:pl-6,y:sy(k)+4,"text-anchor":"end"},k)});
+ if(tr(v.y.l))el(ax,"text",{x:12,y:(H-pb+pt)/2,transform:`rotate(-90 12 ${(H-pb+pt)/2})`,"text-anchor":"middle",class:"axl"},tr(v.y.l));
+ let sx=null;
+ const xr=v.pairs?W-pr-150:W-pr;if(v.x){sx=sc(v.x,v.x.d,pl,xr);v.x.tk.forEach(k=>{el(ax,"line",{x1:sx(k),x2:sx(k),y1:pt,y2:H-pb,stroke:"var(--rule)"});el(ax,"text",{x:sx(k),y:H-pb+16,"text-anchor":"middle"},v.x.fmt?v.x.fmt(k):k)});
+  el(ax,"text",{x:(pl+xr)/2,y:H-8,"text-anchor":"middle",class:"axl"},tr(v.x.l))}
+ if(v.diag){const lo=Math.max(v.x.d[0],v.y.d[0]),hi=Math.min(v.x.d[1],v.y.d[1]);el(xx,"line",{x1:sx(lo),y1:sy(lo),x2:sx(hi),y2:sy(hi),stroke:"var(--muted)","stroke-dasharray":"4 4",class:"fadein"})}
+ if(v.vline){const x=sx(v.vline[0]);el(xx,"line",{x1:x,x2:x,y1:pt,y2:H-pb,stroke:"var(--ink)","stroke-dasharray":"4 3",class:"fadein"});el(xx,"text",{x:x+5,y:pt+12,class:"fadein"},tr(v.vline[1]))}
+ // the dots: one per model, created once, moved by CSS transitions
+ const placed=[];
+ M.forEach(m=>{let c=pts.querySelector(`[data-n="${CSS.escape(m.n)}"]`);
+  if(!c){c=el(pts,"circle",{r:7,cx:0,cy:0,"stroke-width":2.5,class:"xdot"});c.dataset.n=m.n;c.style.transform=`translate(${(pl+W)/2}px,${H/2}px)`}
+  c.setAttribute("stroke",col(m.w));
+  const moe=/MoE/.test(m.p);c.setAttribute("fill",v.hollow&&moe?"var(--paper)":col(m.w));
+  let X=null,Y=null;
+  if(v.pairs){const k=PAIRS.findIndex(p=>p.includes(m.n));if(k>=0){}}
+  else if(!v.calib&&v.x){X=v.x.f(m);Y=v.y.f(m)}
+  if(X!=null&&Y!=null){const px=sx(X),py=sy(Y);c.style.transform=`translate(${px}px,${py}px)`;c.style.opacity=1;placed.push({x:px,y:py,r:9,t:m.n})}
+  else c.style.opacity=0});
+ if(v.pairs){const find=n=>M.find(m=>m.n===n),rh=(H-pb-pt)/PAIRS.length;
+  el(xx,"line",{x1:xr+10,x2:xr+10,y1:pt,y2:H-pb,stroke:"var(--rule)",class:"fadein"});el(xx,"text",{x:xr+22,y:H-pb+16,class:"fadein"},t.q_run);
+  M.forEach(m=>{pts.querySelector(`[data-n="${CSS.escape(m.n)}"]`).style.opacity=0});
+  PAIRS.forEach(([a,b,cap],k)=>{const y=pt+rh*(k+.55),pend=[a,b].find(Array.isArray),known=[a,b].filter(q=>!Array.isArray(q)).map(find);
+   el(xx,"text",{x:pl+4,y:pt+rh*k+14,class:"axl fadein"},`${tr(cap)} · ${t.x_gen} → ${t.x_med}`);
+   el(xx,"line",{x1:pl,x2:xr,y1:y,y2:y,stroke:"var(--rule)","stroke-dasharray":"2 4",class:"fadein"});
+   if(known.length===2){const [g,m]=known,x0=sx(g.kq),x1=sx(m.kq),c=m.kq>=g.kq?"var(--local)":"var(--ds)";
+    el(xx,"line",{x1:x0,y1:y,x2:x1+(x1<x0?9:-9),y2:y,stroke:c,"stroke-width":3,"marker-end":"url(#xarr)",class:"fadein",style:`color:${c}`});
+    el(xx,"text",{x:(x0+x1)/2,y:y+22,"text-anchor":"middle",class:"fadein",style:`fill:${c}`},`${m.kq>=g.kq?"+":"−"}${Math.abs(m.kq-g.kq).toFixed(1)}`)}
+   known.forEach((m,i)=>{const X=sx(m.kq),c=pts.querySelector(`[data-n="${CSS.escape(m.n)}"]`);
+    el(xx,"circle",{cx:X,cy:y,r:7,fill:col(m.w),class:"fadein"});
+    const left=known.length===2&&m.kq<known[1-i].kq;
+    el(lab,"text",known.length===1?{x:X,y:y-14,"text-anchor":"middle",class:"lbl"}:{x:X+(left?-12:12),y:y-10,"text-anchor":left?"end":"start",class:"lbl"},`${m.n} ${m.kq.toFixed(1)}`)});
+   if(pend){el(xx,"circle",{cx:W-pr-128,cy:y,r:7,fill:"var(--paper)",stroke:"var(--muted)","stroke-dasharray":"3 2","stroke-width":2,class:"fadein"});
+    el(lab,"text",{x:W-pr-116,y:y-2,class:"lbl"},pend[0]);
+    el(lab,"text",{x:W-pr-116,y:y+13},`${t.eta} ${fmtWhen(pend[1])}`)}})}
+ if(v.calib){const cx=(pl+W-pr)/2,cy=(pt+H-pb)/2;
+  el(xx,"rect",{x:cx-150,y:cy-26,width:300,height:52,rx:12,fill:"var(--paper)",stroke:"var(--rule)",class:"fadein"});
+  el(xx,"text",{x:cx,y:cy-4,"text-anchor":"middle",class:"lbl fadein"},t.x_cal1);
+  el(xx,"text",{x:cx,y:cy+14,"text-anchor":"middle",class:"fadein"},`${t.eta} ${fmtWhen("2026-12-03T08:00+01:00")}`)}
+ if(!v.pairs&&!v.calib)placeLabels(lab,placed,{x1:pl+2,y1:2,x2:W-2,y2:H-pb-2},v.diag?[[sx(Math.max(v.x.d[0],v.y.d[0])),sy(Math.max(v.x.d[0],v.y.d[0])),sx(Math.min(v.x.d[1],v.y.d[1])),sy(Math.min(v.x.d[1],v.y.d[1]))]]:[]);
+ setTimeout(()=>lab.classList.add("show"),matchMedia("(prefers-reduced-motion: reduce)").matches?0:750)}
+function xgo(i,user){XI=(i+XV.length)%XV.length;drawExplorer();if(user&&XTOUR){clearInterval(XTOUR);XTOUR=null;xtourBtn()}}
+function xtourBtn(){const b=document.getElementById("xplay");if(b)b.textContent=XTOUR?T[L].x_stop:T[L].x_play}
+function initExplorer(){
+ const st=document.getElementById("xsteps");
+ st.innerHTML=XV.map((v,i)=>`<button type="button" role="tab"><span>${String(i+1).padStart(2,"0")}</span><b></b></button>`).join("");
+ st.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>xgo(i,1));
+ document.getElementById("xprev").onclick=()=>xgo(XI-1,1);document.getElementById("xnext").onclick=()=>xgo(XI+1,1);
+ document.getElementById("xplay").onclick=()=>{if(XTOUR){clearInterval(XTOUR);XTOUR=null}else{XTOUR=setInterval(()=>xgo(XI+1),7000);xgo(XI+1)}xtourBtn()};
+ document.getElementById("xchart").addEventListener("keydown",e=>{if(e.key==="ArrowRight")xgo(XI+1,1);if(e.key==="ArrowLeft")xgo(XI-1,1)});
+ let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(drawExplorer,200)})}
 function drawNut(){
  document.getElementById("nut").innerHTML=T[L].nut.map(([k,c,h,p],i)=>`<div class="bench" style="--c:${c};--dl:${i*70}ms"><b class="k">${k}</b><h3>${h}</h3><p>${p}</p></div>`).join("")}
 
@@ -737,7 +883,7 @@ function render(){
    <div><h3>${n}</h3><div class="chips"><span class="chip d">${t.d[d][0]}</span><span class="chip">${lg}</span><span class="chip">${it} ${L==="en"?"items":"items"}</span></div></div></div>
    <p>${w}</p><div class="strip">${strip(COL[n],dl+200)}</div>
    <details><summary>${L==="en"?"How it is scored":"Comment c'est noté"}</summary><p>${h}</p><p>${sc}</p></details></div>`}).join("");
- drawComp(); drawNut(); drawNext(); drawCI(); drawGM(); drawDon(); drawTabs(); fromHash(false); drawSocial();
+ drawComp(); drawNut(); drawNext(); drawExplorer(); drawCI(); drawGM(); drawDon(); drawTabs(); fromHash(false); drawSocial();
  const minis=(id,arr,cols)=>document.getElementById(id).innerHTML=arr.map(([b,txt],i)=>`<div class="mini" style="--c:${cols[i%cols.length]}"><b>${b}</b><p>${txt}</p></div>`).join("");
  minis("estim",t.est,["var(--dk)","var(--dt)","var(--local)","var(--cloud)"]);
  minis("meth",t.meth,["var(--local)","var(--cloud)","var(--dk)","var(--ds)"]);
@@ -745,24 +891,6 @@ function render(){
    return `<div class="hbar" style="--c2:${col(m.w)};--dl:${300+i*90}ms"><span>${m.n}</span><div class="track"><div class="fill" style="width:${v}%"></div></div><em>${v.toFixed(1)}</em></div>`}).join("");
  // heatmap: sortable (click a column header; again to reverse), rows slide to their new place
  drawHeat();
- // size vs knowledge core
- {const loc=M.filter(m=>m.gb),W=520,H=340,p=46,sx=v=>p+(v/24)*(W-p-20),sy=v=>H-p-((v-35)/(80-35))*(H-p-16),s=svg(W,H);
-  for(let v=0;v<=24;v+=4){el(s,"line",{x1:sx(v),x2:sx(v),y1:16,y2:H-p,stroke:"var(--rule)"});el(s,"text",{x:sx(v),y:H-p+16,"text-anchor":"middle"},v+" GB")}
-  for(let v=40;v<=80;v+=10){el(s,"line",{x1:p,x2:W-20,y1:sy(v),y2:sy(v),stroke:"var(--rule)"});el(s,"text",{x:p-6,y:sy(v)+4,"text-anchor":"end"},v)}
-  const pts=loc.map(m=>{const moe=/MoE/.test(m.p),x=sx(m.gb),y=sy(m.kq);
-   el(s,"circle",{cx:x,cy:y,r:9,fill:moe?"var(--paper)":"var(--local)",stroke:"var(--local)","stroke-width":2.5});return {x,y,r:11,t:m.n}});
-  placeLabels(s,pts,{x1:p+2,y1:4,x2:W-4,y2:H-p-2});
-  document.getElementById("c_size").replaceChildren(s)}
- // EN vs FR
- {const W=520,H=360,p=46,sx=v=>p+(v-55)/(100-55)*(W-p-20),sy=v=>H-p-(v-20)/(100-20)*(H-p-16),s=svg(W,H);
-  for(let v=60;v<=100;v+=10){el(s,"line",{x1:sx(v),x2:sx(v),y1:16,y2:H-p,stroke:"var(--rule)"});el(s,"text",{x:sx(v),y:H-p+16,"text-anchor":"middle"},v)}
-  for(let v=20;v<=100;v+=20){el(s,"line",{x1:p,x2:W-20,y1:sy(v),y2:sy(v),stroke:"var(--rule)"});el(s,"text",{x:p-6,y:sy(v)+4,"text-anchor":"end"},v)}
-  el(s,"line",{x1:sx(55),y1:sy(55),x2:sx(100),y2:sy(100),stroke:"var(--muted)","stroke-dasharray":"4 4"});
-  el(s,"text",{x:(W+p)/2,y:H-8,"text-anchor":"middle"},"MedQA (EN)");
-  el(s,"text",{x:12,y:H/2,transform:`rotate(-90 12 ${H/2})`,"text-anchor":"middle"},"FrenchMedMCQA (FR)");
-  const pts=M.map(m=>{const x=sx(m.s[0]),y=sy(m.s[1]);el(s,"circle",{cx:x,cy:y,r:6,fill:col(m.w)});return {x,y,r:7,t:m.n}});
-  placeLabels(s,pts,{x1:p+2,y1:4,x2:W-4,y2:H-p-2},[[sx(55),sy(55),sx(100),sy(100)]]);
-  document.getElementById("c_lang").replaceChildren(s)}
  // MedHELM grouped bars
  {const done=M.filter(m=>m.s.slice(3).every(v=>v!=null)),idx=[3,4,5,6,7,8,9],W=900,H=300,p=40,gw=(W-p-10)/idx.length,bw=(gw-16)/done.length,sy=v=>H-p-v/100*(H-p-16),s=svg(W,H),pal=["var(--h5)","var(--local)","var(--h3)","var(--muted)"];
   for(let v=0;v<=100;v+=25){el(s,"line",{x1:p,x2:W-10,y1:sy(v),y2:sy(v),stroke:"var(--rule)"});el(s,"text",{x:p-6,y:sy(v)+4,"text-anchor":"end"},v)}
@@ -787,7 +915,7 @@ function render(){
   catch(_){tok=null;say("f_err","err")}finally{b.disabled=false}})}
 document.getElementById("b-en").onclick=()=>{L="en";render()};
 document.getElementById("b-fr").onclick=()=>{L="fr";render()};
-render();
+initExplorer();render();
 </script>
 
 </body>
