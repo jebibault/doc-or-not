@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Doc or Not? An independent benchmark of local and cloud medical AI models in English and French, with 95% confidence intervals and a composite score.">
 <meta property="og:title" content="Doc or Not? One benchmark to rule them all">
-<meta property="og:description" content="An independent benchmark of 9 local and cloud medical AI models, in English and French.">
+<meta property="og:description" content="An independent benchmark of 23 local and cloud medical AI models, in English and French.">
 <link rel="canonical" href="https://prbibault.fr/doc-or-not/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Doc or Not?">
@@ -20,7 +20,7 @@
 <meta name="twitter:site" content="@jebibault">
 <meta name="twitter:creator" content="@jebibault">
 <meta name="twitter:title" content="Doc or Not? One benchmark to rule them all">
-<meta name="twitter:description" content="An independent benchmark of 9 local and cloud medical AI models, in English and French.">
+<meta name="twitter:description" content="An independent benchmark of 23 local and cloud medical AI models, in English and French.">
 <meta name="twitter:image" content="https://prbibault.fr/doc-or-not/og.png">
 <meta name="twitter:image:alt" content="Doc or not? One benchmark to rule them all.">
 <meta name="author" content="Jean-Emmanuel Bibault, MD, PhD">
@@ -379,10 +379,10 @@ M.forEach(m=>{m.dom={};for(const d in DOM)m.dom[d]=DOM[d].every(i=>m.s[i]!=null)
 const T={en:{
  eyebrow:"Independent medical AI benchmark · Dec 2026",
  title:"Doc or <span class=\"t2i\">not?</span>",sub:"One benchmark to <span class=\"g\">rule them all</span>",
- lede:"Nine language models tested so far, six that run on your own computer and three in the cloud, across English and French medical exams and the seven automatic tasks of Stanford's MedHELM. Thirteen more local models are in the queue, and Gemini comes next.",
+ lede:"23 language models, 19 that run on your own computer and 4 in the cloud, measured across English and French medical exams and the seven automatic tasks of Stanford's MedHELM. Results for the first 9 are in; the other 14 are being tested now.",
  why:"Medical AI is chosen today on numbers its makers publish: English only, one exam at a time, under conditions nobody else reproduces. Doctors, patients and hospitals need the same tests, run the same way, on every model, open weights and commercial, in English and in French.",
  draft:"Draft · provisional · MedHELM still running for 2 local models and the 3 cloud models",
- f:["models tested","more in the queue","benchmarks","test items per model","languages"],
+ f:["models","with results","being tested","benchmarks","test items per model","languages"],
  t_comp:"Composite score · provisional ranking",
  n_comp:"Sort the cards by the composite or by any domain. Striped bars: domain not measured yet (MedHELM still running).",
  n_comp2:"Reasoning: the model thinks before answering (gpt-oss cannot switch it off; cloud models run at medium); on MedHELM it mostly lifts calculation and SQL (MedCalc 30.7 vs 16.7, EHRSQL 28.8 vs 8.6 for gpt-oss vs Qwen3.6). * = Medbullets, PubMedQA and RaceBias still awaiting first-token re-scoring, which can move the Qwen models.",
@@ -395,13 +395,13 @@ const T={en:{
  t_lang:"English vs French",n_lang:"MedQA (English) vs FrenchMedMCQA exact match (French, 1–5 correct answers among 5, much harder to get fully right). Below the dashed line: relatively weaker in French.",
  t_helm:"MedHELM profiles",n_helm:"The seven automatic MedHELM tasks for the models that have completed them.",
  t_about:"About this benchmark",
- n_about:"Designed and run by Jean-Emmanuel Bibault, MD, PhD. Run from 30 November to 3 December 2026 on three machines at home: a Windows PC with an RTX 4070 SUPER (12 GB) running every local model, a laptop with a GTX 1060 playing the simulated patient, and a MacBook Air orchestrating. Cloud models were called through their own subscriptions or API.",
+ n_about:"Designed and run by Jean-Emmanuel Bibault, MD, PhD. Run since 30 November 2026 on three machines at home: a Windows PC with an RTX 4070 SUPER (12 GB) running every local model, a laptop with a GTX 1060 playing the simulated patient, and a MacBook Air orchestrating. Cloud models were called through their own subscriptions or API.",
  n_about2:"Estimates. Compute time from the run logs. Tokens from items × typical prompt length (MedQA ≈ 250, FrenchMedMCQA ≈ 200, MedHELM ≈ 600 tokens) plus answers, reasoning tokens included for cloud models. Energy: PC under load ≈ 350 W (GPU ≈ 220 W + CPU and system), laptop ≈ 120 W; ≈ 25 kWh for the whole campaign, about €6 of electricity and ≈ 1.3 kg CO₂ on the French grid (≈ 50 g/kWh). Cloud providers do not publish per-request energy, so cloud energy is not counted (n/d).",
  t_nut:"Results in a nutshell",
- t_next:"Coming next · 13 local models in the queue",
+ t_next:"Coming next · 14 models being tested",
  n_next:"Each model runs alone on the same PC, on MedQA, FrenchMedMCQA and the seven MedHELM tasks, one after the other, while the next one downloads. Progress and arrival times are estimates from typical run times (Paris time) and can slip; results join the other tabs as each model finishes.",
- t_next_c:"Cloud · waiting for API credits",n_next_c:"Gemini models need paid API access (≈ $120 per model for the full protocol). They start as soon as credits are available.",
- eta:"ETA",kind:{med:"medical",reason:"reasoning"},q_wait:"queued",q_dl:"downloaded · queued",q_run:"testing",q_check:"checking results",q_slot:"slot",q_all:"Whole queue · estimated progress",q_cred:"awaiting credits",q_tbd:"to be set",
+ t_next_c:"Cloud",n_next_c:"Gemini models, under the same protocol as the other cloud models.",
+ eta:"ETA",kind:{med:"medical",reason:"reasoning"},q_wait:"queued",q_dl:"downloaded · queued",q_run:"testing",q_check:"checking results",q_slot:"slot",q_all:"Whole queue · estimated progress",q_cred:"coming",q_tbd:"to be set",
  nut:[["98.3%","var(--cloud)","Cloud models lead every exam","Fable 5.2 on MedQA, Astra 6.2 at 97.4%: the two are not significantly different (p = 0.12). Mistral Large 4 follows at 94.6%."],
   ["85.8%","var(--local)","Qwen3.6 is the best model you can run yourself","Significantly above every other local model on MedQA and in French (p < 0.001 vs gpt-oss on MedQA), with only 3 B parameters active per word."],
   ["26 → 94%","var(--dk)","French separates models far more than English","FrenchMedMCQA exact match spans 26% to 94%; MedQA only 61% to 98%. Every model scores lower in French."],
@@ -437,10 +437,10 @@ const T={en:{
 fr:{
  eyebrow:"Benchmark indépendant de l'IA médicale · déc. 2026",
  title:"Doc or <span class=\"t2i\">not?</span>",sub:"Un benchmark pour <span class=\"g\">les gouverner tous</span>",
- lede:"Neuf modèles de langage testés à ce jour, six qui tournent sur votre propre ordinateur et trois dans le cloud, sur des examens médicaux en anglais et en français et sur les sept tâches automatiques du MedHELM de Stanford. Treize modèles locaux de plus sont dans la file, et Gemini suivra.",
+ lede:"23 modèles de langage, 19 qui tournent sur votre propre ordinateur et 4 dans le cloud, mesurés sur des examens médicaux en anglais et en français et sur les sept tâches automatiques du MedHELM de Stanford. Les résultats des 9 premiers sont là ; les 14 autres sont en cours de test.",
  why:"L\'IA médicale se choisit aujourd\'hui sur les chiffres publiés par ceux qui la fabriquent : en anglais seulement, un examen à la fois, dans des conditions que personne ne reproduit. Médecins, patients et hôpitaux ont besoin des mêmes tests, menés de la même façon sur tous les modèles, ouverts comme commerciaux, en anglais et en français.",
  draft:"Brouillon · provisoire · MedHELM encore en cours pour 2 modèles locaux et les 3 modèles cloud",
- f:["modèles testés","de plus dans la file","benchmarks","items de test par modèle","langues"],
+ f:["modèles","avec résultats","en cours de test","benchmarks","items de test par modèle","langues"],
  t_comp:"Score composite · classement provisoire",
  n_comp:"Triez les cartes par le composite ou par un domaine. Barres hachurées : domaine pas encore mesuré (MedHELM en cours).",
  n_comp2:"Raisonnement : le modèle réfléchit avant de répondre (gpt-oss ne peut pas le désactiver ; les modèles cloud tournent en niveau moyen) ; sur MedHELM cela aide surtout le calcul et le SQL (MedCalc 30,7 vs 16,7, EHRSQL 28,8 vs 8,6 pour gpt-oss vs Qwen3.6). * = Medbullets, PubMedQA et RaceBias en attente de re-notation par premier token, qui peut faire bouger les modèles Qwen.",
@@ -453,13 +453,13 @@ fr:{
  t_lang:"Anglais vs français",n_lang:"MedQA (anglais) vs FrenchMedMCQA réponse exacte (français, 1 à 5 bonnes réponses sur 5, bien plus dur à réussir entièrement). Sous la diagonale : relativement moins bon en français.",
  t_helm:"Profils MedHELM",n_helm:"Les sept tâches automatiques de MedHELM pour les modèles qui les ont terminées.",
  t_about:"À propos de ce benchmark",
- n_about:"Conçu et mené par Jean-Emmanuel Bibault, MD, PhD. Exécuté du 30 novembre au 3 décembre 2026 sur trois machines à domicile : un PC Windows avec une RTX 4070 SUPER (12 Go) pour tous les modèles locaux, un portable avec une GTX 1060 qui joue le patient simulé, et un MacBook Air pour l'orchestration. Les modèles cloud ont été appelés via leurs propres abonnements ou API.",
+ n_about:"Conçu et mené par Jean-Emmanuel Bibault, MD, PhD. Exécuté depuis le 30 novembre 2026 sur trois machines à domicile : un PC Windows avec une RTX 4070 SUPER (12 Go) pour tous les modèles locaux, un portable avec une GTX 1060 qui joue le patient simulé, et un MacBook Air pour l'orchestration. Les modèles cloud ont été appelés via leurs propres abonnements ou API.",
  n_about2:"Estimations. Temps de calcul d'après les journaux. Tokens = items × longueur typique du prompt (MedQA ≈ 250, FrenchMedMCQA ≈ 200, MedHELM ≈ 600 tokens) plus les réponses, tokens de raisonnement compris pour les modèles cloud. Énergie : PC en charge ≈ 350 W (GPU ≈ 220 W + CPU et système), portable ≈ 120 W ; ≈ 25 kWh pour toute la campagne, soit environ 6 € d'électricité et ≈ 1,3 kg de CO₂ sur le réseau français (≈ 50 g/kWh). Les fournisseurs cloud ne publient pas l'énergie par requête : elle n'est pas comptée (n/d).",
  t_nut:"Les résultats en bref",
- t_next:"À venir · 13 modèles locaux dans la file",
+ t_next:"À venir · 14 modèles en cours de test",
  n_next:"Chaque modèle tourne seul sur le même PC, sur MedQA, FrenchMedMCQA et les sept tâches MedHELM, l'un après l'autre, pendant que le suivant se télécharge. Avancement et heures d'arrivée sont des estimations à partir des durées habituelles (heure de Paris) et peuvent glisser ; les résultats rejoignent les autres onglets dès qu'un modèle a fini.",
- t_next_c:"Cloud · en attente de crédits API",n_next_c:"Les modèles Gemini demandent un accès API payant (≈ 120 $ par modèle pour le protocole complet). Ils démarrent dès que les crédits sont disponibles.",
- eta:"Prévu",kind:{med:"médical",reason:"raisonnement"},q_wait:"en file",q_dl:"téléchargé · en file",q_run:"en test",q_check:"vérification",q_slot:"créneau",q_all:"File entière · avancement estimé",q_cred:"en attente de crédits",q_tbd:"à fixer",
+ t_next_c:"Cloud",n_next_c:"Les modèles Gemini, avec le même protocole que les autres modèles cloud.",
+ eta:"Prévu",kind:{med:"médical",reason:"raisonnement"},q_wait:"en file",q_dl:"téléchargé · en file",q_run:"en test",q_check:"vérification",q_slot:"créneau",q_all:"File entière · avancement estimé",q_cred:"à venir",q_tbd:"à fixer",
  nut:[["98,3 %","var(--cloud)","Les modèles cloud mènent sur tous les examens","Fable 5.2 sur MedQA, Astra 6.2 à 97,4 % : les deux ne sont pas significativement différents (p = 0,12). Mistral Large 4 suit à 94,6 %."],
   ["85,8 %","var(--local)","Qwen3.6 est le meilleur modèle à faire tourner soi-même","Significativement au-dessus de tous les autres modèles locaux sur MedQA et en français (p < 0,001 vs gpt-oss sur MedQA), avec seulement 3 B paramètres actifs par mot."],
   ["26 → 94 %","var(--dk)","Le français départage bien mieux que l'anglais","FrenchMedMCQA (réponse exacte) va de 26 % à 94 % ; MedQA seulement de 61 % à 98 %. Tous les modèles font moins bien en français."],
@@ -683,7 +683,7 @@ function render(){
  const t=T[L];document.documentElement.lang=L;
  document.querySelectorAll("[data-i]").forEach(e=>{const v=t[e.dataset.i];if(typeof v==="string")e.innerHTML=v});
  ["en","fr"].forEach(k=>document.getElementById("b-"+k).setAttribute("aria-pressed",L===k));
- document.getElementById("facts").innerHTML=[["9",t.f[0],"var(--local)"],["+15",t.f[1],"var(--cloud)","#next"],["10",t.f[2],"var(--dk)"],["≈4 000",t.f[3],"var(--dt)"],["2",t.f[4],"var(--ds)"]].map(([b,s,c,h],i)=>h?`<a class="fact" href="${h}" style="--c:${c};--dl:${i*80}ms"><b>${b}</b><span>${s} →</span></a>`:`<div class="fact" style="--c:${c};--dl:${i*80}ms"><b>${b}</b><span>${s}</span></div>`).join("");
+ document.getElementById("facts").innerHTML=[["23",t.f[0],"var(--ink)"],["9",t.f[1],"var(--local)","#composite"],["14",t.f[2],"var(--cloud)","#next"],["10",t.f[3],"var(--dk)"],["≈4 000",t.f[4],"var(--dt)"],["2",t.f[5],"var(--ds)"]].map(([b,s,c,h],i)=>h?`<a class="fact" href="${h}" style="--c:${c};--dl:${i*80}ms"><b>${b}</b><span>${s} →</span></a>`:`<div class="fact" style="--c:${c};--dl:${i*80}ms"><b>${b}</b><span>${s}</span></div>`).join("");
  const ah=L==="en"?["hours","M tokens","kWh","models","items"]:["heures","M tokens","kWh","modèles","items"];
  const rows=[...ABOUT,[L==="en"?"Whole campaign":"Campagne entière","9","≈ 80,000","≈ 72","≈ 60","≈ 25"]];
  document.getElementById("about").innerHTML=rows.map((r,i)=>{const tot=i===rows.length-1,c=tot?"var(--local)":r[0].includes("cloud")?"var(--cloud)":"var(--dk)";
