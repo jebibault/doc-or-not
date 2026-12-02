@@ -24,6 +24,8 @@ Results are provisional while the last MedHELM runs finish. For research and inf
 | GPT-6.2 Astra | cloud | OpenAI | undisclosed | undisclosed | medium |
 | Mistral Large 4 | cloud | Mistral AI | MoE | ≈ 1,050 B / ≈ 50 B | medium |
 
+**Coming next** (being tested, model alone; expected 3–5 December 2026): MedGemma-4B, Gemma 3 27B, Gemma 3 12B, Qwen3-14B, Phi-4, Mistral Nemo, BioMistral-7B, OpenBioLLM-8B, Phi-4-reasoning, DeepSeek-R1-Distill-Qwen-14B, Qwen3-32B, DeepSeek-R1-Distill-Qwen-32B, QwQ-32B.
+
 Local models run 4-bit (Ollama, Q4), greedy decoding, on a home PC (RTX 4070 SUPER, 12 GB).
 
 ## Benchmarks

@@ -156,6 +156,12 @@ footer{display:none}
 .mini{background:var(--soft);border-radius:12px;padding:14px;display:grid;gap:6px;align-content:start}
 .mini b{font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c,var(--muted))}
 .mini p{margin:0;font-size:14px;line-height:1.55}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.next .bench{gap:6px;border-style:dashed}
+.next .bench h3{font:400 16px/1.3 var(--sans);margin:0}
+.next .bench p{font-size:13.5px;color:var(--muted);margin:0}
+.next .eta{font:400 12px var(--mono);color:var(--c)}
+.next .bench::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
 .nut{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
 .nut .bench b.k{font:200 40px/1 var(--sans);color:var(--c)}
 .nut .bench h3{font:400 17px/1.3 var(--sans);margin:0}
@@ -269,6 +275,8 @@ table.about tr.tot td{font-weight:500;border-top:2px solid var(--rule)}
 
 <section data-tab="overview"><h2 data-i="t_nut"></h2><div class="nut" id="nut"></div></section>
 
+<section data-tab="overview" id="next-models"><h2 data-i="t_next"></h2><p class="note" data-i="n_next"></p><div class="next" id="next"></div></section>
+
 <section data-tab="composite"><h2 data-i="t_comp"></h2><p class="note" data-i="n_comp"></p>
   <div class="legend"><span><i style="background:var(--dk)"></i><span data-i="lk"></span></span><span><i style="background:var(--dt)"></i><span data-i="lt"></span></span><span><i style="background:var(--ds)"></i><span data-i="ls"></span></span><span><i style="background:var(--local)"></i>local</span><span><i style="background:var(--cloud)"></i>cloud</span></div>
   <div class="formula" id="formula"></div>
@@ -377,6 +385,9 @@ const T={en:{
  n_about:"Designed and run by Jean-Emmanuel Bibault, MD, PhD. Run from 30 November to 3 December 2026 on three machines at home: a Windows PC with an RTX 4070 SUPER (12 GB) running every local model, a laptop with a GTX 1060 playing the simulated patient, and a MacBook Air orchestrating. Cloud models were called through their own subscriptions or API.",
  n_about2:"Estimates. Compute time from the run logs. Tokens from items × typical prompt length (MedQA ≈ 250, FrenchMedMCQA ≈ 200, MedHELM ≈ 600 tokens) plus answers, reasoning tokens included for cloud models. Energy: PC under load ≈ 350 W (GPU ≈ 220 W + CPU and system), laptop ≈ 120 W; ≈ 25 kWh for the whole campaign, about €6 of electricity and ≈ 1.3 kg CO₂ on the French grid (≈ 50 g/kWh). Cloud providers do not publish per-request energy, so cloud energy is not counted (n/d).",
  t_nut:"Results in a nutshell",
+ t_next:"Coming next · 13 more local models",
+ n_next:"Being tested now on the same PC, model alone, on MedQA, FrenchMedMCQA and the seven MedHELM tasks, one after the other. Expected arrival times are estimates and can slip; results are added here as each model finishes.",
+ eta:"ETA",kind:{med:"medical",reason:"reasoning"},
  nut:[["98.3%","var(--cloud)","Cloud models lead every exam","Fable 5.2 on MedQA, Astra 6.2 at 97.4%: the two are not significantly different (p = 0.12). Mistral Large 4 follows at 94.6%."],
   ["85.8%","var(--local)","Qwen3.6 is the best model you can run yourself","Significantly above every other local model on MedQA and in French (p < 0.001 vs gpt-oss on MedQA), with only 3 B parameters active per word."],
   ["26 → 94%","var(--dk)","French separates models far more than English","FrenchMedMCQA exact match spans 26% to 94%; MedQA only 61% to 98%. Every model scores lower in French."],
@@ -431,6 +442,9 @@ fr:{
  n_about:"Conçu et mené par Jean-Emmanuel Bibault, MD, PhD. Exécuté du 30 novembre au 3 décembre 2026 sur trois machines à domicile : un PC Windows avec une RTX 4070 SUPER (12 Go) pour tous les modèles locaux, un portable avec une GTX 1060 qui joue le patient simulé, et un MacBook Air pour l'orchestration. Les modèles cloud ont été appelés via leurs propres abonnements ou API.",
  n_about2:"Estimations. Temps de calcul d'après les journaux. Tokens = items × longueur typique du prompt (MedQA ≈ 250, FrenchMedMCQA ≈ 200, MedHELM ≈ 600 tokens) plus les réponses, tokens de raisonnement compris pour les modèles cloud. Énergie : PC en charge ≈ 350 W (GPU ≈ 220 W + CPU et système), portable ≈ 120 W ; ≈ 25 kWh pour toute la campagne, soit environ 6 € d'électricité et ≈ 1,3 kg de CO₂ sur le réseau français (≈ 50 g/kWh). Les fournisseurs cloud ne publient pas l'énergie par requête : elle n'est pas comptée (n/d).",
  t_nut:"Les résultats en bref",
+ t_next:"Bientôt · 13 modèles locaux de plus",
+ n_next:"En cours de test sur le même PC, modèle seul, sur MedQA, FrenchMedMCQA et les sept tâches MedHELM, l'un après l'autre. Les heures d'arrivée sont des estimations et peuvent glisser ; les résultats s'ajoutent ici dès qu'un modèle a fini.",
+ eta:"Prévu",kind:{med:"médical",reason:"raisonnement"},
  nut:[["98,3 %","var(--cloud)","Les modèles cloud mènent sur tous les examens","Fable 5.2 sur MedQA, Astra 6.2 à 97,4 % : les deux ne sont pas significativement différents (p = 0,12). Mistral Large 4 suit à 94,6 %."],
   ["85,8 %","var(--local)","Qwen3.6 est le meilleur modèle à faire tourner soi-même","Significativement au-dessus de tous les autres modèles locaux sur MedQA et en français (p < 0,001 vs gpt-oss sur MedQA), avec seulement 3 B paramètres actifs par mot."],
   ["26 → 94 %","var(--dk)","Le français départage bien mieux que l'anglais","FrenchMedMCQA (réponse exacte) va de 26 % à 94 % ; MedQA seulement de 61 % à 98 %. Tous les modèles font moins bien en français."],
@@ -576,6 +590,23 @@ function drawGM(){
    el(s,"text",{x:d>=0?mid-8:mid+8,y:y+13,"text-anchor":d>=0?"end":"start",class:"lbl"},n);
    el(s,"text",{x:d>=0?x+w+6:x-6,y:y+13,"text-anchor":d>=0?"start":"end",class:"pv",style:"fill:var(--ink)"},`${d>=0?"+":""}${d.toFixed(1)} · ${fp(p)}`)});
   const d=document.createElement("div");d.appendChild(s);box.appendChild(d)})}
+const NEXT=[
+ ["MedGemma-4B","4 B dense",3,"med","3 Dec, early morning","3 déc., petit matin","Medical vs general at phone size, against Qwen3-4B","Médical contre généraliste à taille de téléphone, face à Qwen3-4B"],
+ ["Gemma 3 27B","27 B dense",17,"gen","3 Dec, morning","3 déc., matin","MedGemma-27B's base model: does medical training help?","Le modèle de base de MedGemma-27B : l'entraînement médical aide-t-il ?"],
+ ["Gemma 3 12B","12 B dense",8,"gen","3 Dec, midday","3 déc., midi","Mid-size Google model","Modèle Google de taille moyenne"],
+ ["Qwen3-14B","14 B dense",9,"gen","3 Dec, early afternoon","3 déc., début d'après-midi","Size step between Qwen3-4B and Qwen3-30B","Palier de taille entre Qwen3-4B et Qwen3-30B"],
+ ["Phi-4","14 B dense",9,"gen","3 Dec, afternoon","3 déc., après-midi","Microsoft's small model","Le petit modèle de Microsoft"],
+ ["Mistral Nemo","12 B dense",8,"gen","3 Dec, afternoon","3 déc., après-midi","Mistral AI, strong in French","Mistral AI, bon en français"],
+ ["BioMistral-7B","7 B dense",5,"med","3 Dec, evening","3 déc., soir","Medical and French; short 2k context, some MedHELM tasks may not fit","Médical et français ; contexte court (2k), certaines tâches MedHELM pourraient ne pas passer"],
+ ["OpenBioLLM-8B","8 B dense",5,"med","3 Dec, evening","3 déc., soir","Medical fine-tune of Llama 3","Version médicale de Llama 3"],
+ ["Phi-4-reasoning","14 B dense",9,"reason","4 Dec, night","4 déc., nuit","Reasoning version of Phi-4","Version raisonnement de Phi-4"],
+ ["DeepSeek-R1-Distill-Qwen-14B","14 B dense",9,"reason","4 Dec, early morning","4 déc., petit matin","Reasoning, distilled from DeepSeek-R1","Raisonnement, distillé de DeepSeek-R1"],
+ ["Qwen3-32B","32 B dense",19,"gen","4 Dec, morning","4 déc., matin","Largest dense Qwen3","Le plus grand Qwen3 dense"],
+ ["DeepSeek-R1-Distill-Qwen-32B","32 B dense",19,"reason","5 Dec","5 déc.","Large reasoning model, half on CPU: slow","Grand modèle de raisonnement, à moitié sur le processeur : lent"],
+ ["QwQ-32B","32 B dense",19,"reason","5 Dec, evening","5 déc., soir","Qwen's reasoning model, half on CPU: slow","Le modèle de raisonnement de Qwen, à moitié sur le processeur : lent"]];
+function drawNext(){
+ const t=T[L],col={med:"var(--dk)",gen:"var(--local)",reason:"var(--dt)"};
+ document.getElementById("next").innerHTML=NEXT.map(([n,p,gb,k,ee,ef,we,wf],i)=>`<div class="bench" style="--c:${col[k]};--dl:${i*50}ms"><span class="eta">${t.eta} ${L==="en"?ee:ef}</span><h3>${n}</h3><div class="chips"><span class="chip">${p}</span><span class="chip">${gb} ${L==="en"?"GB":"Go"}</span>${k!=="gen"?`<span class="chip ${k==="reason"?"reason":""}">${t.kind[k]}</span>`:""}<span class="chip">${t.pending}</span></div><p>${L==="en"?we:wf}</p></div>`).join("")}
 function drawNut(){
  document.getElementById("nut").innerHTML=T[L].nut.map(([k,c,h,p],i)=>`<div class="bench" style="--c:${c};--dl:${i*70}ms"><b class="k">${k}</b><h3>${h}</h3><p>${p}</p></div>`).join("")}
 
@@ -653,7 +684,7 @@ function render(){
    <div><h3>${n}</h3><div class="chips"><span class="chip d">${t.d[d][0]}</span><span class="chip">${lg}</span><span class="chip">${it} ${L==="en"?"items":"items"}</span></div></div></div>
    <p>${w}</p><div class="strip">${strip(COL[n],dl+200)}</div>
    <details><summary>${L==="en"?"How it is scored":"Comment c'est noté"}</summary><p>${h}</p><p>${sc}</p></details></div>`}).join("");
- drawComp(); drawNut(); drawCI(); drawGM(); drawDon(); drawTabs(); fromHash(false); drawSocial();
+ drawComp(); drawNut(); drawNext(); drawCI(); drawGM(); drawDon(); drawTabs(); fromHash(false); drawSocial();
  const minis=(id,arr,cols)=>document.getElementById(id).innerHTML=arr.map(([b,txt],i)=>`<div class="mini" style="--c:${cols[i%cols.length]}"><b>${b}</b><p>${txt}</p></div>`).join("");
  minis("estim",t.est,["var(--dk)","var(--dt)","var(--local)","var(--cloud)"]);
  minis("meth",t.meth,["var(--local)","var(--cloud)","var(--dk)","var(--ds)"]);
