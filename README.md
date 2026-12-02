@@ -93,4 +93,8 @@ Simulated patients and an LLM judge, without physician validation yet. Results d
 
 Designed and run by **Jean-Emmanuel Bibault, MD, PhD** · [GitHub](https://github.com/jebibault) · [LinkedIn](https://www.linkedin.com/in/jebibault) · [X](https://x.com/jebibault)
 
+## License
+
+Code: [MIT](LICENSE). Benchmark datasets keep their own licenses and are not redistributed here.
+
 Model names and trademarks belong to their owners; this benchmark is not affiliated with or endorsed by any model provider.
