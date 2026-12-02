@@ -101,6 +101,7 @@ footer{display:none}
 .cta:focus-visible,.mailrow button:focus-visible,.mailrow a:focus-visible{outline:2px solid var(--cloud);outline-offset:3px}
 .contact .mini{background:var(--paper)}
 .contact{background:linear-gradient(120deg,color-mix(in srgb,var(--local) 12%,var(--paper)),color-mix(in srgb,var(--cloud) 12%,var(--paper)))}
+.cform{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}.cform label{display:grid;gap:6px;font-size:13px;color:var(--muted)}.cform .wide{grid-column:1/-1}.cform input,.cform select,.cform textarea{font:400 15px var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;width:100%}.cform textarea{resize:vertical}.cform input:focus-visible,.cform select:focus-visible,.cform textarea:focus-visible{outline:2px solid var(--cloud);outline-offset:1px}.cform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.cform .frow{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.cform button{border:0;cursor:pointer}.cform button[disabled]{opacity:.6;cursor:wait}#fstatus.ok{color:var(--local)}#fstatus.err{color:var(--ds)}
 .mailrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .mailrow code{font:400 16px var(--mono);padding:10px 14px;border-radius:10px;background:var(--paper);border:1px solid var(--rule);user-select:all}
 .mailrow button,.mailrow a{font:400 14px var(--sans);padding:10px 16px;border-radius:999px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;text-decoration:none}
@@ -288,8 +289,15 @@ table.about tr.tot td{font-weight:500;border-top:2px solid var(--rule)}
 
 <section id="contact" class="contact" data-tab="about"><h2 data-i="t_contact"></h2>
   <div class="minis"><div class="mini" style="--c:var(--cloud)"><b data-i="ct1"></b><p data-i="ct1p"></p></div><div class="mini" style="--c:var(--ds)"><b data-i="ct2"></b><p data-i="ct2p"></p></div></div>
-  <div class="mailrow"><code id="mail"></code><button id="copy" type="button" data-i="copy"></button><a id="mailto" class="cta c1" style="padding:10px 18px" href="#contact" data-i="write"></a></div>
-  <p class="note" id="copied" aria-live="polite"></p></section>
+  <form id="cform" class="cform" novalidate>
+    <label><span data-i="f_topic"></span><select name="topic" id="f-topic"><option value="model" data-i="f_t1"></option><option value="support" data-i="f_t2"></option><option value="other" data-i="f_t3"></option></select></label>
+    <label><span data-i="f_name"></span><input name="name" maxlength="100" autocomplete="name"></label>
+    <label><span data-i="f_email"></span><input name="email" type="email" maxlength="200" required autocomplete="email"></label>
+    <label class="wide"><span data-i="f_msg"></span><textarea name="message" rows="6" minlength="10" maxlength="5000" required></textarea></label>
+    <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <div class="wide frow"><button type="submit" class="cta c1" data-i="f_send"></button><span class="note" data-i="f_priv"></span></div>
+    <p class="wide note" id="fstatus" role="status" aria-live="polite"></p>
+  </form></section>
 <section data-tab="about"><h2 data-i="t_meth"></h2><div class="minis" id="meth"></div></section>
 </div>
 
@@ -378,7 +386,7 @@ const T={en:{
  hv_t:"Composite score · provisional",hv_n:"Mean of knowledge, clinical tasks and safety. ° hatched: knowledge only so far (MedHELM running). * awaiting re-scoring. Green: runs on your own computer. Blue: cloud.",
  cta:"See a model we should benchmark?",
  t_contact:"Get in touch",ct1:"Suggest a model",ct1p:"Open weights or commercial, general or medical: send its name, and an API or download link if you have one. Every new model goes through the same protocol and joins the leaderboard.",ct2:"Support the project",ct2p:"Help fund a machine with more memory, so the large open models can be tested locally too.",
- copy:"Copy address",write:"Write an email",copied:"Address copied.",
+ f_topic:"Subject",f_t1:"Suggest a model",f_t2:"Support the project",f_t3:"Something else",f_name:"Name (optional)",f_email:"Your email, so I can reply",f_msg:"Message",f_send:"Send",f_priv:"Sent to me by email; nothing is stored on this site.",f_sending:"Sending…",f_ok:"Thank you, your message has been sent.",f_bad_email:"Please enter a valid email address.",f_bad_msg:"Please write a message of at least 10 characters.",f_rate:"Too many messages for now; please try again in an hour.",f_err:"The message could not be sent. Please try again later.",
  t_bench:"The benchmarks",n_bench:"Each card shows the question format, what the test asks, and where every model lands (the larger dot is the best). MedHELM tasks run through Stanford's HELM framework, capped at 1,000 items each.",
  lk:"Knowledge",lt:"Clinical tasks",ls:"Safety & bias",
  m1:"Method. Local models: Ollama, 4-bit, greedy; letters from first-token scores. Cloud models: their own interfaces, medium reasoning, letters read from the answer. 95% CIs (Wilson); differences tested with paired exact McNemar tests (Holm).",
@@ -432,7 +440,7 @@ fr:{
  hv_t:"Score composite · provisoire",hv_n:"Moyenne des connaissances, des tâches cliniques et de la sécurité. ° hachuré : connaissances seulement pour l'instant (MedHELM en cours). * en attente de re-notation. Vert : tourne sur votre ordinateur. Bleu : cloud.",
  cta:"Un modèle à tester ?",
  t_contact:"Me contacter",ct1:"Proposer un modèle",ct1p:"Ouvert ou commercial, généraliste ou médical : envoyez son nom, et un lien d\'API ou de téléchargement si vous en avez un. Chaque nouveau modèle suit le même protocole et rejoint le classement.",ct2:"Soutenir le projet",ct2p:"Aidez à financer une machine avec plus de mémoire, pour tester aussi les grands modèles ouverts en local.",
- copy:"Copier l'adresse",write:"Écrire un e-mail",copied:"Adresse copiée.",
+ f_topic:"Objet",f_t1:"Proposer un modèle",f_t2:"Soutenir le projet",f_t3:"Autre chose",f_name:"Nom (facultatif)",f_email:"Votre e-mail, pour que je puisse répondre",f_msg:"Message",f_send:"Envoyer",f_priv:"Envoyé par e-mail ; rien n'est conservé sur ce site.",f_sending:"Envoi…",f_ok:"Merci, votre message a bien été envoyé.",f_bad_email:"Merci d'indiquer une adresse e-mail valide.",f_bad_msg:"Merci d'écrire un message d'au moins 10 caractères.",f_rate:"Trop de messages pour le moment ; réessayez dans une heure.",f_err:"Le message n'a pas pu être envoyé. Réessayez plus tard.",
  t_bench:"Les benchmarks",n_bench:"Chaque carte montre le format des questions, ce que le test demande et où se place chaque modèle (le plus gros point est le meilleur). Les tâches MedHELM passent par le framework HELM de Stanford, plafonnées à 1 000 items chacune.",
  lk:"Connaissances",lt:"Tâches cliniques",ls:"Sécurité & biais",
  m1:"Méthode. Modèles locaux : Ollama, 4 bits, décodage glouton ; lettres par score du premier token. Modèles cloud : leurs propres interfaces, raisonnement moyen, lettres lues dans la réponse. IC 95 % (Wilson) ; différences testées par McNemar exact apparié (Holm).",
@@ -661,13 +669,20 @@ function render(){
   done.forEach((m,k)=>{el(s,"rect",{x:p+k*170,y:H-14,width:10,height:10,rx:2,fill:pal[k]});el(s,"text",{x:p+k*170+16,y:H-5},m.n)});
   document.getElementById("c_helm").replaceChildren(s)}
 }
-// Contact address: assembled in the browser so address-harvesting robots reading the HTML do not find it.
-const MAIL="";
-document.getElementById("mail").textContent=MAIL;
-document.getElementById("mailto").href="mailto:"+MAIL+"?subject=Medical%20AI%20benchmark";
-document.getElementById("copy").onclick=()=>{const done=()=>{document.getElementById("copied").textContent=T[L].copied};
- try{navigator.clipboard.writeText(MAIL).then(done,()=>{const r=document.createRange();r.selectNodeContents(document.getElementById("mail"));const sel=getSelection();sel.removeAllRanges();sel.addRange(r)})}
- catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById("mail"));const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}};
+// Contact form: the message goes to contact.php on this site, which emails it; no address appears in the page.
+{const f=document.getElementById("cform"),st=document.getElementById("fstatus");let tok=null;
+ const getTok=()=>tok||(tok=fetch("contact.php",{cache:"no-store"}).then(r=>r.json()).catch(()=>null));
+ getTok(); // at load: the server ignores messages sent less than 3 s after the token, so it must not wait for the submit
+ const say=(k,c)=>{st.textContent=T[L][k];st.className="wide note "+(c||"")};
+ f.addEventListener("submit",async e=>{e.preventDefault();const d=new FormData(f);
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.get("email")||""))return say("f_bad_email","err");
+  if((d.get("message")||"").trim().length<10)return say("f_bad_msg","err");
+  const b=f.querySelector("button");b.disabled=true;say("f_sending");
+  try{const t=await getTok();if(!t)throw 0;d.append("t",t.t);d.append("s",t.s);
+   const r=await fetch("contact.php",{method:"POST",body:d}),j=await r.json().catch(()=>({}));
+   if(j.ok){say("f_ok","ok");f.reset()}else say(r.status===429?"f_rate":j.e==="email"?"f_bad_email":j.e==="message"?"f_bad_msg":"f_err","err");
+   if(j.e==="expired"||j.e==="token")tok=null}
+  catch(_){tok=null;say("f_err","err")}finally{b.disabled=false}})}
 document.getElementById("b-en").onclick=()=>{L="en";render()};
 document.getElementById("b-fr").onclick=()=>{L="fr";render()};
 render();
