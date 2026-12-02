@@ -677,6 +677,29 @@ const ICO={"X / Twitter":'<path d="M3 3h4.6l4.1 5.6L16.6 3H20l-6.6 7.6L21 21h-4.
 function drawSocial(){document.getElementById("social").innerHTML=SOCIAL.filter(x=>x[1]).map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${n}" title="${n}"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">${ICO[n]}</svg></a>`).join("")}
 
 // hand-placed chart labels (no overlaps): [dx, dy, anchor]
+// Automatic label placement for scatter plots: tries positions around each point (then further out, with a leader line)
+// and keeps the one that overlaps no other label, point or guide line and stays inside the plot.
+const _cv=document.createElement("canvas").getContext("2d");
+function tw(t){_cv.font='400 12px Inter, system-ui, -apple-system, sans-serif';return _cv.measureText(t).width}
+function placeLabels(s,pts,box,lines){
+ const placed=[],h=13,ov=(a,b)=>Math.max(0,Math.min(a.x2,b.x2)-Math.max(a.x1,b.x1))*Math.max(0,Math.min(a.y2,b.y2)-Math.max(a.y1,b.y1));
+ const segHits=(r,[x1,y1,x2,y2])=>{let n=0;for(let k=0;k<=24;k++){const x=x1+(x2-x1)*k/24,y=y1+(y2-y1)*k/24;if(x>r.x1-2&&x<r.x2+2&&y>r.y1-2&&y<r.y2+2)n++}return n};
+ const order=pts.map((p,i)=>[i,pts.filter(q=>q!==p&&Math.hypot(q.x-p.x,q.y-p.y)<90).length]).sort((a,b)=>b[1]-a[1]).map(a=>a[0]);
+ const out=[];
+ for(const i of order){const p=pts[i],w=tw(p.t),best={sc:1e9};
+  for(const d of [p.r+5,p.r+16,p.r+30])for(const [dx,dy] of [[1,0],[-1,0],[0,-1],[0,1],[.75,-.75],[-.75,-.75],[.75,.75],[-.75,.75]]){
+   const cx=p.x+dx*d,cy=p.y+dy*d,x1=dx>0.1?cx:dx<-0.1?cx-w:cx-w/2,y1=dy>0.1?cy:dy<-0.1?cy-h:cy-h/2,r={x1,y1,x2:x1+w,y2:y1+h};
+   let sc=(d-p.r)*0.6+(dy!==0&&dx===0?3:0);
+   if(r.x1<box.x1||r.x2>box.x2||r.y1<box.y1||r.y2>box.y2)sc+=5000;
+   for(const q of placed)sc+=ov(r,q)*20;
+   for(const q of pts)sc+=ov(r,{x1:q.x-q.r-2,y1:q.y-q.r-2,x2:q.x+q.r+2,y2:q.y+q.r+2})*30;
+   for(const L of lines||[])sc+=segHits(r,L)*40;
+   if(sc<best.sc)Object.assign(best,{sc,r,d,cx,cy})}
+  placed.push(best.r);out[i]=best}
+ pts.forEach((p,i)=>{const b=out[i];
+  if(b.d>p.r+8){const tx=Math.max(b.r.x1,Math.min(p.x,b.r.x2)),ty=Math.max(b.r.y1,Math.min(p.y,b.r.y2));
+   el(s,"line",{x1:p.x,y1:p.y,x2:tx,y2:ty,stroke:"var(--muted)","stroke-width":.8,opacity:.7})}
+  el(s,"text",{x:b.r.x1,y:b.r.y2-2.5,class:"lbl"},p.t)})}
 const LS={"Qwen3.6-35B-A3B":[-14,4,"end"],"gpt-oss-20b":[14,4,"start"],"Qwen3-30B-A3B":[14,4,"start"],"Mistral-Small-3.2":[-14,-6,"end"],"MedGemma-27B":[14,14,"start"],"Qwen3-4B":[14,4,"start"]};
 const LF={"Fable 5.2":[-10,-10,"end"],"Astra 6.2":[-10,14,"end"],"Mistral Large 4":[-10,10,"end"],"Qwen3.6-35B-A3B":[-10,4,"end"],"gpt-oss-20b":[10,16,"start"],"Qwen3-30B-A3B":[8,-10,"start"],"MedGemma-27B":[-10,4,"end"],"Mistral-Small-3.2":[-10,4,"end"],"Qwen3-4B":[10,4,"start"]};
 function render(){
@@ -725,9 +748,9 @@ function render(){
  {const loc=M.filter(m=>m.gb),W=520,H=340,p=46,sx=v=>p+(v/24)*(W-p-20),sy=v=>H-p-((v-35)/(80-35))*(H-p-16),s=svg(W,H);
   for(let v=0;v<=24;v+=4){el(s,"line",{x1:sx(v),x2:sx(v),y1:16,y2:H-p,stroke:"var(--rule)"});el(s,"text",{x:sx(v),y:H-p+16,"text-anchor":"middle"},v+" GB")}
   for(let v=40;v<=80;v+=10){el(s,"line",{x1:p,x2:W-20,y1:sy(v),y2:sy(v),stroke:"var(--rule)"});el(s,"text",{x:p-6,y:sy(v)+4,"text-anchor":"end"},v)}
-  loc.forEach(m=>{const moe=/MoE/.test(m.p),x=sx(m.gb),y=sy(m.kq);
-   el(s,"circle",{cx:x,cy:y,r:9,fill:moe?"var(--paper)":"var(--local)",stroke:"var(--local)","stroke-width":2.5});
-   const o=LS[m.n]||[14,4,"start"];el(s,"text",{x:x+o[0],y:y+o[1],"text-anchor":o[2],class:"lbl"},m.n)});
+  const pts=loc.map(m=>{const moe=/MoE/.test(m.p),x=sx(m.gb),y=sy(m.kq);
+   el(s,"circle",{cx:x,cy:y,r:9,fill:moe?"var(--paper)":"var(--local)",stroke:"var(--local)","stroke-width":2.5});return {x,y,r:11,t:m.n}});
+  placeLabels(s,pts,{x1:p+2,y1:4,x2:W-4,y2:H-p-2});
   document.getElementById("c_size").replaceChildren(s)}
  // EN vs FR
  {const W=520,H=360,p=46,sx=v=>p+(v-55)/(100-55)*(W-p-20),sy=v=>H-p-(v-20)/(100-20)*(H-p-16),s=svg(W,H);
@@ -736,8 +759,8 @@ function render(){
   el(s,"line",{x1:sx(55),y1:sy(55),x2:sx(100),y2:sy(100),stroke:"var(--muted)","stroke-dasharray":"4 4"});
   el(s,"text",{x:(W+p)/2,y:H-8,"text-anchor":"middle"},"MedQA (EN)");
   el(s,"text",{x:12,y:H/2,transform:`rotate(-90 12 ${H/2})`,"text-anchor":"middle"},"FrenchMedMCQA (FR)");
-  M.forEach((m,i)=>{const x=sx(m.s[0]),y=sy(m.s[1]);el(s,"circle",{cx:x,cy:y,r:6,fill:col(m.w)});
-   const o=LF[m.n]||[10,4,"start"];el(s,"text",{x:x+o[0],y:y+o[1],"text-anchor":o[2],class:"lbl"},m.n)});
+  const pts=M.map(m=>{const x=sx(m.s[0]),y=sy(m.s[1]);el(s,"circle",{cx:x,cy:y,r:6,fill:col(m.w)});return {x,y,r:7,t:m.n}});
+  placeLabels(s,pts,{x1:p+2,y1:4,x2:W-4,y2:H-p-2},[[sx(55),sy(55),sx(100),sy(100)]]);
   document.getElementById("c_lang").replaceChildren(s)}
  // MedHELM grouped bars
  {const done=M.filter(m=>m.s.slice(3).every(v=>v!=null)),idx=[3,4,5,6,7,8,9],W=900,H=300,p=40,gw=(W-p-10)/idx.length,bw=(gw-16)/done.length,sy=v=>H-p-v/100*(H-p-16),s=svg(W,H),pal=["var(--h5)","var(--local)","var(--h3)","var(--muted)"];
