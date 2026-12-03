@@ -678,7 +678,7 @@ const NEXTC=[
  ["Muse Spark Open","Meta · cloud","Meta's largest open model (816 B, 42 B active), too big for this PC: full protocol through a hosting provider","Le plus grand modèle ouvert de Meta (816 B, 42 B actifs), trop grand pour ce PC : protocole complet via un hébergeur"],
  [{en:"Gemini 4 family",fr:"Famille Gemini 4"},"Google · cloud","The other Gemini 4 models, under the same protocol, as new releases ship","Les autres modèles Gemini 4, avec le même protocole, au fil des sorties"]];
 // Simulated consultations (ECOS): runs done per doctor at time t (FR, EN, of 150 each), rate per hour over the last hours, ETA; refreshed by site_update.py
-const ECOS={t:"2026-12-03T10:44+01:00",d:[["Mistral Large 4",147,0,33.0,"2026-12-03T15:15+01:00"],["Fable 5.2",129,0,35.5,"2026-12-03T15:30+01:00"],["Astra 6.2",25,0,4.2,"2026-12-06T04:30+01:00"]]};
+const ECOS={t:"2026-12-03T12:43+01:00",d:[["Mistral Large 4",150,41,22.5,"2026-12-03T17:30+01:00"],["Fable 5.2",150,39,30.5,"2026-12-03T16:15+01:00"],["Astra 6.2",26,0,3.7,"2026-12-06T15:15+01:00"]]};
 function fmtWhen(iso){return new Intl.DateTimeFormat(L==="en"?"en-GB":"fr-FR",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"}).format(new Date(iso))}
 function drawNext(){
  const t=T[L],now=Date.now(),col={med:"var(--dk)",gen:"var(--local)",reason:"var(--dt)"};
