@@ -1,6 +1,6 @@
 # Doc or Not?
 
-**One benchmark to rule them all.** An independent benchmark of medical AI models, local and cloud, in English and in French.
+An independent benchmark of medical AI models, local and cloud, in English and in French.
 
 **Results page: [prbibault.fr/doc-or-not](https://prbibault.fr/doc-or-not)** (also in this repo as [`index.html`](index.html))
 

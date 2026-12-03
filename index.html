@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Doc or Not? An independent benchmark of local and cloud medical AI models in English and French, with 95% confidence intervals and a composite score.">
-<meta property="og:title" content="Doc or Not? One benchmark to rule them all">
+<meta property="og:title" content="Doc or Not?">
 <meta property="og:description" content="An independent benchmark of 23 local and cloud medical AI models, in English and French.">
 <link rel="canonical" href="https://prbibault.fr/doc-or-not/">
 <meta property="og:type" content="website">
@@ -13,16 +13,16 @@
 <meta property="og:image" content="https://prbibault.fr/doc-or-not/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Doc or not? One benchmark to rule them all: an independent benchmark of local and cloud medical AI models.">
+<meta property="og:image:alt" content="Doc or not? An independent benchmark of local and cloud medical AI models.">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@jebibault">
 <meta name="twitter:creator" content="@jebibault">
-<meta name="twitter:title" content="Doc or Not? One benchmark to rule them all">
+<meta name="twitter:title" content="Doc or Not?">
 <meta name="twitter:description" content="An independent benchmark of 23 local and cloud medical AI models, in English and French.">
 <meta name="twitter:image" content="https://prbibault.fr/doc-or-not/og.png">
-<meta name="twitter:image:alt" content="Doc or not? One benchmark to rule them all.">
+<meta name="twitter:image:alt" content="Doc or not? An independent medical AI benchmark.">
 <meta name="author" content="Jean-Emmanuel Bibault, MD, PhD">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Doc or Not?</title>
@@ -237,9 +237,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #contact,#support{scroll-margin-top:84px}
 .donate .cta{background:linear-gradient(120deg,var(--dt),var(--ds));color:#fff}
 h1 .t2i{color:var(--local)}
-.sub{margin:0 0 clamp(10px,2svh,22px);font:200 clamp(22px,min(2.9vw,5.6svh),46px)/1.1 var(--sans);letter-spacing:-.02em;white-space:nowrap}
-.sub .g{color:var(--local)}
-@media (max-width:900px){.sub{white-space:normal;font-size:clamp(20px,6vw,34px)}}
 .whysec{border-left:4px solid var(--local)}
 .whytext{margin:0;font:300 clamp(17px,1.6vw,21px)/1.6 var(--sans);color:var(--ink)}
 .tabs{align-items:center}
@@ -299,7 +296,6 @@ table.about tr.tot td{font-weight:500;border-top:2px solid var(--rule)}
 <div class="top"><span class="eyebrow" data-i="eyebrow"></span></div>
 <div class="hgrid"><div class="hl">
 <h1 data-i="title"></h1>
-<p class="sub" data-i="sub"></p>
 <p class="lede" data-i="lede"></p>
 
 <div class="ctas"><a class="cta c1" href="#contact" data-i="cta"></a><a class="cta c2" href="#support" data-i="don_hero"></a></div>
@@ -404,7 +400,7 @@ M.forEach(m=>{m.dom={};for(const d in DOM)m.dom[d]=DOM[d].every(i=>m.s[i]!=null)
 
 const T={en:{
  eyebrow:"Independent medical AI benchmark · Dec 2026",
- title:"Doc or <span class=\"t2i\">not?</span>",sub:"One benchmark to <span class=\"g\">rule them all</span>",
+ title:"Doc or <span class=\"t2i\">not?</span>",
  lede:"23 language models, 19 that run on your own computer and 4 in the cloud, measured across English and French medical exams and the seven automatic tasks of Stanford's MedHELM. Results for the first 10 are in; the other 13 are being tested now.",
  why:"Medical AI is chosen today on numbers its makers publish: English only, one exam at a time, under conditions nobody else reproduces. Doctors, patients and hospitals need the same tests, run the same way, on every model, open weights and commercial, in English and in French.",
  draft:"Draft · provisional · MedHELM still running for 2 local models and the 3 cloud models",
@@ -463,7 +459,7 @@ const T={en:{
  m2:"Independent: run outside the model providers, with the same protocol, prompts and scoring for every model."},
 fr:{
  eyebrow:"Benchmark indépendant de l'IA médicale · déc. 2026",
- title:"Doc or <span class=\"t2i\">not?</span>",sub:"Un benchmark pour <span class=\"g\">les gouverner tous</span>",
+ title:"Doc or <span class=\"t2i\">not?</span>",
  lede:"23 modèles de langage, 19 qui tournent sur votre propre ordinateur et 4 dans le cloud, mesurés sur des examens médicaux en anglais et en français et sur les sept tâches automatiques du MedHELM de Stanford. Les résultats des 10 premiers sont là ; les 13 autres sont en cours de test.",
  why:"L\'IA médicale se choisit aujourd\'hui sur les chiffres publiés par ceux qui la fabriquent : en anglais seulement, un examen à la fois, dans des conditions que personne ne reproduit. Médecins, patients et hôpitaux ont besoin des mêmes tests, menés de la même façon sur tous les modèles, ouverts comme commerciaux, en anglais et en français.",
  draft:"Brouillon · provisoire · MedHELM encore en cours pour 2 modèles locaux et les 3 modèles cloud",
