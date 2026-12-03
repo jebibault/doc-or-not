@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Doc or Not? A living meta-benchmark of medical AI: published tests pooled into a composite score, 23 local and cloud models, in English and French, with 95% confidence intervals.">
+<meta name="description" content="Doc or Not? A living meta-benchmark of medical AI: published tests pooled into a composite score, local and cloud AI models, in English and French, with 95% confidence intervals.">
 <meta property="og:title" content="Doc or Not?">
-<meta property="og:description" content="A living meta-benchmark of medical AI: published tests pooled, 23 local and cloud models, in English and French.">
+<meta property="og:description" content="A living meta-benchmark of medical AI: published tests pooled, local and cloud AI models, in English and French.">
 <link rel="canonical" href="https://prbibault.fr/doc-or-not/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Doc or Not?">
@@ -20,7 +20,7 @@
 <meta name="twitter:site" content="@jebibault">
 <meta name="twitter:creator" content="@jebibault">
 <meta name="twitter:title" content="Doc or Not?">
-<meta name="twitter:description" content="A living meta-benchmark of medical AI: published tests pooled, 23 local and cloud models, in English and French.">
+<meta name="twitter:description" content="A living meta-benchmark of medical AI: published tests pooled, local and cloud AI models, in English and French.">
 <meta name="twitter:image" content="https://prbibault.fr/doc-or-not/og.png">
 <meta name="twitter:image:alt" content="Doc or not? An independent medical AI benchmark.">
 <meta name="author" content="Jean-Emmanuel Bibault, MD, PhD">
@@ -337,7 +337,8 @@ table.about tr.tot td{font-weight:500;border-top:2px solid var(--rule)}
   <p class="xtext" id="xtext"></p><p class="note" id="xnote"></p></div></div></section>
 
 <section data-tab="next" id="next-models"><h2 data-i="t_next"></h2><p class="note" data-i="n_next"></p><div class="qbar" id="qbar"></div><div class="next" id="next"></div>
-  <h3 class="sub3" data-i="t_next_c"></h3><p class="note" data-i="n_next_c"></p><div class="next" id="nextc"></div></section>
+  <h3 class="sub3" data-i="t_next_c"></h3><p class="note" data-i="n_next_c"></p><div class="next" id="nextc"></div>
+  <h3 class="sub3" data-i="t_ecos"></h3><p class="note" data-i="n_ecos"></p><div class="next" id="ecos"></div></section>
 
 <section data-tab="tests"><h2 data-i="t_bench"></h2><div class="legend"><span><i style="background:var(--dk)"></i><span data-i="lk"></span></span><span><i style="background:var(--dt)"></i><span data-i="lt"></span></span><span><i style="background:var(--ds)"></i><span data-i="ls"></span></span><span><i style="background:var(--local);border-radius:50%"></i>local</span><span><i style="background:var(--cloud);border-radius:50%"></i>cloud</span></div><p class="note" data-i="n_bench"></p><div class="benches" id="benches"></div></section>
 
@@ -378,11 +379,11 @@ table.about tr.tot td{font-weight:500;border-top:2px solid var(--rule)}
 // cols: MedQA, FrMCQA EMR, FrMCQA Hamming, MedCalc, Medbullets, PubMedQA, EHRSQL, RaceBias, MedHallu, MEDEC
 const B=["MedQA","FrenchMedMCQA","FrMCQA Hamming","MedCalc","Medbullets","PubMedQA","EHRSQL","RaceBias","MedHallu","MEDEC"];
 const DOM={knowledge:[0,1,4,5],tasks:[3,6,9],safety:[7,8]};
-// 95% CI (Wilson) for FrenchMedMCQA exact match; adjacent-pair p-values (paired exact McNemar, Holm over all 45 pairs)
-const CIF={"Fable 5.2":[91.7,95.5],"Astra 6.2":[89.2,93.6],"Mistral Large 4":[83.1,88.5],"Qwen3.6-35B-A3B":[65.9,73.1],"gpt-oss-20b":[59.3,66.9],"Qwen3-30B-A3B":[57.9,65.5],"MedGemma-27B":[52.8,60.6],"Mistral-Small-3.2":[57.7,65.3],"Qwen3-4B":[22.3,29.1],"MedGemma-4B":[22.9,29.8]};
-const PADJ={0:[0.123,1.63e-05,6.32e-20,0.000112,0.00925,0.00925,0.256,1e-12,0.00818],1:[0.0878,0.000779,1e-16,0.027,1.0,1.0,0.129,1.43e-35,1.0]};
+// 95% CI (Wilson) for FrenchMedMCQA exact match; adjacent-pair p-values (paired exact McNemar, Holm over all 55 pairs)
+const CIF={"Fable 5.2":[91.7,95.5],"Astra 6.2":[89.2,93.6],"Mistral Large 4":[83.1,88.5],"Qwen3.6-35B-A3B":[65.9,73.1],"gpt-oss-20b":[59.3,66.9],"Qwen3-30B-A3B":[57.9,65.5],"MedGemma-27B":[52.8,60.6],"Mistral-Small-3.2":[57.7,65.3],"Qwen3-4B":[22.3,29.1],"MedGemma-4B":[22.9,29.8],"Gemma 3 27B":[44.5,52.3]};
+const PADJ={0:[0.184,2.03e-05,8.85e-20,0.000144,0.0116,0.0116,0.284,0.284,1.16e-08,0.0103],1:[0.0878,0.000779,1.27e-16,0.027,1.0,1.0,0.129,4.41e-05,7.88e-20,1.0]};
 // MedGemma-27B vs each general model: [general score, Holm-adjusted p]
-const MEDP={0:{"Fable 5.2":[98.3,4.19e-84],"Astra 6.2":[97.4,5.55e-81],"Mistral Large 4":[94.6,3.5e-65],"Qwen3.6-35B-A3B":[85.8,7.18e-25],"gpt-oss-20b":[80.7,5.44e-08],"Qwen3-30B-A3B":[76.7,0.0049],"Mistral-Small-3.2":[71.6,0.256],"Qwen3-4B":[60.6,1.56e-17]},1:{"Fable 5.2":[93.9,2.24e-59],"Astra 6.2":[91.6,1.06e-49],"Mistral Large 4":[86.0,9.3e-39],"Qwen3.6-35B-A3B":[69.6,8.54e-09],"gpt-oss-20b":[63.2,0.0193],"Qwen3-30B-A3B":[61.7,0.0431],"Mistral-Small-3.2":[61.6,0.0431],"Qwen3-4B":[25.6,4.43e-35]}};
+const MEDP={0:{"Fable 5.2":[98.3,4.71e-84],"Astra 6.2":[97.4,6.35e-81],"Mistral Large 4":[94.6,4.08e-65],"Qwen3.6-35B-A3B":[85.8,8.62e-25],"gpt-oss-20b":[80.7,7.26e-08],"Qwen3-30B-A3B":[76.7,0.0049],"Mistral-Small-3.2":[71.6,0.256],"Gemma 3 27B":[69.6,0.00442],"Qwen3-4B":[60.6,1.95e-17]},1:{"Fable 5.2":[93.9,2.52e-59],"Astra 6.2":[91.6,1.21e-49],"Mistral Large 4":[86.0,1.09e-38],"Qwen3.6-35B-A3B":[69.6,1.07e-08],"gpt-oss-20b":[63.2,0.0193],"Qwen3-30B-A3B":[61.7,0.0431],"Mistral-Small-3.2":[61.6,0.0431],"Gemma 3 27B":[48.4,1.36e-05],"Qwen3-4B":[25.6,5.32e-35]}};
 const fp=p=>p<0.001?"p < 0.001":"p = "+(p<0.01?p.toFixed(3):p.toFixed(2));
 const M=[
  {n:"Fable 5.2",r:1,w:"cloud",o:"🇺🇸",p:"undisclosed",gb:null,ci:[97.4,98.9],s:[98.3,93.9,97.0,33.8,89.9,85.6,28.5,88.0,98.9,85.6]},
@@ -393,6 +394,7 @@ const M=[
  {n:"Qwen3-30B-A3B",w:"local",o:"🇨🇳",p:"30.5 B MoE (3.3 B active)",gb:18,ci:[74.3,79.0],s:[76.7,61.7,79.8,14.4,56.8,73.9,8.7,87.4,84.6,56.6]},
  {n:"MedGemma-27B",w:"local",o:"🇺🇸",p:"27 B dense",gb:16,ci:[70.6,75.5],s:[73.1,56.8,75.8,13.8,56.2,60.6,15.6,64.7,88.3,52.3]},
  {n:"Mistral-Small-3.2",w:"local",o:"🇫🇷",p:"24 B dense",gb:15,ci:[69.1,74.0],s:[71.6,61.6,79.0,12.8,54.9,66.4,6.2,83.2,88.9,52.1]},
+ {n:"Gemma 3 27B",w:"local",o:"🇺🇸",p:"27 B dense",gb:17,ci:[67.0,72.1],s:[69.6,48.4,71.6,null,null,null,null,null,null,null]},
  {n:"Qwen3-4B",w:"local",o:"🇨🇳",p:"4 B dense",gb:2.5,ci:[57.9,63.2],s:[60.6,25.6,57.3,9.4,43.2,69.9,10.8,55.7,78.1,52.9]},
  {n:"MedGemma-4B",w:"local",o:"🇺🇸",p:"4 B dense",gb:3,ci:[52.9,58.3],s:[55.6,26.2,50.6,0.0,40.9,63.2,11.0,50.3,0.2,51.1]}];
 const avg=a=>{const v=a.filter(x=>x!=null);return v.length?v.reduce((p,c)=>p+c,0)/v.length:null};
@@ -404,9 +406,9 @@ const T={en:{
  eyebrow:"Independent medical AI benchmark · Dec 2026",
  title:"Doc or <span class=\"t2i\">not?</span>",
  subt:"A living meta-benchmark of medical AI: published tests pooled, in English and French.",
- lede:"23 language models, 19 that run on your own computer and 4 in the cloud, measured across English and French medical exams and the seven automatic tasks of Stanford's MedHELM. Results for the first 10 are in; the other 13 are being tested now.",
+ lede:"AI models that run on your own computer or in the cloud, measured across English and French medical exams and the seven automatic tasks of Stanford's MedHELM. Results for the first 11 are in; the other 12 are being tested now.",
  why:"Medical AI is chosen today on numbers its makers publish: English only, one exam at a time, under conditions nobody else reproduces. Doctors, patients and hospitals need the same tests, run the same way, on every model, open weights and commercial, in English and in French.",
- draft:"Draft · provisional · MedHELM still running for Astra 6.2",
+ draft:"Draft · provisional · MedHELM still running for Gemma 3 27B and Astra 6.2",
  f:["models","with results","being tested","benchmarks","test items per model","languages"],
  t_comp:"Composite score · provisional ranking",
  n_comp:"Sort the cards by the composite or by any domain. Striped bars: domain not measured yet (MedHELM still running).",
@@ -424,17 +426,19 @@ const T={en:{
  t_nut:"Results in a nutshell",
  t_x:"Nine stories in one chart",n_x:"Each dot is a model. Pick a question on the left, or press ▶ for a guided tour: the dots move to their new place.",
  x_gen:"general",x_med:"medical",x_cal1:"Calibration curves are being computed",x_play:"▶ Tour",x_stop:"❚❚ Pause",x_moe:"mixture of experts (when shown)",
- t_next:"Coming next · 13 models being tested",
+ t_next:"Coming next · 12 models being tested",
  n_next:"Each model runs alone on the same PC, on MedQA, FrenchMedMCQA and the seven MedHELM tasks, one after the other, while the next one downloads. Progress and arrival times are estimates from typical run times (Paris time) and can slip; results join the other tabs as each model finishes.",
  t_next_c:"Cloud",n_next_c:"Gemini models, under the same protocol as the other cloud models.",
+ t_ecos:"Simulated consultations (ECOS)",n_ecos:"Each model plays the doctor in 150 ten-minute consultations built from French ECOS stations (the clinical exam of French medical students), in French then in English, facing a patient played by the same AI for every doctor. Grading comes once the consultations are done, with the same judge for every model. Progress and arrival times are estimates from the last two hours (Paris time).",
+ ecos_u:"consultations",ecos_after:"after the new models",ecos_loc_n:"19 local models",ecos_loc:"Every local model, same 300 consultations, once the new models have finished their exams and MedHELM.",
  eta:"ETA",kind:{med:"medical",reason:"reasoning"},q_wait:"queued",q_dl:"downloaded · queued",q_run:"testing",q_check:"checking results",q_slot:"slot",q_all:"Whole queue · estimated progress",q_cred:"coming",q_tbd:"to be set",
  nut:[["98.3%","var(--cloud)","Cloud models lead every exam","Fable 5.2 on MedQA, Astra 6.2 at 97.4%: the two are not significantly different (p = 0.12). Mistral Large 4 follows at 94.6%."],
   ["85.8%","var(--local)","Qwen3.6 is the best model you can run yourself","Significantly above every other local model on MedQA and in French (p < 0.001 vs gpt-oss on MedQA), with only 3 B parameters active per word."],
-  ["26 → 94%","var(--dk)","French separates models far more than English","FrenchMedMCQA exact match spans 26% to 94%; MedQA only 61% to 98%. Every model scores lower in French."],
-  ["1 of 8","var(--ds)","Medical specialisation does not pay off","MedGemma-27B significantly beats just one of the 8 general models (the 4 B one); in French it is significantly below three general models of similar size (p < 0.05). MedGemma-4B is below Qwen3-4B on MedQA (55.6 vs 60.6%, p = 0.002) and level in French."],
+  ["26 → 94%","var(--dk)","French separates models far more than English","FrenchMedMCQA exact match spans 26% to 94%; MedQA only 56% to 98%. Every model scores lower in French."],
+  ["2 of 9","var(--ds)","Medical training lifts its base model, not the field","MedGemma-27B significantly beats 2 of the 9 general models: its own base, Gemma 3 27B (73.1 vs 69.6% on MedQA, p = 0.004; 56.8 vs 48.4% in French, p < 0.001), and Qwen3-4B. In French it is significantly below three general models of similar size (p < 0.05). MedGemma-4B is below Qwen3-4B on MedQA (55.6 vs 60.6%, p = 0.002) and level in French."],
   ["30.7 vs 16.7","var(--dt)","Reasoning helps calculation and SQL","gpt-oss, which thinks before answering, leads the local models on MedHELM's MedCalc and EHRSQL; on knowledge it trails Qwen3.6."],
   ["≈ 25 kWh","var(--muted)","Three days, three home machines","The whole campaign ran on a gaming PC, an old laptop and a MacBook: about €6 of electricity."]],
- t_ci:"Scores with 95% confidence intervals",n_ci:"Bars are 95% confidence intervals (Wilson). Between two neighbours: p-value of the paired exact McNemar test, Holm-corrected over all 45 pairs. Grey p: the two cannot be told apart.",
+ t_ci:"Scores with 95% confidence intervals",n_ci:"Bars are 95% confidence intervals (Wilson). Between two neighbours: p-value of the paired exact McNemar test, Holm-corrected over all 55 pairs. Grey p: the two cannot be told apart.",
  t_gm:"General vs medical",n_gm:"MedGemma-27B, the only model trained for medicine, against each general model on the same questions. Bars: points ahead of (right) or behind (left) MedGemma; p-value of the paired exact McNemar test, Holm-corrected.",
  gm_l1:"significant (p < 0.05)",gm_l2:"not significant",ahead:"ahead of MedGemma",behind:"behind MedGemma",
  t_don:"Help benchmark bigger local models",
@@ -464,9 +468,9 @@ fr:{
  eyebrow:"Benchmark indépendant de l'IA médicale · déc. 2026",
  title:"Doc or <span class=\"t2i\">not?</span>",
  subt:"Un méta-benchmark vivant de l'IA médicale : tests publiés combinés, en français et en anglais.",
- lede:"23 modèles de langage, 19 qui tournent sur votre propre ordinateur et 4 dans le cloud, mesurés sur des examens médicaux en anglais et en français et sur les sept tâches automatiques du MedHELM de Stanford. Les résultats des 10 premiers sont là ; les 13 autres sont en cours de test.",
+ lede:"Des modèles d'IA qui tournent sur votre propre ordinateur ou dans le cloud, mesurés sur des examens médicaux en anglais et en français et sur les sept tâches automatiques du MedHELM de Stanford. Les résultats des 11 premiers sont là ; les 12 autres sont en cours de test.",
  why:"L\'IA médicale se choisit aujourd\'hui sur les chiffres publiés par ceux qui la fabriquent : en anglais seulement, un examen à la fois, dans des conditions que personne ne reproduit. Médecins, patients et hôpitaux ont besoin des mêmes tests, menés de la même façon sur tous les modèles, ouverts comme commerciaux, en anglais et en français.",
- draft:"Brouillon · provisoire · MedHELM encore en cours pour Astra 6.2",
+ draft:"Brouillon · provisoire · MedHELM encore en cours pour Gemma 3 27B et Astra 6.2",
  f:["modèles","avec résultats","en cours de test","benchmarks","items de test par modèle","langues"],
  t_comp:"Score composite · classement provisoire",
  n_comp:"Triez les cartes par le composite ou par un domaine. Barres hachurées : domaine pas encore mesuré (MedHELM en cours).",
@@ -484,17 +488,19 @@ fr:{
  t_nut:"Les résultats en bref",
  t_x:"Neuf histoires en un graphique",n_x:"Chaque point est un modèle. Choisissez une question à gauche, ou ▶ pour une visite guidée : les points glissent vers leur nouvelle place.",
  x_gen:"généraliste",x_med:"médical",x_cal1:"Les courbes de calibration sont en cours de calcul",x_play:"▶ Visite",x_stop:"❚❚ Pause",x_moe:"mélange d'experts (quand indiqué)",
- t_next:"À venir · 13 modèles en cours de test",
+ t_next:"À venir · 12 modèles en cours de test",
  n_next:"Chaque modèle tourne seul sur le même PC, sur MedQA, FrenchMedMCQA et les sept tâches MedHELM, l'un après l'autre, pendant que le suivant se télécharge. Avancement et heures d'arrivée sont des estimations à partir des durées habituelles (heure de Paris) et peuvent glisser ; les résultats rejoignent les autres onglets dès qu'un modèle a fini.",
  t_next_c:"Cloud",n_next_c:"Les modèles Gemini, avec le même protocole que les autres modèles cloud.",
+ t_ecos:"Consultations simulées (ECOS)",n_ecos:"Chaque modèle joue le médecin dans 150 consultations de dix minutes tirées de stations d'ECOS, en français puis en anglais, face à un patient joué par la même IA pour tous les médecins. La notation vient une fois les consultations terminées, avec le même juge pour tous les modèles. Avancement et heures d'arrivée sont des estimations à partir des deux dernières heures (heure de Paris).",
+ ecos_u:"consultations",ecos_after:"après les nouveaux modèles",ecos_loc_n:"19 modèles locaux",ecos_loc:"Tous les modèles locaux, les mêmes 300 consultations, une fois que les nouveaux modèles ont fini examens et MedHELM.",
  eta:"Prévu",kind:{med:"médical",reason:"raisonnement"},q_wait:"en file",q_dl:"téléchargé · en file",q_run:"en test",q_check:"vérification",q_slot:"créneau",q_all:"File entière · avancement estimé",q_cred:"à venir",q_tbd:"à fixer",
  nut:[["98,3 %","var(--cloud)","Les modèles cloud mènent sur tous les examens","Fable 5.2 sur MedQA, Astra 6.2 à 97,4 % : les deux ne sont pas significativement différents (p = 0,12). Mistral Large 4 suit à 94,6 %."],
   ["85,8 %","var(--local)","Qwen3.6 est le meilleur modèle à faire tourner soi-même","Significativement au-dessus de tous les autres modèles locaux sur MedQA et en français (p < 0,001 vs gpt-oss sur MedQA), avec seulement 3 B paramètres actifs par mot."],
-  ["26 → 94 %","var(--dk)","Le français départage bien mieux que l'anglais","FrenchMedMCQA (réponse exacte) va de 26 % à 94 % ; MedQA seulement de 61 % à 98 %. Tous les modèles font moins bien en français."],
-  ["1 sur 8","var(--ds)","La spécialisation médicale ne paie pas","MedGemma-27B ne bat significativement qu'un seul des 8 modèles généralistes (celui de 4 B) ; en français il est significativement sous trois généralistes de taille comparable (p < 0,05). MedGemma-4B est sous Qwen3-4B sur MedQA (55,6 vs 60,6 %, p = 0,002) et à égalité en français."],
+  ["26 → 94 %","var(--dk)","Le français départage bien mieux que l'anglais","FrenchMedMCQA (réponse exacte) va de 26 % à 94 % ; MedQA seulement de 56 % à 98 %. Tous les modèles font moins bien en français."],
+  ["2 sur 9","var(--ds)","L'entraînement médical améliore son modèle de base, pas plus","MedGemma-27B ne bat significativement que 2 des 9 modèles généralistes : sa propre base, Gemma 3 27B (73,1 vs 69,6 % sur MedQA, p = 0,004 ; 56,8 vs 48,4 % en français, p < 0,001), et Qwen3-4B. En français il est significativement sous trois généralistes de taille comparable (p < 0,05). MedGemma-4B est sous Qwen3-4B sur MedQA (55,6 vs 60,6 %, p = 0,002) et à égalité en français."],
   ["30,7 vs 16,7","var(--dt)","Le raisonnement aide le calcul et le SQL","gpt-oss, qui réfléchit avant de répondre, mène les modèles locaux sur MedCalc et EHRSQL de MedHELM ; en connaissances il reste derrière Qwen3.6."],
   ["≈ 25 kWh","var(--muted)","Trois jours, trois machines à la maison","Toute la campagne a tourné sur un PC de jeu, un vieux portable et un MacBook : environ 6 € d'électricité."]],
- t_ci:"Scores avec intervalles de confiance à 95 %",n_ci:"Les barres sont les IC 95 % (Wilson). Entre deux voisins : p-value du test de McNemar exact apparié, correction de Holm sur les 45 paires. p en gris : impossible de les départager.",
+ t_ci:"Scores avec intervalles de confiance à 95 %",n_ci:"Les barres sont les IC 95 % (Wilson). Entre deux voisins : p-value du test de McNemar exact apparié, correction de Holm sur les 55 paires. p en gris : impossible de les départager.",
  t_gm:"Généraliste vs médical",n_gm:"MedGemma-27B, seul modèle entraîné pour la médecine, face à chaque modèle généraliste sur les mêmes questions. Barres : points d'avance (à droite) ou de retard (à gauche) sur MedGemma ; p-value du test de McNemar exact apparié, correction de Holm.",
  gm_l1:"significatif (p < 0,05)",gm_l2:"non significatif",ahead:"devant MedGemma",behind:"derrière MedGemma",
  t_don:"Aidez à tester de plus gros modèles locaux",
@@ -650,6 +656,8 @@ const NEXT=[
 const NEXTC=[
  ["Gemini 4 Neon","Google · cloud","Google's latest Gemini 4 model, full protocol: exams, MedHELM, and through the app","Le dernier modèle Gemini 4 de Google, protocole complet : examens, MedHELM et à travers l'app"],
  [{en:"Gemini 4 family",fr:"Famille Gemini 4"},"Google · cloud","The other Gemini 4 models, under the same protocol, as new releases ship","Les autres modèles Gemini 4, avec le même protocole, au fil des sorties"]];
+// Simulated consultations (ECOS): runs done per doctor at time t (FR, EN, of 150 each), rate per hour over the last hours, ETA; refreshed by site_update.py
+const ECOS={t:"2026-12-03T08:40+01:00",d:[["Mistral Large 4",78,0,36.5,"2026-12-03T14:30+01:00"],["Fable 5.2",56,0,25.5,"2026-12-03T18:00+01:00"],["Astra 6.2",24,0,10.5,"2026-12-04T10:45+01:00"]]};
 function fmtWhen(iso){return new Intl.DateTimeFormat(L==="en"?"en-GB":"fr-FR",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"}).format(new Date(iso))}
 function drawNext(){
  const t=T[L],now=Date.now(),col={med:"var(--dk)",gen:"var(--local)",reason:"var(--dt)"};
@@ -662,13 +670,17 @@ function drawNext(){
  document.getElementById("qbar").innerHTML=`<div class="pmeta"><span>${t.q_all}</span><span>${nDone} / ${NEXT.length} · ${t.eta} ${fmtWhen(NEXT[NEXT.length-1][5])}</span></div><b>${Math.round(g*100)}%</b><div class="pbar run"><i data-w="${Math.max(g*100,1.5).toFixed(1)}"></i></div>`;
  document.getElementById("next").innerHTML=cards;
  document.getElementById("nextc").innerHTML=NEXTC.map(([n,p,we,wf],i)=>`<div class="bench cloud" style="--c:var(--cloud);--dl:${i*50}ms"><div class="pmeta"><span>${t.q_cred}</span><span>${t.eta} ${t.q_tbd}</span></div><h3>${n[L]||n}</h3><div class="chips"><span class="chip">${p}</span></div><p>${L==="en"?we:wf}</p><div class="pbar wait"><i data-w="0"></i></div></div>`).join("");
+ const t0=+new Date(ECOS.t);
+ document.getElementById("ecos").innerHTML=ECOS.d.map(([n,fr,en,r,eta],i)=>{const done=fr+en,est=done>=300?300:Math.min(299,Math.round(done+r*Math.max(0,now-t0)/3.6e6)),f=est/300;
+  return `<div class="bench cloud" style="--c:var(--cloud);--dl:${i*50}ms"><div class="pmeta"><span>${done>=300?t.q_check:t.q_run}</span><span>${t.eta} ${eta?fmtWhen(eta):t.q_tbd}</span></div><h3>${n}</h3><div class="chips"><span class="chip">FR ${fr} / 150</span><span class="chip">EN ${en} / 150</span></div><div class="pbar ${done<300?"run":""}"><i data-w="${Math.max(f*100,1.5).toFixed(1)}"></i></div><div class="pmeta"><span>${Math.round(f*100)}%</span><span>≈ ${est} / 300 ${t.ecos_u}</span></div></div>`}).join("")
+  +`<div class="bench" style="--c:var(--local);--dl:${ECOS.d.length*50}ms"><div class="pmeta"><span>${t.q_wait}</span><span>${t.eta} ${t.ecos_after}</span></div><h3>${t.ecos_loc_n}</h3><div class="chips"><span class="chip">FR + EN</span></div><p>${t.ecos_loc}</p><div class="pbar wait"><i data-w="0"></i></div></div>`;
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll("#next-models .pbar i").forEach(e=>e.style.width=e.dataset.w+"%")))}
 // ── Explorer: one animated chart, nine stories. The dots are the models; they glide from one view to the next. ──
 // Measured inputs not stored in M: seconds per French exam question on the PC (run logs, model alone), release dates,
 // parameters computed per word. Energy = seconds × 350 W (PC under load, see About).
 const SPD={"Qwen3-4B":0.14,"Qwen3.6-35B-A3B":0.49,"gpt-oss-20b":1.68,"Qwen3-30B-A3B":2.5,"Mistral-Small-3.2":3.0,"MedGemma-27B":4.1};
-const REL={"MedGemma-27B":"2025-05-20","Mistral-Small-3.2":"2025-06-20","Qwen3-30B-A3B":"2025-07-29","gpt-oss-20b":"2025-08-05","Qwen3-4B":"2025-08-06","Qwen3.6-35B-A3B":"2026-04-16","Mistral Large 4":"2026-10-06","Fable 5.2":"2026-11-09","Astra 6.2":"2026-11-17","MedGemma-4B":"2025-05-20"};
-const ACT={"Qwen3.6-35B-A3B":3,"Qwen3-30B-A3B":3.3,"gpt-oss-20b":3.6,"Qwen3-4B":4,"Mistral-Small-3.2":24,"MedGemma-27B":27,"Mistral Large 4":50,"MedGemma-4B":4};
+const REL={"MedGemma-27B":"2025-05-20","Mistral-Small-3.2":"2025-06-20","Qwen3-30B-A3B":"2025-07-29","gpt-oss-20b":"2025-08-05","Qwen3-4B":"2025-08-06","Qwen3.6-35B-A3B":"2026-04-16","Mistral Large 4":"2026-10-06","Fable 5.2":"2026-11-09","Astra 6.2":"2026-11-17","MedGemma-4B":"2025-05-20","Gemma 3 27B":"2025-03-12"};
+const ACT={"Qwen3.6-35B-A3B":3,"Qwen3-30B-A3B":3.3,"gpt-oss-20b":3.6,"Qwen3-4B":4,"Mistral-Small-3.2":24,"MedGemma-27B":27,"Mistral Large 4":50,"MedGemma-4B":4,"Gemma 3 27B":27};
 const wh=m=>SPD[m.n]!=null?SPD[m.n]*350/3600*100/(m.s[1]/100):null;
 const day=d=>+new Date(d)/864e5;
 const XV=[
@@ -711,8 +723,8 @@ const XV=[
   x:{l:{en:"Confidence in its answer",fr:"Confiance dans sa réponse"},d:[25,100],tk:[25,50,75,100]},y:{l:{en:"Actually correct (%)",fr:"Réellement juste (%)"},d:[0,100],tk:[0,25,50,75,100]},diag:1,
   tx:{en:"A well-calibrated model sits on the diagonal: when it says 90%, it is right 90% of the time. Every local model is overconfident except Qwen3.6; the 4 B models are the furthest off.",fr:"Un modèle bien calibré suit la diagonale : quand il se dit sûr à 90 %, il a raison 90 % du temps. Tous les modèles locaux sont trop sûrs d'eux sauf Qwen3.6 ; les modèles de 4 B sont les plus éloignés."},
   n:{en:"MedQA, first-token probabilities of the four letters. Points: answers grouped by confidence (groups of 10 or more). ECE = average gap between confidence and accuracy. Cloud models and gpt-oss return no probabilities.",fr:"MedQA, probabilités des quatre lettres au premier token. Points : réponses groupées par confiance (groupes de 10 ou plus). ECE = écart moyen entre confiance et justesse. Les modèles cloud et gpt-oss ne renvoient pas de probabilités."}}];
-const CAL={"Qwen3.6-35B-A3B":{"ece":4.0,"acc":85.8,"conf":89.7,"b":[[36.9,18.8,16],[45.3,35.9,39],[54.3,47.8,67],[65.9,53.2,62],[74.9,69.1,68],[85.3,72.5,91],[98.2,96.5,930]]},"Qwen3-30B-A3B":{"ece":20.3,"acc":76.8,"conf":97.0,"b":[[55.5,35.7,14],[64.9,46.9,32],[74.3,42.9,28],[85.8,53.7,41],[99.5,79.8,1154]]},"MedGemma-27B":{"ece":20.3,"acc":73.4,"conf":93.6,"b":[[46.0,31.8,22],[55.4,44.4,36],[65.2,48.6,35],[75.1,40.7,54],[85.7,39.5,81],[98.8,80.7,1039]]},"Mistral-Small-3.2":{"ece":14.7,"acc":71.6,"conf":86.3,"b":[[36.2,37.5,16],[45.9,33.3,48],[55.3,44.2,86],[65.2,49.5,97],[75.5,52.5,118],[85.8,64.4,163],[98.2,85.5,745]]},"Qwen3-4B":{"ece":35.0,"acc":60.3,"conf":95.4,"b":[[55.5,33.3,27],[64.9,28.6,35],[75.3,22.0,50],[85.5,50.7,75],[99.3,64.7,1080]]},"MedGemma-4B":{"ece":38.4,"acc":55.6,"conf":94.0,"b":[[54.7,29.7,37],[64.5,31.9,47],[75.2,38.6,44],[85.3,36.1,83],[98.8,60.1,1050]]}};
-const PAIRS=[["Mistral-Small-3.2","MedGemma-27B",{en:"24–27 B",fr:"24–27 B"}],[["Gemma 3 27B","2026-12-03T12:43+01:00"],"MedGemma-27B",{en:"same base",fr:"même base"}],["Qwen3-4B","MedGemma-4B",{en:"≈ 4 B",fr:"≈ 4 B"}]];
+const CAL={"Qwen3.6-35B-A3B":{"ece":4.0,"acc":85.8,"conf":89.7,"b":[[36.9,18.8,16],[45.3,35.9,39],[54.3,47.8,67],[65.9,53.2,62],[74.9,69.1,68],[85.3,72.5,91],[98.2,96.5,930]]},"Qwen3-30B-A3B":{"ece":20.3,"acc":76.8,"conf":97.0,"b":[[55.5,35.7,14],[64.9,46.9,32],[74.3,42.9,28],[85.8,53.7,41],[99.5,79.8,1154]]},"MedGemma-27B":{"ece":20.3,"acc":73.4,"conf":93.6,"b":[[46.0,31.8,22],[55.4,44.4,36],[65.2,48.6,35],[75.1,40.7,54],[85.7,39.5,81],[98.8,80.7,1039]]},"Mistral-Small-3.2":{"ece":14.7,"acc":71.6,"conf":86.3,"b":[[36.2,37.5,16],[45.9,33.3,48],[55.3,44.2,86],[65.2,49.5,97],[75.5,52.5,118],[85.8,64.4,163],[98.2,85.5,745]]},"Qwen3-4B":{"ece":35.0,"acc":60.3,"conf":95.4,"b":[[55.5,33.3,27],[64.9,28.6,35],[75.3,22.0,50],[85.5,50.7,75],[99.3,64.7,1080]]},"MedGemma-4B":{"ece":38.4,"acc":55.6,"conf":94.0,"b":[[54.7,29.7,37],[64.5,31.9,47],[75.2,38.6,44],[85.3,36.1,83],[98.8,60.1,1050]]},"Gemma 3 27B":{"ece":28.3,"acc":69.6,"conf":97.8,"b":[[54.9,50.0,12],[64.8,36.8,19],[75.1,42.3,26],[84.9,60.0,30],[99.7,71.2,1184]]}};
+const PAIRS=[["Mistral-Small-3.2","MedGemma-27B",{en:"24–27 B",fr:"24–27 B"}],["Gemma 3 27B","MedGemma-27B",{en:"same base",fr:"même base"}],["Qwen3-4B","MedGemma-4B",{en:"≈ 4 B",fr:"≈ 4 B"}]];
 let XI=0,XTOUR=null;
 const tr=v=>v&&typeof v==="object"?v[L]:v;
 function drawExplorer(){
@@ -854,7 +866,7 @@ function render(){
  const t=T[L];document.documentElement.lang=L;
  document.querySelectorAll("[data-i]").forEach(e=>{const v=t[e.dataset.i];if(typeof v==="string")e.innerHTML=v});
  ["en","fr"].forEach(k=>document.getElementById("b-"+k).setAttribute("aria-pressed",L===k));
- document.getElementById("facts").innerHTML=[["23",t.f[0],"var(--ink)"],["9",t.f[1],"var(--local)","#composite"],["14",t.f[2],"var(--cloud)","#next"],["10",t.f[3],"var(--dk)"],["≈4 000",t.f[4],"var(--dt)"],["2",t.f[5],"var(--ds)"]].map(([b,s,c,h],i)=>h?`<a class="fact" href="${h}" style="--c:${c};--dl:${i*80}ms"><b>${b}</b><span>${s} →</span></a>`:`<div class="fact" style="--c:${c};--dl:${i*80}ms"><b>${b}</b><span>${s}</span></div>`).join("");
+ document.getElementById("facts").innerHTML=[[String(M.length+NEXT.filter(e=>!M.some(m=>m.n===e[0])).length+NEXTC.filter(e=>typeof e[0]==="string").length),t.f[0],"var(--ink)"],[String(M.length),t.f[1],"var(--local)","#composite"],[String(NEXT.filter(e=>!M.some(m=>m.n===e[0])).length+NEXTC.filter(e=>typeof e[0]==="string").length),t.f[2],"var(--cloud)","#next"],["10",t.f[3],"var(--dk)"],["≈4 000",t.f[4],"var(--dt)"],["2",t.f[5],"var(--ds)"]].map(([b,s,c,h],i)=>h?`<a class="fact" href="${h}" style="--c:${c};--dl:${i*80}ms"><b>${b}</b><span>${s} →</span></a>`:`<div class="fact" style="--c:${c};--dl:${i*80}ms"><b>${b}</b><span>${s}</span></div>`).join("");
  const ah=L==="en"?["hours","M tokens","kWh","models","items"]:["heures","M tokens","kWh","modèles","items"];
  const rows=[...ABOUT,[L==="en"?"Whole campaign":"Campagne entière","9","≈ 80,000","≈ 72","≈ 60","≈ 25"]];
  document.getElementById("about").innerHTML=rows.map((r,i)=>{const tot=i===rows.length-1,c=tot?"var(--local)":r[0].includes("cloud")?"var(--cloud)":"var(--dk)";
