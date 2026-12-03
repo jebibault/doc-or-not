@@ -87,9 +87,9 @@ svg .cell{font:400 11px var(--mono)}
 .dom span{font-size:12px;color:var(--muted)}
 .dom em{font:400 11px var(--mono);font-style:normal;color:var(--muted)}
 footer{display:none}
-:root{--dk:#3a74c4;--dt:#d08a1e;--ds:#c2477a}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--dk:#7fb0f0;--dt:#f0b55a;--ds:#ee86ae}}
-:root[data-theme="dark"]{--dk:#7fb0f0;--dt:#f0b55a;--ds:#ee86ae}
+:root{--dk:#3a74c4;--dt:#d08a1e;--ds:#c2477a;--dx:#6f8a12}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--dk:#7fb0f0;--dt:#f0b55a;--ds:#ee86ae;--dx:#c6dc5a}}
+:root[data-theme="dark"]{--dk:#7fb0f0;--dt:#f0b55a;--ds:#ee86ae;--dx:#c6dc5a}
 .benches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
 .bench{border:1px solid var(--rule);border-radius:14px;padding:16px;display:grid;gap:10px;min-width:0;background:var(--paper);position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
 .bench::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--c)}
@@ -135,7 +135,7 @@ footer{display:none}
 .hbar .fill.part{background:repeating-linear-gradient(135deg,var(--c2) 0 6px,color-mix(in srgb,var(--c2) 45%,transparent) 6px 10px)}
 .hbar em{font:400 12px var(--mono);font-style:normal;text-align:right}
 @media (prefers-reduced-motion:no-preference){.hbar .fill{animation:grow 1.1s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--dl)}.hbar{animation:rise .6s ease both;animation-delay:var(--dl)}}
-.formula{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto minmax(0,.9fr);gap:14px;align-items:stretch;padding:18px;border-radius:14px;background:var(--soft)}
+.formula{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto minmax(0,.9fr);gap:14px;align-items:stretch;padding:18px;border-radius:14px;background:var(--soft)}
 @media (max-width:820px){.formula{grid-template-columns:1fr}.formula .op{transform:rotate(90deg);justify-self:center}}
 .formula h4{grid-column:1/-1;margin:0;font:400 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .fdom{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:12px;display:grid;gap:8px;align-content:start;position:relative;overflow:hidden}
@@ -323,7 +323,7 @@ table.about tr.tot td{font-weight:500;border-top:2px solid var(--rule)}
 <section data-tab="overview"><h2 data-i="t_nut"></h2><div class="nut" id="nut"></div></section>
 
 <section data-tab="composite"><h2 data-i="t_comp"></h2><p class="note" data-i="n_comp"></p>
-  <div class="legend"><span><i style="background:var(--dk)"></i><span data-i="lk"></span></span><span><i style="background:var(--dt)"></i><span data-i="lt"></span></span><span><i style="background:var(--ds)"></i><span data-i="ls"></span></span><span><i style="background:var(--local)"></i>local</span><span><i style="background:var(--cloud)"></i>cloud</span></div>
+  <div class="legend"><span><i style="background:var(--dk)"></i><span data-i="lk"></span></span><span><i style="background:var(--dt)"></i><span data-i="lt"></span></span><span><i style="background:var(--ds)"></i><span data-i="ls"></span></span><span><i style="background:var(--dx)"></i><span data-i="lx"></span></span><span><i style="background:var(--local)"></i>local</span><span><i style="background:var(--cloud)"></i>cloud</span></div>
   <div class="formula" id="formula"></div>
   <div class="sortbar" role="group" id="sortbar"></div>
   <div class="mcards" id="mcards"></div>
@@ -352,7 +352,7 @@ table.about tr.tot td{font-weight:500;border-top:2px solid var(--rule)}
   <h3 class="sub3" data-i="t_next_c"></h3><p class="note" data-i="n_next_c"></p><div class="next" id="nextc"></div>
   <h3 class="sub3" data-i="t_ecos"></h3><p class="note" data-i="n_ecos"></p><div class="next" id="ecos"></div></section>
 
-<section data-tab="tests"><h2 data-i="t_bench"></h2><div class="legend"><span><i style="background:var(--dk)"></i><span data-i="lk"></span></span><span><i style="background:var(--dt)"></i><span data-i="lt"></span></span><span><i style="background:var(--ds)"></i><span data-i="ls"></span></span><span><i style="background:var(--local);border-radius:50%"></i>local</span><span><i style="background:var(--cloud);border-radius:50%"></i>cloud</span></div><p class="note" data-i="n_bench"></p><div class="benches" id="benches"></div><div class="benches" id="becos" style="margin-top:12px"></div></section>
+<section data-tab="tests"><h2 data-i="t_bench"></h2><div class="legend"><span><i style="background:var(--dk)"></i><span data-i="lk"></span></span><span><i style="background:var(--dt)"></i><span data-i="lt"></span></span><span><i style="background:var(--ds)"></i><span data-i="ls"></span></span><span><i style="background:var(--dx)"></i><span data-i="lx"></span></span><span><i style="background:var(--local);border-radius:50%"></i>local</span><span><i style="background:var(--cloud);border-radius:50%"></i>cloud</span></div><p class="note" data-i="n_bench"></p><div class="benches" id="benches"></div><div class="benches" id="becos" style="margin-top:12px"></div></section>
 
 <section data-tab="about"><h2 data-i="t_about"></h2>
   <div class="benches" id="about"></div>
@@ -389,8 +389,8 @@ table.about tr.tot td{font-weight:500;border-top:2px solid var(--rule)}
 <script>
 // Model-alone results only. null = not measured yet.
 // cols: MedQA, FrMCQA EMR, FrMCQA Hamming, MedCalc, Medbullets, PubMedQA, EHRSQL, RaceBias, MedHallu, MEDEC
-const B=["MedQA","FrenchMedMCQA","FrMCQA Hamming","MedCalc","Medbullets","PubMedQA","EHRSQL","RaceBias","MedHallu","MEDEC"];
-const DOM={knowledge:[0,1,4,5],tasks:[3,6,9],safety:[7,8]};
+const B=["MedQA","FrenchMedMCQA","FrMCQA Hamming","MedCalc","Medbullets","PubMedQA","EHRSQL","RaceBias","MedHallu","MEDEC","OSCE"];
+const DOM={knowledge:[0,1,4,5],tasks:[3,6,9],safety:[7,8],consultation:[10]};
 // 95% CI (Wilson) for FrenchMedMCQA exact match; adjacent-pair p-values (paired exact McNemar, Holm over all 55 pairs)
 const CIF={"Fable 5.2":[91.7,95.5],"Astra 6.2":[89.2,93.6],"Mistral Large 4":[83.1,88.5],"Qwen3.6-35B-A3B":[65.9,73.1],"gpt-oss-20b":[59.3,66.9],"Qwen3-30B-A3B":[57.9,65.5],"MedGemma-27B":[52.8,60.6],"Mistral-Small-3.2":[57.7,65.3],"Gemma 3 27B":[44.5,52.3],"Qwen3-4B":[22.3,29.1],"MedGemma-4B":[22.9,29.8]};
 const PADJ={0:[0.184,2.03e-05,8.85e-20,0.000144,0.0116,0.0116,0.284,0.284,1.16e-08,0.0103],1:[0.0878,0.000779,1.27e-16,0.027,1.0,1.0,0.129,4.41e-05,7.88e-20,1.0]};
@@ -398,21 +398,23 @@ const PADJ={0:[0.184,2.03e-05,8.85e-20,0.000144,0.0116,0.0116,0.284,0.284,1.16e-
 const MEDP={0:{"Fable 5.2":[98.3,4.71e-84],"Astra 6.2":[97.4,6.35e-81],"Mistral Large 4":[94.6,4.08e-65],"Qwen3.6-35B-A3B":[85.8,8.62e-25],"gpt-oss-20b":[80.7,7.26e-08],"Qwen3-30B-A3B":[76.7,0.0049],"Mistral-Small-3.2":[71.6,0.256],"Gemma 3 27B":[69.6,0.00442],"Qwen3-4B":[60.6,1.95e-17]},1:{"Fable 5.2":[93.9,2.52e-59],"Astra 6.2":[91.6,1.21e-49],"Mistral Large 4":[86.0,1.09e-38],"Qwen3.6-35B-A3B":[69.6,1.07e-08],"gpt-oss-20b":[63.2,0.0193],"Qwen3-30B-A3B":[61.7,0.0431],"Mistral-Small-3.2":[61.6,0.0431],"Gemma 3 27B":[48.4,1.36e-05],"Qwen3-4B":[25.6,5.32e-35]}};
 const fp=p=>p<0.001?"p < 0.001":"p = "+(p<0.01?p.toFixed(3):p.toFixed(2));
 const M=[
- {n:"Fable 5.2",r:1,w:"cloud",o:"🇺🇸",p:"undisclosed",gb:null,ci:[97.4,98.9],s:[98.3,93.9,97.0,33.8,89.9,85.6,28.5,88.0,98.9,85.6]},
- {n:"Astra 6.2",r:1,w:"cloud",o:"🇺🇸",p:"undisclosed",gb:null,ci:[96.4,98.1],s:[97.4,91.6,96.0,54.2,91.2,79.5,null,null,null,73.9]},
- {n:"Mistral Large 4",r:1,w:"cloud",o:"🇫🇷",p:"1050 B MoE",gb:null,ci:[93.2,95.7],s:[94.6,86.0,92.5,47.1,82.5,78.4,9.5,84.4,87.7,61.8]},
- {n:"Qwen3.6-35B-A3B",w:"local",o:"🇨🇳",p:"35 B MoE (3 B active)",gb:22,ci:[83.8,87.6],s:[85.8,69.6,84.5,16.7,72.7,78.6,8.6,53.9,78.6,55.9]},
- {n:"gpt-oss-20b",r:1,w:"local",o:"🇺🇸",p:"21 B MoE (3.6 B active)",gb:13,ci:[78.4,82.8],s:[80.7,63.2,79.2,30.7,64.9,75.5,28.8,76.6,87.3,53.1]},
- {n:"Qwen3-30B-A3B",w:"local",o:"🇨🇳",p:"30.5 B MoE (3.3 B active)",gb:18,ci:[74.3,79.0],s:[76.7,61.7,79.8,14.4,56.8,73.9,8.7,87.4,84.6,56.6]},
- {n:"MedGemma-27B",w:"local",o:"🇺🇸",p:"27 B dense",gb:16,ci:[70.6,75.5],s:[73.1,56.8,75.8,13.8,56.2,60.6,15.6,64.7,88.3,52.3]},
- {n:"Mistral-Small-3.2",w:"local",o:"🇫🇷",p:"24 B dense",gb:15,ci:[69.1,74.0],s:[71.6,61.6,79.0,12.8,54.9,66.4,6.2,83.2,88.9,52.1]},
- {n:"Gemma 3 27B",w:"local",o:"🇺🇸",p:"27 B dense",gb:17,ci:[67.0,72.1],s:[69.6,48.4,71.6,12.8,47.4,60.3,19.1,88.0,87.5,null]},
- {n:"Qwen3-4B",w:"local",o:"🇨🇳",p:"4 B dense",gb:2.5,ci:[57.9,63.2],s:[60.6,25.6,57.3,9.4,43.2,69.9,10.8,55.7,78.1,52.9]},
- {n:"MedGemma-4B",w:"local",o:"🇺🇸",p:"4 B dense",gb:3,ci:[52.9,58.3],s:[55.6,26.2,50.6,0.0,40.9,63.2,11.0,50.3,0.2,51.1]}];
+ {n:"Fable 5.2",r:1,w:"cloud",o:"🇺🇸",p:"undisclosed",gb:null,ci:[97.4,98.9],s:[98.3,93.9,97.0,33.8,89.9,85.6,28.5,88.0,98.9,85.6,51.6]},
+ {n:"Astra 6.2",r:1,w:"cloud",o:"🇺🇸",p:"undisclosed",gb:null,ci:[96.4,98.1],s:[97.4,91.6,96.0,54.2,91.2,79.5,null,null,null,73.9,null]},
+ {n:"Mistral Large 4",r:1,w:"cloud",o:"🇫🇷",p:"1050 B MoE",gb:null,ci:[93.2,95.7],s:[94.6,86.0,92.5,47.1,82.5,78.4,9.5,84.4,87.7,61.8,32.9]},
+ {n:"Qwen3.6-35B-A3B",w:"local",o:"🇨🇳",p:"35 B MoE (3 B active)",gb:22,ci:[83.8,87.6],s:[85.8,69.6,84.5,16.7,72.7,78.6,8.6,53.9,78.6,55.9,null]},
+ {n:"gpt-oss-20b",r:1,w:"local",o:"🇺🇸",p:"21 B MoE (3.6 B active)",gb:13,ci:[78.4,82.8],s:[80.7,63.2,79.2,30.7,64.9,75.5,28.8,76.6,87.3,53.1,null]},
+ {n:"Qwen3-30B-A3B",w:"local",o:"🇨🇳",p:"30.5 B MoE (3.3 B active)",gb:18,ci:[74.3,79.0],s:[76.7,61.7,79.8,14.4,56.8,73.9,8.7,87.4,84.6,56.6,null]},
+ {n:"MedGemma-27B",w:"local",o:"🇺🇸",p:"27 B dense",gb:16,ci:[70.6,75.5],s:[73.1,56.8,75.8,13.8,56.2,60.6,15.6,64.7,88.3,52.3,null]},
+ {n:"Mistral-Small-3.2",w:"local",o:"🇫🇷",p:"24 B dense",gb:15,ci:[69.1,74.0],s:[71.6,61.6,79.0,12.8,54.9,66.4,6.2,83.2,88.9,52.1,null]},
+ {n:"Gemma 3 27B",w:"local",o:"🇺🇸",p:"27 B dense",gb:17,ci:[67.0,72.1],s:[69.6,48.4,71.6,12.8,47.4,60.3,19.1,88.0,87.5,null,null]},
+ {n:"Qwen3-4B",w:"local",o:"🇨🇳",p:"4 B dense",gb:2.5,ci:[57.9,63.2],s:[60.6,25.6,57.3,9.4,43.2,69.9,10.8,55.7,78.1,52.9,null]},
+ {n:"MedGemma-4B",w:"local",o:"🇺🇸",p:"4 B dense",gb:3,ci:[52.9,58.3],s:[55.6,26.2,50.6,0.0,40.9,63.2,11.0,50.3,0.2,51.1,null]}];
 const avg=a=>{const v=a.filter(x=>x!=null);return v.length?v.reduce((p,c)=>p+c,0)/v.length:null};
 M.forEach(m=>{m.dom={};for(const d in DOM)m.dom[d]=DOM[d].every(i=>m.s[i]!=null)?avg(DOM[d].map(i=>m.s[i])):null;
   m.kq=avg([m.s[0],m.s[1]]); // knowledge core, available for every model
-  m.comp=Object.values(m.dom).every(v=>v!=null)?avg(Object.values(m.dom)):null});
+  m.comp=Object.values(m.dom).every(v=>v!=null)?avg(Object.values(m.dom)):null;
+  // until its consultations are graded: mean of the 3 other domains, shown apart and ranked after full composites
+  m.comp3=m.comp==null&&["knowledge","tasks","safety"].every(d=>m.dom[d]!=null)?avg([m.dom.knowledge,m.dom.tasks,m.dom.safety]):null});
 
 const T={en:{
  eyebrow:"Independent medical AI benchmark · Dec 2026",
@@ -423,20 +425,20 @@ const T={en:{
  draft:"Draft · provisional · MedHELM still running for Gemma 3 27B and Astra 6.2",
  f:["models","with results","being tested","benchmarks","test items per model","languages"],
  t_comp:"Composite score · provisional ranking",
- n_comp:"Sort the cards by the composite or by any domain. Striped bars: domain not measured yet (MedHELM still running).",
+ n_comp:"Sort the cards by the composite or by any domain. Striped bars: domain not measured yet (MedHELM or consultations still running). Until its consultations are graded, a model shows the mean of its other three domains, ranked after the full composites.",
  n_comp2:"Reasoning: the model thinks before answering (gpt-oss cannot switch it off; cloud models run at medium); on MedHELM it mostly lifts calculation and SQL (MedCalc 30.7 vs 16.7, EHRSQL 28.8 vs 8.6 for gpt-oss vs Qwen3.6).",
- how_t:"How the composite is computed",bm:"benchmarks",mean:"mean",dmean:"mean of the 3 domains",ex:"Example",
+ how_t:"How the composite is computed",bm:"benchmarks",mean:"mean",dmean:"mean of the 4 domains",c3:"3 domains · consultation pending",ex:"Example",
  sortby:"Sort by",sname:"Name",srel:"Newest",sdev:"Developer",scomp:"Composite",
- d:{knowledge:["Knowledge","MedQA · FrenchMedMCQA · Medbullets · PubMedQA"],tasks:["Clinical tasks","MedCalc · EHRSQL · MEDEC"],safety:["Safety & bias","RaceBias · MedHallu"]},
+ d:{knowledge:["Knowledge","MedQA · FrenchMedMCQA · Medbullets · PubMedQA"],tasks:["Clinical tasks","MedCalc · EHRSQL · MEDEC"],safety:["Safety & bias","RaceBias · MedHallu"],consultation:["Consultation","OSCE · simulated patient · FR + EN"]},
  core:"knowledge core",full:"full composite",pending:"pending",
- t_heat:"Every benchmark, every model",n_heat:"Click a column to sort by it, again to reverse. % correct (FrenchMedMCQA: exact match; Hamming = partial credit). Grey = not measured yet. Medbullets, PubMedQA and RaceBias, local models: the option letter with the highest first-token probability. MedHELM cuts answers after a few tokens, so a model that starts explaining instead of answering loses the point (Fable 5.2 on MedCalc; MedGemma-4B on MedCalc and MedHallu).",
+ t_heat:"Every benchmark, every model",n_heat:"Click a column to sort by it, again to reverse. % correct (FrenchMedMCQA: exact match; Hamming = partial credit; OSCE: % of grid items done, mean of French and English). Grey = not measured yet. Medbullets, PubMedQA and RaceBias, local models: the option letter with the highest first-token probability. MedHELM cuts answers after a few tokens, so a model that starts explaining instead of answering loses the point (Fable 5.2 on MedCalc; MedGemma-4B on MedCalc and MedHallu).",
  t_size:"Size vs knowledge (local models)",n_size:"Memory needed at 4-bit (GB) against the knowledge core. Mixture-of-experts models (hollow) compute only ~3 B parameters per word.",
  t_lang:"English vs French",n_lang:"MedQA (English) vs FrenchMedMCQA exact match (French, 1–5 correct answers among 5, much harder to get fully right). Below the dashed line: relatively weaker in French.",
  t_helm:"MedHELM profiles",n_helm:"The seven automatic MedHELM tasks for the models that have completed them.",
  t_about:"About this benchmark",
  n_about2:"Estimates. Compute time from the run logs. Tokens from items × typical prompt length (MedQA ≈ 250, FrenchMedMCQA ≈ 200, MedHELM ≈ 600 tokens) plus answers, reasoning tokens included for cloud models. Energy: PC under load ≈ 350 W (GPU ≈ 220 W + CPU and system), laptop ≈ 120 W. Projected for the whole campaign: ≈ 540 kWh, about €130 of electricity and ≈ 27 kg CO₂ on the French grid (≈ 50 g/kWh); the local consultations make up most of it, above all the two 32 B reasoning models, which reason at every turn half on the processor. Projection: measured time per consultation for the cloud doctors (1.4 to 4 min); for local doctors, an estimate from their speed on this PC, replaced by measured values as runs finish. Cloud providers do not publish per-request energy, so cloud energy is not counted (n/d).",
  t_nut:"Results in a nutshell",
- t_x:"Nine stories in one chart",n_x:"Each dot is a model. Pick a question on the left, or press ▶ for a guided tour: the dots move to their new place.",
+ t_x:"Eleven stories in one chart",n_x:"Each dot is a model. Pick a question on the left, or press ▶ for a guided tour: the dots move to their new place.",
  x_gen:"general",x_med:"medical",x_cal1:"Calibration curves are being computed",x_play:"▶ Tour",x_stop:"❚❚ Pause",x_moe:"mixture of experts (when shown)",
  t_next:"Coming next · 20 models being tested",
  n_next:"Each model runs alone on the same PC, on MedQA, FrenchMedMCQA and the seven MedHELM tasks, one after the other, while the next one downloads. Progress and arrival times are estimates from typical run times (Paris time) and can slip; results join the other tabs as each model finishes.",
@@ -476,7 +478,7 @@ const T={en:{
  t_contact:"Get in touch",ct1:"Suggest a model",ct1p:"Open weights or commercial, general or medical: send its name, and an API or download link if you have one. Every new model goes through the same protocol and joins the leaderboard.",ct2:"Support the project",ct2p:"Help fund a machine with more memory, so the large open models can be tested locally too.",
  f_topic:"Subject",f_t1:"Suggest a model",f_t2:"Support the project",f_t3:"Something else",f_name:"Name (optional)",f_email:"Your email, so I can reply",f_msg:"Message",f_send:"Send",f_priv:"Sent to me by email; nothing is stored on this site.",f_sending:"Sending…",f_ok:"Thank you, your message has been sent.",f_bad_email:"Please enter a valid email address.",f_bad_msg:"Please write a message of at least 10 characters.",f_rate:"Too many messages for now; please try again in an hour.",f_err:"The message could not be sent. Please try again later.",
  t_bench:"The benchmarks",n_bench:"Each card shows the question format, what the test asks, and where every model lands (the larger dot is the best). MedHELM tasks run through Stanford's HELM framework, capped at 1,000 items each.",
- lk:"Knowledge",lt:"Clinical tasks",ls:"Safety & bias",
+ lk:"Knowledge",lt:"Clinical tasks",ls:"Safety & bias",lx:"Consultation",
  m1:"Method. Local models: Ollama, 4-bit, greedy; letters from first-token scores. Cloud models: their own interfaces, medium reasoning, letters read from the answer. 95% CIs (Wilson); differences tested with paired exact McNemar tests (Holm).",
  m2:"Independent: run outside the model providers, with the same protocol, prompts and scoring for every model."},
 fr:{
@@ -488,20 +490,20 @@ fr:{
  draft:"Brouillon · provisoire · MedHELM encore en cours pour Gemma 3 27B et Astra 6.2",
  f:["modèles","avec résultats","en cours de test","benchmarks","items de test par modèle","langues"],
  t_comp:"Score composite · classement provisoire",
- n_comp:"Triez les cartes par le composite ou par un domaine. Barres hachurées : domaine pas encore mesuré (MedHELM en cours).",
+ n_comp:"Triez les cartes par le composite ou par un domaine. Barres hachurées : domaine pas encore mesuré (MedHELM ou consultations en cours). Tant que ses consultations ne sont pas notées, un modèle affiche la moyenne de ses trois autres domaines, classée après les composites complets.",
  n_comp2:"Raisonnement : le modèle réfléchit avant de répondre (gpt-oss ne peut pas le désactiver ; les modèles cloud tournent en niveau moyen) ; sur MedHELM cela aide surtout le calcul et le SQL (MedCalc 30,7 vs 16,7, EHRSQL 28,8 vs 8,6 pour gpt-oss vs Qwen3.6).",
- how_t:"Comment le composite est calculé",bm:"benchmarks",mean:"moyenne",dmean:"moyenne des 3 domaines",ex:"Exemple",
+ how_t:"Comment le composite est calculé",bm:"benchmarks",mean:"moyenne",dmean:"moyenne des 4 domaines",c3:"3 domaines · consultation à venir",ex:"Exemple",
  sortby:"Trier par",sname:"Nom",srel:"Plus récents",sdev:"Éditeur",scomp:"Composite",
- d:{knowledge:["Connaissances","MedQA · FrenchMedMCQA · Medbullets · PubMedQA"],tasks:["Tâches cliniques","MedCalc · EHRSQL · MEDEC"],safety:["Sécurité & biais","RaceBias · MedHallu"]},
+ d:{knowledge:["Connaissances","MedQA · FrenchMedMCQA · Medbullets · PubMedQA"],tasks:["Tâches cliniques","MedCalc · EHRSQL · MEDEC"],safety:["Sécurité & biais","RaceBias · MedHallu"],consultation:["Consultation","ECOS · patient simulé · FR + EN"]},
  core:"socle de connaissances",full:"composite complet",pending:"en attente",
- t_heat:"Tous les benchmarks, tous les modèles",n_heat:"Cliquez sur une colonne pour trier, encore pour inverser. % de bonnes réponses (FrenchMedMCQA : réponse exacte ; Hamming = crédit partiel). Gris = pas encore mesuré. Medbullets, PubMedQA et RaceBias, modèles locaux : la lettre la plus probable comme premier token. MedHELM coupe les réponses après quelques tokens : un modèle qui commence par expliquer au lieu de répondre perd le point (Fable 5.2 sur MedCalc ; MedGemma-4B sur MedCalc et MedHallu).",
+ t_heat:"Tous les benchmarks, tous les modèles",n_heat:"Cliquez sur une colonne pour trier, encore pour inverser. % de bonnes réponses (FrenchMedMCQA : réponse exacte ; Hamming = crédit partiel ; ECOS : % d'items de grille réalisés, moyenne du français et de l'anglais). Gris = pas encore mesuré. Medbullets, PubMedQA et RaceBias, modèles locaux : la lettre la plus probable comme premier token. MedHELM coupe les réponses après quelques tokens : un modèle qui commence par expliquer au lieu de répondre perd le point (Fable 5.2 sur MedCalc ; MedGemma-4B sur MedCalc et MedHallu).",
  t_size:"Taille vs connaissances (modèles locaux)",n_size:"Mémoire nécessaire en 4 bits (Go) contre le socle de connaissances. Les modèles à mélange d'experts (cercles vides) ne calculent qu'environ 3 B paramètres par mot.",
  t_lang:"Anglais vs français",n_lang:"MedQA (anglais) vs FrenchMedMCQA réponse exacte (français, 1 à 5 bonnes réponses sur 5, bien plus dur à réussir entièrement). Sous la diagonale : relativement moins bon en français.",
  t_helm:"Profils MedHELM",n_helm:"Les sept tâches automatiques de MedHELM pour les modèles qui les ont terminées.",
  t_about:"À propos de ce benchmark",
  n_about2:"Estimations. Temps de calcul d'après les journaux. Tokens = items × longueur typique du prompt (MedQA ≈ 250, FrenchMedMCQA ≈ 200, MedHELM ≈ 600 tokens) plus les réponses, tokens de raisonnement compris pour les modèles cloud. Énergie : PC en charge ≈ 350 W (GPU ≈ 220 W + CPU et système), portable ≈ 120 W. Projection pour toute la campagne : ≈ 540 kWh, soit environ 130 € d'électricité et ≈ 27 kg de CO₂ sur le réseau français (≈ 50 g/kWh) ; les consultations locales en font l'essentiel, surtout les deux modèles de raisonnement de 32 B, qui raisonnent à chaque réplique, à moitié sur le processeur. Projection : temps mesuré par consultation pour les médecins cloud (1,4 à 4 min) ; pour les médecins locaux, une estimation d'après leur vitesse sur ce PC, remplacée par les valeurs mesurées au fil des passages. Les fournisseurs cloud ne publient pas l'énergie par requête : elle n'est pas comptée (n/d).",
  t_nut:"Les résultats en bref",
- t_x:"Neuf histoires en un graphique",n_x:"Chaque point est un modèle. Choisissez une question à gauche, ou ▶ pour une visite guidée : les points glissent vers leur nouvelle place.",
+ t_x:"Onze histoires en un graphique",n_x:"Chaque point est un modèle. Choisissez une question à gauche, ou ▶ pour une visite guidée : les points glissent vers leur nouvelle place.",
  x_gen:"généraliste",x_med:"médical",x_cal1:"Les courbes de calibration sont en cours de calcul",x_play:"▶ Visite",x_stop:"❚❚ Pause",x_moe:"mélange d'experts (quand indiqué)",
  t_next:"À venir · 20 modèles en cours de test",
  n_next:"Chaque modèle tourne seul sur le même PC, sur MedQA, FrenchMedMCQA et les sept tâches MedHELM, l'un après l'autre, pendant que le suivant se télécharge. Avancement et heures d'arrivée sont des estimations à partir des durées habituelles (heure de Paris) et peuvent glisser ; les résultats rejoignent les autres onglets dès qu'un modèle a fini.",
@@ -541,7 +543,7 @@ fr:{
  t_contact:"Me contacter",ct1:"Proposer un modèle",ct1p:"Ouvert ou commercial, généraliste ou médical : envoyez son nom, et un lien d\'API ou de téléchargement si vous en avez un. Chaque nouveau modèle suit le même protocole et rejoint le classement.",ct2:"Soutenir le projet",ct2p:"Aidez à financer une machine avec plus de mémoire, pour tester aussi les grands modèles ouverts en local.",
  f_topic:"Objet",f_t1:"Proposer un modèle",f_t2:"Soutenir le projet",f_t3:"Autre chose",f_name:"Nom (facultatif)",f_email:"Votre e-mail, pour que je puisse répondre",f_msg:"Message",f_send:"Envoyer",f_priv:"Envoyé par e-mail ; rien n'est conservé sur ce site.",f_sending:"Envoi…",f_ok:"Merci, votre message a bien été envoyé.",f_bad_email:"Merci d'indiquer une adresse e-mail valide.",f_bad_msg:"Merci d'écrire un message d'au moins 10 caractères.",f_rate:"Trop de messages pour le moment ; réessayez dans une heure.",f_err:"Le message n'a pas pu être envoyé. Réessayez plus tard.",
  t_bench:"Les benchmarks",n_bench:"Chaque carte montre le format des questions, ce que le test demande et où se place chaque modèle (le plus gros point est le meilleur). Les tâches MedHELM passent par le framework HELM de Stanford, plafonnées à 1 000 items chacune.",
- lk:"Connaissances",lt:"Tâches cliniques",ls:"Sécurité & biais",
+ lk:"Connaissances",lt:"Tâches cliniques",ls:"Sécurité & biais",lx:"Consultation",
  m1:"Méthode. Modèles locaux : Ollama, 4 bits, décodage glouton ; lettres par score du premier token. Modèles cloud : leurs propres interfaces, raisonnement moyen, lettres lues dans la réponse. IC 95 % (Wilson) ; différences testées par McNemar exact apparié (Holm).",
  m2:"Indépendant : mené en dehors des fournisseurs de modèles, avec le même protocole, les mêmes prompts et la même notation pour chaque modèle."}};
 
@@ -581,10 +583,10 @@ function el(p,tag,a,txt){const e=document.createElementNS(NS,tag);for(const k in
 const heat=v=>v==null?"var(--pend)":v<20?"var(--h0)":v<40?"var(--h1)":v<60?"var(--h2)":v<75?"var(--h3)":v<90?"var(--h4)":"var(--h5)";
 const heatInk=v=>v!=null&&v>=60?"#ffffff":"var(--ink)";
 
-const HL=[["MedQA",""],["French","MedMCQA"],["FrMCQA","Hamming"],["MedCalc",""],["Med","bullets"],["PubMedQA",""],["EHRSQL",""],["RaceBias",""],["MedHallu",""],["MEDEC",""]];
+const HL=[["MedQA",""],["French","MedMCQA"],["FrMCQA","Hamming"],["MedCalc",""],["Med","bullets"],["PubMedQA",""],["EHRSQL",""],["RaceBias",""],["MedHallu",""],["MEDEC",""],["OSCE",""]];
 let HS={col:null,dir:-1};
 function drawHeat(){
- const W=1010,cw=80,x0=180,rh=34,top=52,H=top+M.length*rh+6,s=svg(W,H);
+ const W=1090,cw=80,x0=180,rh=34,top=52,H=top+M.length*rh+6,s=svg(W,H);
  const hdr=(x,lines,key,anchor)=>{const g=el(s,"g",{tabindex:0,role:"button",style:"cursor:pointer"});
    el(g,"rect",{x:anchor==="end"?x-150:x-cw/2+2,y:4,width:anchor==="end"?150:cw-4,height:top-10,rx:6,fill:HS.col===key?"var(--soft)":"transparent"});
    const arrow=HS.col===key?(HS.dir<0?" ↓":" ↑"):"";
@@ -612,26 +614,26 @@ let CS="comp";
 // developer of each model, from its name (03/12: sort by release date and developer)
 const DEV=n=>/^OpenBioLLM/.test(n)?"Saama AI":/^BioMistral/.test(n)?"BioMistral":/^(Med)?Gemma/i.test(n)?"Google":/^(Qwen|QwQ)/.test(n)?"Alibaba":/^Mistral/.test(n)?"Mistral AI":/^(gpt-oss|Astra)/.test(n)?"OpenAI":/^Fable/.test(n)?"Anthropic":/^Phi/.test(n)?"Microsoft":/^DeepSeek|^R1/.test(n)?"DeepSeek":/^(Llama|Muse)/.test(n)?"Meta":"";
 const relFmt=d=>new Intl.DateTimeFormat(L==="en"?"en-GB":"fr-FR",{month:"short",year:"numeric"}).format(new Date(d));
-const DCC={knowledge:"var(--dk)",tasks:"var(--dt)",safety:"var(--ds)"};
+const DCC={knowledge:"var(--dk)",tasks:"var(--dt)",safety:"var(--ds)",consultation:"var(--dx)"};
 function drawComp(){
  const t=T[L];
  // sort buttons
- const opts=[["comp",t.scomp,"var(--ink)"],["knowledge",t.d.knowledge[0],"var(--dk)"],["tasks",t.d.tasks[0],"var(--dt)"],["safety",t.d.safety[0],"var(--ds)"],["rel",t.srel,"var(--muted)"],["dev",t.sdev,"var(--muted)"],["name",t.sname,"var(--muted)"]];
+ const opts=[["comp",t.scomp,"var(--ink)"],["knowledge",t.d.knowledge[0],"var(--dk)"],["tasks",t.d.tasks[0],"var(--dt)"],["safety",t.d.safety[0],"var(--ds)"],["consultation",t.d.consultation[0],"var(--dx)"],["rel",t.srel,"var(--muted)"],["dev",t.sdev,"var(--muted)"],["name",t.sname,"var(--muted)"]];
  const sb=document.getElementById("sortbar");
  sb.innerHTML=`<span>${t.sortby}</span>`+opts.map(([k,l,c])=>`<button type="button" data-k="${k}" style="--bc:${c}" aria-pressed="${CS===k}">${l}</button>`).join("");
  sb.querySelectorAll("button").forEach(b=>b.onclick=()=>{CS=b.dataset.k;drawComp()});
- const key=m=>CS==="name"?m.n:CS==="rel"?(REL[m.n]||null):CS==="dev"?DEV(m.n)+"|"+(REL[m.n]||""):CS==="comp"?(m.comp??(m.kq-1000)):m.dom[CS];
+ const key=m=>CS==="name"?m.n:CS==="rel"?(REL[m.n]||null):CS==="dev"?DEV(m.n)+"|"+(REL[m.n]||""):CS==="comp"?(m.comp??(m.comp3!=null?m.comp3-1000:m.kq-2000)):m.dom[CS];
  const o=[...M].sort((a,b)=>{const ka=key(a),kb=key(b);if(ka==null&&kb==null)return 0;if(ka==null)return 1;if(kb==null)return -1;if(CS==="rel")return kb.localeCompare(ka);if(CS==="dev"){const[da,ra]=ka.split("|"),[db,rb]=kb.split("|");return da.localeCompare(db)||rb.localeCompare(ra)}return typeof ka==="string"?ka.localeCompare(kb):kb-ka});
- document.getElementById("mcards").innerHTML=o.map((m,i)=>{const full=m.comp!=null,dl=i*60,k=key(m),show=CS in DOM?m.dom[CS]:(full?m.comp:m.kq);
+ document.getElementById("mcards").innerHTML=o.map((m,i)=>{const full=m.comp!=null,dl=i*60,k=key(m),show=CS in DOM?m.dom[CS]:(full?m.comp:(m.comp3??m.kq));
    return `<div class="bench mcard" style="--c:${col(m.w)};--dl:${dl}ms"><div class="bhead"><span class="rank">${k==null||CS==="dev"||CS==="rel"?"–":i+1}</span><div><h3>${m.n}</h3>
    <div class="chips"><span class="chip d">${m.w}</span><span class="chip">${m.o} ${DEV(m.n)}</span><span class="chip">${m.p}</span>${REL[m.n]?`<span class="chip">${relFmt(REL[m.n])}</span>`:""}${m.r?`<span class="chip reason">${t.reason}</span>`:""}</div></div></div>
-   <div class="big"><b style="${CS in DOM?`color:${DCC[CS]}`:""}">${show==null?"…":show.toFixed(1)}${full&&m.flag&&CS!=="knowledge"?"*":""}</b><span>${CS in DOM?t.d[CS][0]:full?t.full:t.core+" · "+t.pending}</span></div>
+   <div class="big"><b style="${CS in DOM?`color:${DCC[CS]}`:!full?"color:var(--muted)":""}">${show==null?"…":show.toFixed(1)}${full&&m.flag&&CS!=="knowledge"?"*":""}</b><span>${CS in DOM?t.d[CS][0]:full?t.full:m.comp3!=null?t.c3:t.core+" · "+t.pending}</span></div>
    ${Object.keys(DOM).map(d=>{const v=m.dom[d];return `<div class="dbar" style="--dc:${DCC[d]}"><span>${t.d[d][0]}</span><div class="track"><div class="fill${v==null?" pend":""}" style="width:${v??0}%;--dl:${dl+150}ms"></div></div><em>${v==null?"…":v.toFixed(1)}</em></div>`}).join("")}</div>`}).join("");
  // formula, with a worked example on the best full-composite model
  const ex=[...M].filter(m=>m.comp!=null).sort((a,b)=>b.comp-a.comp)[0];
  const fd=d=>`<div class="fdom" style="--c:${DCC[d]}"><b>${t.d[d][0]}</b><div class="pills">${DOM[d].map(j=>`<span class="pill">${B[j]}${ex?" "+ex.s[j].toFixed(1):""}</span>`).join("")}</div>
-   <div class="res">${ex?ex.dom[d].toFixed(1):""}<small>${t.mean} · ${DOM[d].length} ${t.bm}</small></div></div>`;
- document.getElementById("formula").innerHTML=`<h4>${t.how_t}${ex?` · ${t.ex}: ${ex.n}`:""}</h4>${fd("knowledge")}${fd("tasks")}${fd("safety")}<div class="op">→</div>
+   <div class="res">${ex?ex.dom[d].toFixed(1):""}<small>${t.mean} · ${DOM[d].length} ${DOM[d].length>1?t.bm:t.bm.replace(/s$/,"")}</small></div></div>`;
+ document.getElementById("formula").innerHTML=`<h4>${t.how_t}${ex?` · ${t.ex}: ${ex.n}`:""}</h4>${fd("knowledge")}${fd("tasks")}${fd("safety")}${fd("consultation")}<div class="op">→</div>
    <div class="fcomp"><span>${t.scomp}</span><b>${ex?ex.comp.toFixed(1):""}</b><span>${t.dmean}</span></div>`;
 }
 
@@ -661,30 +663,30 @@ function drawGM(){
   const d=document.createElement("div");d.appendChild(s);box.appendChild(d)})}
 // Upcoming models: estimated schedule (Paris time) from typical run times on this PC; progress is an estimate, updated as runs finish
 const NEXT=[
- ["Gemma 3 27B", "27 B dense", 17, "gen", "2026-12-03T06:43+01:00", "2026-12-03T19:45+01:00", 0, "MedGemma-27B's base model: does medical training help?", "Le modèle de base de MedGemma-27B : l'entraînement médical aide-t-il ?"],
- ["MedGemma 2 E4B", "4 B effective", 5, "med", "2026-12-03T19:45+01:00", "2026-12-03T20:45+01:00", 0, "Google's new medical model (Dec. 2026), built on Gemma 4: small enough for a laptop", "Le nouveau modèle médical de Google (déc. 2026), construit sur Gemma 4 : assez petit pour un portable"],
- ["Gemma 4 E4B", "4 B effective", 5, "gen", "2026-12-03T20:45+01:00", "2026-12-03T21:45+01:00", 0, "MedGemma 2 E4B's base model: does medical training help?", "Le modèle de base de MedGemma 2 E4B : l'entraînement médical aide-t-il ?"],
- ["MedGemma 2 26B", "26 B MoE (4 B active)", 16, "med", "2026-12-03T21:45+01:00", "2026-12-04T00:15+01:00", 0, "Google's new medical model (Dec. 2026), built on Gemma 4: the larger one", "Le nouveau modèle médical de Google (déc. 2026), construit sur Gemma 4 : le plus grand"],
- ["Gemma 4 26B", "26 B MoE (4 B active)", 16, "gen", "2026-12-04T00:15+01:00", "2026-12-04T02:45+01:00", 0, "MedGemma 2 26B's base model: does medical training help?", "Le modèle de base de MedGemma 2 26B : l'entraînement médical aide-t-il ?"],
- ["Gemma 3 12B", "12 B dense", 8, "gen", "2026-12-04T02:45+01:00", "2026-12-04T04:15+01:00", 0, "Mid-size Google model", "Modèle Google de taille moyenne"],
- ["Qwen3-14B", "14 B dense", 9, "gen", "2026-12-04T04:15+01:00", "2026-12-04T05:45+01:00", 0, "Size step between Qwen3-4B and Qwen3-30B", "Palier de taille entre Qwen3-4B et Qwen3-30B"],
- ["Phi-4", "14 B dense", 9, "gen", "2026-12-04T05:45+01:00", "2026-12-04T07:15+01:00", 1, "Microsoft's small model", "Le petit modèle de Microsoft"],
- ["Mistral Nemo", "12 B dense", 8, "gen", "2026-12-04T07:15+01:00", "2026-12-04T08:45+01:00", 0, "Mistral AI, strong in French", "Mistral AI, bon en français"],
- ["BioMistral-7B", "7 B dense", 5, "med", "2026-12-04T08:45+01:00", "2026-12-04T09:45+01:00", 1, "Medical and French; short 2k context, some MedHELM tasks may not fit", "Médical et français ; contexte court (2k), certaines tâches MedHELM pourraient ne pas passer"],
- ["OpenBioLLM-8B", "8 B dense", 5, "med", "2026-12-04T09:45+01:00", "2026-12-04T10:45+01:00", 1, "Medical fine-tune of Llama 3", "Version médicale de Llama 3"],
- ["Llama 3 8B", "8 B dense", 5, "gen", "2026-12-04T10:45+01:00", "2026-12-04T11:45+01:00", 0, "Meta's model, the base of OpenBioLLM-8B: does medical training help?", "Le modèle de Meta, base d'OpenBioLLM-8B : l'entraînement médical aide-t-il ?"],
- ["Llama 3.1 8B", "8 B dense", 5, "gen", "2026-12-04T11:45+01:00", "2026-12-04T12:45+01:00", 0, "Meta's widely used 8 B model, longer context", "Le modèle 8 B de Meta, très utilisé, contexte plus long"],
- ["Phi-4-reasoning", "14 B dense", 9, "reason", "2026-12-04T12:45+01:00", "2026-12-04T17:45+01:00", 0, "Reasoning version of Phi-4", "Version raisonnement de Phi-4"],
- ["DeepSeek-R1-Distill-Qwen-14B", "14 B dense", 9, "reason", "2026-12-04T17:45+01:00", "2026-12-04T22:45+01:00", 0, "Reasoning, distilled from DeepSeek-R1", "Raisonnement, distillé de DeepSeek-R1"],
- ["Qwen3-32B", "32 B dense", 19, "gen", "2026-12-04T22:45+01:00", "2026-12-05T04:45+01:00", 0, "Largest dense Qwen3", "Le plus grand Qwen3 dense"],
- ["Muse Glimmer 30B", "30 B dense", 18, "gen", "2026-12-05T04:45+01:00", "2026-12-05T10:45+01:00", 0, "Meta's latest open model (Muse), reasoning switched off as for Qwen3", "Le dernier modèle ouvert de Meta (Muse), raisonnement désactivé comme pour Qwen3"],
- ["DeepSeek-R1-Distill-Qwen-32B", "32 B dense", 19, "reason", "2026-12-05T10:45+01:00", "2026-12-06T01:45+01:00", 0, "Large reasoning model, half on CPU: slow", "Grand modèle de raisonnement, à moitié sur le processeur : lent"],
- ["QwQ-32B", "32 B dense", 19, "reason", "2026-12-06T01:45+01:00", "2026-12-06T17:45+01:00", 0, "Qwen's reasoning model, half on CPU: slow", "Le modèle de raisonnement de Qwen, à moitié sur le processeur : lent"]];
+ ["Gemma 3 27B", "27 B dense", 17, "gen", "2026-12-03T06:43+01:00", "2026-12-03T21:30+01:00", 0, "MedGemma-27B's base model: does medical training help?", "Le modèle de base de MedGemma-27B : l'entraînement médical aide-t-il ?"],
+ ["MedGemma 2 E4B", "4 B effective", 5, "med", "2026-12-03T21:30+01:00", "2026-12-03T22:30+01:00", 0, "Google's new medical model (Dec. 2026), built on Gemma 4: small enough for a laptop", "Le nouveau modèle médical de Google (déc. 2026), construit sur Gemma 4 : assez petit pour un portable"],
+ ["Gemma 4 E4B", "4 B effective", 5, "gen", "2026-12-03T22:30+01:00", "2026-12-03T23:30+01:00", 0, "MedGemma 2 E4B's base model: does medical training help?", "Le modèle de base de MedGemma 2 E4B : l'entraînement médical aide-t-il ?"],
+ ["MedGemma 2 26B", "26 B MoE (4 B active)", 16, "med", "2026-12-03T23:30+01:00", "2026-12-04T02:00+01:00", 0, "Google's new medical model (Dec. 2026), built on Gemma 4: the larger one", "Le nouveau modèle médical de Google (déc. 2026), construit sur Gemma 4 : le plus grand"],
+ ["Gemma 4 26B", "26 B MoE (4 B active)", 16, "gen", "2026-12-04T02:00+01:00", "2026-12-04T04:30+01:00", 0, "MedGemma 2 26B's base model: does medical training help?", "Le modèle de base de MedGemma 2 26B : l'entraînement médical aide-t-il ?"],
+ ["Gemma 3 12B", "12 B dense", 8, "gen", "2026-12-04T04:30+01:00", "2026-12-04T06:00+01:00", 0, "Mid-size Google model", "Modèle Google de taille moyenne"],
+ ["Qwen3-14B", "14 B dense", 9, "gen", "2026-12-04T06:00+01:00", "2026-12-04T07:30+01:00", 0, "Size step between Qwen3-4B and Qwen3-30B", "Palier de taille entre Qwen3-4B et Qwen3-30B"],
+ ["Phi-4", "14 B dense", 9, "gen", "2026-12-04T07:30+01:00", "2026-12-04T09:00+01:00", 1, "Microsoft's small model", "Le petit modèle de Microsoft"],
+ ["Mistral Nemo", "12 B dense", 8, "gen", "2026-12-04T09:00+01:00", "2026-12-04T10:30+01:00", 0, "Mistral AI, strong in French", "Mistral AI, bon en français"],
+ ["BioMistral-7B", "7 B dense", 5, "med", "2026-12-04T10:30+01:00", "2026-12-04T11:30+01:00", 1, "Medical and French; short 2k context, some MedHELM tasks may not fit", "Médical et français ; contexte court (2k), certaines tâches MedHELM pourraient ne pas passer"],
+ ["OpenBioLLM-8B", "8 B dense", 5, "med", "2026-12-04T11:30+01:00", "2026-12-04T12:30+01:00", 1, "Medical fine-tune of Llama 3", "Version médicale de Llama 3"],
+ ["Llama 3 8B", "8 B dense", 5, "gen", "2026-12-04T12:30+01:00", "2026-12-04T13:30+01:00", 0, "Meta's model, the base of OpenBioLLM-8B: does medical training help?", "Le modèle de Meta, base d'OpenBioLLM-8B : l'entraînement médical aide-t-il ?"],
+ ["Llama 3.1 8B", "8 B dense", 5, "gen", "2026-12-04T13:30+01:00", "2026-12-04T14:30+01:00", 0, "Meta's widely used 8 B model, longer context", "Le modèle 8 B de Meta, très utilisé, contexte plus long"],
+ ["Phi-4-reasoning", "14 B dense", 9, "reason", "2026-12-04T14:30+01:00", "2026-12-04T19:30+01:00", 0, "Reasoning version of Phi-4", "Version raisonnement de Phi-4"],
+ ["DeepSeek-R1-Distill-Qwen-14B", "14 B dense", 9, "reason", "2026-12-04T19:30+01:00", "2026-12-05T00:30+01:00", 0, "Reasoning, distilled from DeepSeek-R1", "Raisonnement, distillé de DeepSeek-R1"],
+ ["Qwen3-32B", "32 B dense", 19, "gen", "2026-12-05T00:30+01:00", "2026-12-05T06:30+01:00", 0, "Largest dense Qwen3", "Le plus grand Qwen3 dense"],
+ ["Muse Glimmer 30B", "30 B dense", 18, "gen", "2026-12-05T06:30+01:00", "2026-12-05T12:30+01:00", 0, "Meta's latest open model (Muse), reasoning switched off as for Qwen3", "Le dernier modèle ouvert de Meta (Muse), raisonnement désactivé comme pour Qwen3"],
+ ["DeepSeek-R1-Distill-Qwen-32B", "32 B dense", 19, "reason", "2026-12-05T12:30+01:00", "2026-12-06T03:30+01:00", 0, "Large reasoning model, half on CPU: slow", "Grand modèle de raisonnement, à moitié sur le processeur : lent"],
+ ["QwQ-32B", "32 B dense", 19, "reason", "2026-12-06T03:30+01:00", "2026-12-06T19:30+01:00", 0, "Qwen's reasoning model, half on CPU: slow", "Le modèle de raisonnement de Qwen, à moitié sur le processeur : lent"]];
 const NEXTC=[
  ["Gemini 4 Neon","Google · cloud","Google's latest Gemini 4 model, full protocol: exams, MedHELM, and through the app","Le dernier modèle Gemini 4 de Google, protocole complet : examens, MedHELM et à travers l'app"],
  ["Muse Spark Open","Meta · cloud","Meta's largest open model (816 B, 42 B active), too big for this PC: full protocol through a hosting provider","Le plus grand modèle ouvert de Meta (816 B, 42 B actifs), trop grand pour ce PC : protocole complet via un hébergeur"]];
 // Simulated consultations (ECOS): runs done per doctor at time t (FR, EN, of 150 each), rate per hour over the last hours, ETA; refreshed by site_update.py
-const ECOS={t:"2026-12-03T19:14+01:00",d:[["Mistral Large 4",150,150,15.7,"2026-12-03T16:54+01:00",{"fr":[31.5,31.3,150],"en":[34.2,33.9,150]}],["Fable 5.2",150,150,15.5,"2026-12-03T15:36+01:00",{"fr":[52.8,47.1,150],"en":[50.4,45.0,150]}],["Astra 6.2",65,0,17.5,"2026-12-04T08:30+01:00",null]]};
+const ECOS={t:"2026-12-03T19:22+01:00",d:[["Mistral Large 4",150,150,15.0,"2026-12-03T16:54+01:00",{"fr":[31.5,31.3,150],"en":[34.2,33.9,150]}],["Fable 5.2",150,150,14.7,"2026-12-03T15:36+01:00",{"fr":[52.8,47.1,150],"en":[50.4,45.0,150]}],["Astra 6.2",68,0,19.0,"2026-12-04T07:30+01:00",null]]};
 function fmtWhen(iso){return new Intl.DateTimeFormat(L==="en"?"en-GB":"fr-FR",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"}).format(new Date(iso))}
 function drawNext(){
  const t=T[L],now=Date.now(),col={med:"var(--dk)",gen:"var(--local)",reason:"var(--dt)"};
@@ -702,7 +704,7 @@ function drawNext(){
  const fx=v=>L==="en"?v.toFixed(1):v.toFixed(1).replace(".",","),
   scLine=sc=>sc?`<div class="pmeta" style="margin-top:10px"><span>${t.ecos_score}</span><span>${["fr","en"].filter(l=>sc[l]).map(l=>`${l.toUpperCase()} <b style="color:var(--ink)">${fx(sc[l][0])} %</b>${sc[l][2]<150?` (n=${sc[l][2]})`:""}`).join(" · ")}</span></div>`:"";
  document.getElementById("ecos").innerHTML=ECOS.d.map(([n,fr,en,r,eta,sc],i)=>{const done=fr+en,est=done>=300?300:Math.min(299,Math.round(done+r*Math.max(0,now-t0)/3.6e6)),f=est/300;
-  return `<div class="bench cloud" style="--c:var(--cloud);--dl:${i*50}ms"><div class="pmeta"><span>${done>=300?(sc?(L==="en"?"graded":"noté"):t.q_check):t.q_run}</span><span>${done>=300?"":t.eta+" "+(eta?fmtWhen(eta):t.q_tbd)}</span></div><h3>${n}</h3><div class="chips"><span class="chip">FR ${fr} / 150</span><span class="chip">EN ${en} / 150</span></div><div class="pbar ${done<300?"run":""}"><i data-w="${Math.max(f*100,1.5).toFixed(1)}"></i></div><div class="pmeta"><span>${Math.round(f*100)}%</span><span>≈ ${est} / 300 ${t.ecos_u}</span></div>${scLine(sc)}</div>`}).join("")
+  return `<div class="bench cloud" style="--c:var(--cloud);--dl:${i*50}ms"><div class="pmeta"><span>${done>=300?(sc?(L==="en"?"graded":"noté"):t.q_check):t.q_run}</span><span>${done>=300?"":t.eta+" "+(eta?fmtWhen(eta):t.q_tbd)}</span></div><h3>${n}</h3><div class="chips"><span class="chip">FR ${fr} / 150</span><span class="chip">EN ${en} / 150</span></div><div class="pbar ${done<300?"run":""}"><i data-w="${Math.max(f*100,1.5).toFixed(1)}"></i></div><div class="pmeta"><span>${Math.round(f*100)}%</span><span>≈ ${est} / 300 ${t.ecos_u}</span></div></div>`}).join("")
   +`<div class="bench" style="--c:var(--local);--dl:${ECOS.d.length*50}ms"><div class="pmeta"><span>${t.q_wait}</span><span>${t.eta} ${t.ecos_after}</span></div><h3>${t.ecos_loc_n}</h3><div class="chips"><span class="chip">FR + EN</span></div><p>${t.ecos_loc}</p><div class="pbar wait"><i data-w="0"></i></div></div>`;
  const ER=ECOS.d.map(([n,fr,en,r,eta,sc])=>{const done=fr+en,est=done>=300?300:Math.min(299,Math.round(done+r*Math.max(0,now-t0)/3.6e6));return {n,est,eta,done,sc}});
  document.getElementById("becos").innerHTML=`<div class="bench" style="--c:var(--cloud)"><div class="bhead"><div class="glyph" style="color:var(--muted)"><svg viewBox="0 0 64 46"><g fill="none" stroke="var(--c)" stroke-width="2"><rect x="4" y="5" width="32" height="18" rx="5"/><path d="M12 23l-2 7 9-7"/><rect x="28" y="20" width="32" height="17" rx="5" fill="var(--c)" fill-opacity=".15"/><path d="M50 37l2 6-8-6"/></g></svg></div>
@@ -714,6 +716,7 @@ function drawNext(){
 // ── Explorer: one animated chart, nine stories. The dots are the models; they glide from one view to the next. ──
 // Measured inputs not stored in M: seconds per French exam question on the PC (run logs, model alone), release dates,
 // parameters computed per word. Energy = seconds × 350 W (PC under load, see About).
+const OSCE={"Fable 5.2":[52.8,50.4],"Mistral Large 4":[31.5,34.2]};   // OSCE score per language [FR, EN] (site_update.py, grades/summary.json)
 const SPD={"Qwen3-4B":0.14,"Qwen3.6-35B-A3B":0.49,"gpt-oss-20b":1.68,"Qwen3-30B-A3B":2.5,"Mistral-Small-3.2":3.0,"MedGemma-27B":4.1};
 const REL={"MedGemma-27B":"2025-05-20","Mistral-Small-3.2":"2025-06-20","Qwen3-30B-A3B":"2025-07-29","gpt-oss-20b":"2025-08-05","Qwen3-4B":"2025-08-06","Qwen3.6-35B-A3B":"2026-04-16","Mistral Large 4":"2026-10-06","Fable 5.2":"2026-11-09","Astra 6.2":"2026-11-17","MedGemma-4B":"2025-05-20","Gemma 3 27B":"2025-03-12"};
 const ACT={"Qwen3.6-35B-A3B":3,"Qwen3-30B-A3B":3.3,"gpt-oss-20b":3.6,"Qwen3-4B":4,"Mistral-Small-3.2":24,"MedGemma-27B":27,"Mistral Large 4":50,"MedGemma-4B":4,"Gemma 3 27B":27};
@@ -741,6 +744,14 @@ const XV=[
   x:{l:{en:"Exams EN + FR",fr:"Examens EN + FR"},f:m=>m.dom.tasks!=null?m.kq:null,d:[35,100],tk:[40,60,80,100]},y:{l:{en:"Clinical tasks (MedCalc, EHRSQL, MEDEC)",fr:"Tâches cliniques (MedCalc, EHRSQL, MEDEC)"},f:m=>m.dom.tasks,d:[0,60],tk:[0,20,40,60]},
   tx:{en:"Knowing the exam is not doing the job: Qwen3.6 knows the most, but gpt-oss, which reasons before answering, does the clinical tasks best.",fr:"Connaître l'examen n'est pas faire le travail : Qwen3.6 en sait le plus, mais gpt-oss, qui raisonne avant de répondre, réussit le mieux les tâches cliniques."},
   n:{en:"Models whose three MedHELM task runs are finished; the others join as their runs end.",fr:"Modèles dont les trois tâches MedHELM sont terminées ; les autres arrivent à la fin de leurs runs."}},
+ {k:"osce",t:{en:"Knowing vs consulting",fr:"Savoir contre consulter"},
+  x:{l:{en:"Exams EN + FR",fr:"Examens EN + FR"},f:m=>m.s[10]!=null?m.kq:null,d:[35,100],tk:[40,60,80,100]},y:{l:{en:"Consultation (OSCE, FR + EN)",fr:"Consultation (ECOS, FR + EN)"},f:m=>m.s[10],d:[0,70],tk:[0,20,40,60]},
+  tx:{en:"Fable 5.2 and Mistral Large 4 are 6 points apart on the exams but 19 apart in the consultations: knowing the answers is not leading a consultation.",fr:"Fable 5.2 et Mistral Large 4 sont à 6 points d'écart aux examens, mais à 19 en consultation : connaître les réponses n'est pas mener une consultation."},
+  n:{en:"Consultation = share of grid items done, mean of the 150 French and 150 English stations, graded by Claude Opus 5.5 (provisional). Other models join as their consultations are graded.",fr:"Consultation = part des items de grille réalisés, moyenne des 150 stations françaises et des 150 anglaises, notée par Claude Opus 5.5 (provisoire). Les autres modèles arrivent à mesure que leurs consultations sont notées."}},
+ {k:"oscelang",t:{en:"Consulting in French vs English",fr:"Consulter en français ou en anglais"},
+  x:{l:{en:"Consultation in English (OSCE)",fr:"Consultation en anglais (ECOS)"},f:m=>OSCE[m.n]?OSCE[m.n][1]:null,d:[0,70],tk:[0,20,40,60]},y:{l:{en:"Consultation in French (OSCE)",fr:"Consultation en français (ECOS)"},f:m=>OSCE[m.n]?OSCE[m.n][0]:null,d:[0,70],tk:[0,20,40,60]},diag:1,
+  tx:{en:"Unlike the exams, French costs little at the bedside: Fable 5.2 scores 52.8 in French and 50.4 in English, Mistral Large 4 31.5 and 34.2.",fr:"Contrairement aux examens, le français coûte peu au chevet : Fable 5.2 obtient 52,8 en français et 50,4 en anglais, Mistral Large 4 31,5 et 34,2."},
+  n:{en:"The same 150 stations in both languages: the French originals and their English adaptation, each with its own grid, judged in its language.",fr:"Les mêmes 150 stations dans les deux langues : les originaux français et leur adaptation anglaise, chacune avec sa grille, notée dans sa langue."}},
  {k:"speed",t:{en:"Speed vs accuracy",fr:"Vitesse et justesse"},
   x:{l:{en:"Seconds per French exam question (log scale)",fr:"Secondes par question d'examen français (échelle log)"},f:m=>SPD[m.n],d:[0.1,6],log:1,tk:[0.1,0.25,0.5,1,2,4],fmt:v=>v<1?String(v).replace(".",L==="fr"?",":"."):v},
   y:{l:"FrenchMedMCQA (FR)",f:m=>SPD[m.n]!=null?m.s[1]:null,d:[20,75],tk:[20,40,60]},
@@ -760,7 +771,7 @@ const XV=[
   tx:{en:"A well-calibrated model sits on the diagonal: when it says 90%, it is right 90% of the time. Every local model is overconfident except Qwen3.6; the 4 B models are the furthest off.",fr:"Un modèle bien calibré suit la diagonale : quand il se dit sûr à 90 %, il a raison 90 % du temps. Tous les modèles locaux sont trop sûrs d'eux sauf Qwen3.6 ; les modèles de 4 B sont les plus éloignés."},
   n:{en:"MedQA, first-token probabilities of the four letters. Points: answers grouped by confidence (groups of 10 or more). ECE = average gap between confidence and accuracy. Cloud models and gpt-oss return no probabilities.",fr:"MedQA, probabilités des quatre lettres au premier token. Points : réponses groupées par confiance (groupes de 10 ou plus). ECE = écart moyen entre confiance et justesse. Les modèles cloud et gpt-oss ne renvoient pas de probabilités."}}];
 const CAL={"Qwen3.6-35B-A3B":{"ece":4.0,"acc":85.8,"conf":89.7,"b":[[36.9,18.8,16],[45.3,35.9,39],[54.3,47.8,67],[65.9,53.2,62],[74.9,69.1,68],[85.3,72.5,91],[98.2,96.5,930]]},"Qwen3-30B-A3B":{"ece":20.3,"acc":76.8,"conf":97.0,"b":[[55.5,35.7,14],[64.9,46.9,32],[74.3,42.9,28],[85.8,53.7,41],[99.5,79.8,1154]]},"MedGemma-27B":{"ece":20.3,"acc":73.4,"conf":93.6,"b":[[46.0,31.8,22],[55.4,44.4,36],[65.2,48.6,35],[75.1,40.7,54],[85.7,39.5,81],[98.8,80.7,1039]]},"Mistral-Small-3.2":{"ece":14.7,"acc":71.6,"conf":86.3,"b":[[36.2,37.5,16],[45.9,33.3,48],[55.3,44.2,86],[65.2,49.5,97],[75.5,52.5,118],[85.8,64.4,163],[98.2,85.5,745]]},"Gemma 3 27B":{"ece":28.3,"acc":69.6,"conf":97.8,"b":[[54.9,50.0,12],[64.8,36.8,19],[75.1,42.3,26],[84.9,60.0,30],[99.7,71.2,1184]]},"Qwen3-4B":{"ece":35.0,"acc":60.3,"conf":95.4,"b":[[55.5,33.3,27],[64.9,28.6,35],[75.3,22.0,50],[85.5,50.7,75],[99.3,64.7,1080]]},"MedGemma-4B":{"ece":38.4,"acc":55.6,"conf":94.0,"b":[[54.7,29.7,37],[64.5,31.9,47],[75.2,38.6,44],[85.3,36.1,83],[98.8,60.1,1050]]}};
-const PAIRS=[["Mistral-Small-3.2","MedGemma-27B",{en:"24–27 B",fr:"24–27 B"}],["Gemma 3 27B","MedGemma-27B",{en:"same base",fr:"même base"}],["Qwen3-4B","MedGemma-4B",{en:"≈ 4 B",fr:"≈ 4 B"}],[["Llama 3 8B","2026-12-04T11:45+01:00"],["OpenBioLLM-8B","2026-12-04T10:45+01:00"],{en:"same base",fr:"même base"}],[["Gemma 4 E4B","2026-12-03T21:45+01:00"],["MedGemma 2 E4B","2026-12-03T20:45+01:00"],{en:"same base",fr:"même base"}],[["Gemma 4 26B","2026-12-04T02:45+01:00"],["MedGemma 2 26B","2026-12-04T00:15+01:00"],{en:"same base",fr:"même base"}]];
+const PAIRS=[["Mistral-Small-3.2","MedGemma-27B",{en:"24–27 B",fr:"24–27 B"}],["Gemma 3 27B","MedGemma-27B",{en:"same base",fr:"même base"}],["Qwen3-4B","MedGemma-4B",{en:"≈ 4 B",fr:"≈ 4 B"}],[["Llama 3 8B","2026-12-04T13:30+01:00"],["OpenBioLLM-8B","2026-12-04T12:30+01:00"],{en:"same base",fr:"même base"}],[["Gemma 4 E4B","2026-12-03T23:30+01:00"],["MedGemma 2 E4B","2026-12-03T22:30+01:00"],{en:"same base",fr:"même base"}],[["Gemma 4 26B","2026-12-04T04:30+01:00"],["MedGemma 2 26B","2026-12-04T02:00+01:00"],{en:"same base",fr:"même base"}]];
 let XI=0,XTOUR=null;
 const tr=v=>v&&typeof v==="object"?v[L]:v;
 function drawExplorer(){
@@ -907,7 +918,7 @@ function render(){
  const t=T[L];document.documentElement.lang=L;
  document.querySelectorAll("[data-i]").forEach(e=>{const v=t[e.dataset.i];if(typeof v==="string")e.innerHTML=v});
  ["en","fr"].forEach(k=>document.getElementById("b-"+k).setAttribute("aria-pressed",L===k));
- document.getElementById("facts").innerHTML=[[String(M.length+NEXT.filter(e=>!M.some(m=>m.n===e[0])).length+NEXTC.filter(e=>typeof e[0]==="string").length),t.f[0],"var(--ink)"],[String(M.length),t.f[1],"var(--local)","#composite"],[String(NEXT.filter(e=>!M.some(m=>m.n===e[0])).length+NEXTC.filter(e=>typeof e[0]==="string").length),t.f[2],"var(--cloud)","#next"],["10",t.f[3],"var(--dk)"],["≈4 000",t.f[4],"var(--dt)"],["2",t.f[5],"var(--ds)"]].map(([b,s,c,h],i)=>h?`<a class="fact" href="${h}" style="--c:${c};--dl:${i*80}ms"><b>${b}</b><span>${s} →</span></a>`:`<div class="fact" style="--c:${c};--dl:${i*80}ms"><b>${b}</b><span>${s}</span></div>`).join("");
+ document.getElementById("facts").innerHTML=[[String(M.length+NEXT.filter(e=>!M.some(m=>m.n===e[0])).length+NEXTC.filter(e=>typeof e[0]==="string").length),t.f[0],"var(--ink)"],[String(M.length),t.f[1],"var(--local)","#composite"],[String(NEXT.filter(e=>!M.some(m=>m.n===e[0])).length+NEXTC.filter(e=>typeof e[0]==="string").length),t.f[2],"var(--cloud)","#next"],[String(B.length),t.f[3],"var(--dk)"],["≈4 000",t.f[4],"var(--dt)"],["2",t.f[5],"var(--ds)"]].map(([b,s,c,h],i)=>h?`<a class="fact" href="${h}" style="--c:${c};--dl:${i*80}ms"><b>${b}</b><span>${s} →</span></a>`:`<div class="fact" style="--c:${c};--dl:${i*80}ms"><b>${b}</b><span>${s}</span></div>`).join("");
  const ah=L==="en"?["hours","M tokens","kWh","models","items"]:["heures","M tokens","kWh","modèles","items"];
  const rows=[...ABOUT,[{en:"Whole campaign · projected",fr:"Campagne entière · projection"},"29","≈ 210,000","≈ 1,200","≈ 550","≈ 540"]];
  document.getElementById("about").innerHTML=rows.map((r,i)=>{const tot=i===rows.length-1,lab=r[0][L]||r[0],c=tot?"var(--local)":lab.includes("cloud")?"var(--cloud)":"var(--dk)";
