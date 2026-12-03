@@ -249,6 +249,18 @@ h1 .t2i{color:var(--local)}
 .tabs .lang button{padding:6px 10px}
 [data-tab],#contact,#support{scroll-margin-top:84px}
 @media (max-width:700px){.logo span{display:none}}
+.tabs .mbtn{display:none}
+@media (max-width:700px){
+ .tabs .mbtn{display:flex;flex:1;min-width:0;align-items:center;justify-content:space-between;gap:8px;font:500 15px var(--sans);padding:9px 14px;border-radius:999px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer}
+ .tabs .mbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .tabs .mbtn svg{width:12px;height:8px;flex:0 0 auto;transition:transform .2s}
+ .tabs.open .mbtn svg{transform:rotate(180deg)}
+ .tabs .tablist{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;flex-direction:column;gap:2px;padding:8px;background:var(--paper);border:1px solid var(--rule);border-radius:16px;box-shadow:0 18px 40px -18px rgba(0,0,0,.45);max-height:70svh;overflow-y:auto}
+ .tabs.open .tablist{display:flex}
+ .tabs{overflow:visible}
+ .tabs .tablist button{text-align:left;font-size:16px;padding:12px 16px;border-radius:12px}
+ .tabs .lang{margin-left:8px}
+}
 footer.site{display:block;margin-top:40px;border-top:1px solid var(--rule);background:var(--paper);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));margin-bottom:-56px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}
 .fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;padding-block:32px 20px}
 @media (max-width:800px){.fin{grid-template-columns:1fr}}
@@ -305,7 +317,7 @@ table.about tr.tot td{font-weight:500;border-top:2px solid var(--rule)}
 <div class="hr bench" style="--c:var(--cloud)"><div class="eyebrow" data-i="hv_t"></div><div id="heroviz"></div><div class="note" data-i="hv_n"></div></div></div>
 <a class="scrollcue" href="#results" data-i="scroll"></a></div></header>
 <div class="wrap">
-<span id="results"></span><nav class="tabs" id="tabs" aria-label="Sections"><a class="logo" href="#top" aria-label="Doc or not? — top"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--local)"/><stop offset="1" stop-color="var(--cloud)"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M5 17h5l2.5-6 4 11 3-8 1.5 3H27" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Doc or <em>not?</em></span></a><div class="tablist" id="tablist"></div><div class="lang" role="group" aria-label="Language"><button id="b-en" aria-pressed="true">EN</button> <button id="b-fr" aria-pressed="false">FR</button></div></nav><section class="whysec" data-tab="overview"><h2 data-i="t_why"></h2><p class="whytext" data-i="why"></p></section>
+<span id="results"></span><nav class="tabs" id="tabs" aria-label="Sections"><a class="logo" href="#top" aria-label="Doc or not? — top"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--local)"/><stop offset="1" stop-color="var(--cloud)"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M5 17h5l2.5-6 4 11 3-8 1.5 3H27" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Doc or <em>not?</em></span></a><button type="button" class="mbtn" id="mbtn" aria-expanded="false" aria-controls="tablist"><span id="mcur"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="tablist" id="tablist"></div><div class="lang" role="group" aria-label="Language"><button id="b-en" aria-pressed="true">EN</button> <button id="b-fr" aria-pressed="false">FR</button></div></nav><section class="whysec" data-tab="overview"><h2 data-i="t_why"></h2><p class="whytext" data-i="why"></p></section>
 <div class="facts" id="facts" data-tab="overview"></div>
 
 <section data-tab="overview"><h2 data-i="t_nut"></h2><div class="nut" id="nut"></div></section>
@@ -824,10 +836,15 @@ function drawDon(){
  document.getElementById("don").innerHTML=t.don.map(([b,p],i)=>`<div class="mini" style="--c:${["var(--dt)","var(--local)","var(--cloud)"][i]}"><b>${b}</b><p>${p}</p></div>`).join("")}
 
 const TABS=["overview","composite","scores","compare","next","tests","about"];let TAB="overview";
-function setTab(k,scroll){TAB=k;document.querySelectorAll("#tablist button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===k));
+function setMenu(open){const n=document.getElementById("tabs");n.classList.toggle("open",open);document.getElementById("mbtn").setAttribute("aria-expanded",open)}
+function setTab(k,scroll){TAB=k;document.getElementById("mcur").textContent=T[L].tabs[k];setMenu(false);document.querySelectorAll("#tablist button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===k));
  if(scroll){const t=document.querySelector(`[data-tab="${k}"]`);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}}
 function drawTabs(){const t=T[L];document.getElementById("tablist").innerHTML=TABS.map(k=>`<button type="button" data-k="${k}" aria-selected="${TAB===k}">${t.tabs[k]}</button>`).join("");
- document.querySelectorAll("#tablist button").forEach(b=>b.onclick=()=>{if(location.hash.slice(1)===b.dataset.k)setTab(b.dataset.k,true);else location.hash=b.dataset.k})}
+ document.getElementById("mcur").textContent=t.tabs[TAB];
+ document.getElementById("mbtn").onclick=e=>{e.stopPropagation();setMenu(!document.getElementById("tabs").classList.contains("open"))};
+ document.onclick=e=>{if(!e.target.closest("#tabs"))setMenu(false)};
+ document.onkeydown=e=>{if(e.key==="Escape")setMenu(false)};
+ document.querySelectorAll("#tablist button").forEach(b=>b.onclick=()=>{setMenu(false);if(location.hash.slice(1)===b.dataset.k)setTab(b.dataset.k,true);else location.hash=b.dataset.k})}
 function fromHash(scroll){const h=location.hash.slice(1);
  if(TABS.includes(h))setTab(h,scroll);
  else if(h==="contact"||h==="support"){setTab("about",false);setTimeout(()=>document.getElementById(h).scrollIntoView({behavior:"smooth",block:"start"}),40)}
