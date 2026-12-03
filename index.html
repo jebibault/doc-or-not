@@ -658,27 +658,27 @@ function drawGM(){
   const d=document.createElement("div");d.appendChild(s);box.appendChild(d)})}
 // Upcoming models: estimated schedule (Paris time) from typical run times on this PC; progress is an estimate, updated as runs finish
 const NEXT=[
- ["Gemma 3 27B", "27 B dense", 17, "gen", "2026-12-03T06:43+01:00", "2026-12-03T12:43+01:00", 0, "MedGemma-27B's base model: does medical training help?", "Le modèle de base de MedGemma-27B : l'entraînement médical aide-t-il ?"],
- ["Gemma 3 12B", "12 B dense", 8, "gen", "2026-12-03T12:43+01:00", "2026-12-03T14:13+01:00", 0, "Mid-size Google model", "Modèle Google de taille moyenne"],
- ["Qwen3-14B", "14 B dense", 9, "gen", "2026-12-03T14:13+01:00", "2026-12-03T15:43+01:00", 0, "Size step between Qwen3-4B and Qwen3-30B", "Palier de taille entre Qwen3-4B et Qwen3-30B"],
- ["Phi-4", "14 B dense", 9, "gen", "2026-12-03T15:43+01:00", "2026-12-03T17:13+01:00", 1, "Microsoft's small model", "Le petit modèle de Microsoft"],
- ["Mistral Nemo", "12 B dense", 8, "gen", "2026-12-03T17:13+01:00", "2026-12-03T18:43+01:00", 0, "Mistral AI, strong in French", "Mistral AI, bon en français"],
- ["BioMistral-7B", "7 B dense", 5, "med", "2026-12-03T18:43+01:00", "2026-12-03T19:43+01:00", 1, "Medical and French; short 2k context, some MedHELM tasks may not fit", "Médical et français ; contexte court (2k), certaines tâches MedHELM pourraient ne pas passer"],
- ["OpenBioLLM-8B", "8 B dense", 5, "med", "2026-12-03T19:43+01:00", "2026-12-03T20:43+01:00", 1, "Medical fine-tune of Llama 3", "Version médicale de Llama 3"],
- ["Llama 3 8B", "8 B dense", 5, "gen", "2026-12-03T20:43+01:00", "2026-12-03T21:43+01:00", 0, "Meta's model, the base of OpenBioLLM-8B: does medical training help?", "Le modèle de Meta, base d'OpenBioLLM-8B : l'entraînement médical aide-t-il ?"],
- ["Llama 3.1 8B", "8 B dense", 5, "gen", "2026-12-03T21:43+01:00", "2026-12-03T22:43+01:00", 0, "Meta's widely used 8 B model, longer context", "Le modèle 8 B de Meta, très utilisé, contexte plus long"],
- ["Phi-4-reasoning", "14 B dense", 9, "reason", "2026-12-03T22:43+01:00", "2026-12-04T03:43+01:00", 0, "Reasoning version of Phi-4", "Version raisonnement de Phi-4"],
- ["DeepSeek-R1-Distill-Qwen-14B", "14 B dense", 9, "reason", "2026-12-04T03:43+01:00", "2026-12-04T08:43+01:00", 0, "Reasoning, distilled from DeepSeek-R1", "Raisonnement, distillé de DeepSeek-R1"],
- ["Qwen3-32B", "32 B dense", 19, "gen", "2026-12-04T08:43+01:00", "2026-12-04T14:43+01:00", 0, "Largest dense Qwen3", "Le plus grand Qwen3 dense"],
- ["Muse Glimmer 30B", "30 B dense", 18, "gen", "2026-12-04T14:43+01:00", "2026-12-04T20:43+01:00", 0, "Meta's latest open model (Muse), reasoning switched off as for Qwen3", "Le dernier modèle ouvert de Meta (Muse), raisonnement désactivé comme pour Qwen3"],
- ["DeepSeek-R1-Distill-Qwen-32B", "32 B dense", 19, "reason", "2026-12-04T20:43+01:00", "2026-12-05T11:43+01:00", 0, "Large reasoning model, half on CPU: slow", "Grand modèle de raisonnement, à moitié sur le processeur : lent"],
- ["QwQ-32B", "32 B dense", 19, "reason", "2026-12-05T11:43+01:00", "2026-12-06T03:43+01:00", 0, "Qwen's reasoning model, half on CPU: slow", "Le modèle de raisonnement de Qwen, à moitié sur le processeur : lent"]];
+ ["Gemma 3 27B", "27 B dense", 17, "gen", "2026-12-03T06:43+01:00", "2026-12-03T17:00+01:00", 0, "MedGemma-27B's base model: does medical training help?", "Le modèle de base de MedGemma-27B : l'entraînement médical aide-t-il ?"],
+ ["Gemma 3 12B", "12 B dense", 8, "gen", "2026-12-03T17:00+01:00", "2026-12-03T18:30+01:00", 0, "Mid-size Google model", "Modèle Google de taille moyenne"],
+ ["Qwen3-14B", "14 B dense", 9, "gen", "2026-12-03T18:30+01:00", "2026-12-03T20:00+01:00", 0, "Size step between Qwen3-4B and Qwen3-30B", "Palier de taille entre Qwen3-4B et Qwen3-30B"],
+ ["Phi-4", "14 B dense", 9, "gen", "2026-12-03T20:00+01:00", "2026-12-03T21:30+01:00", 1, "Microsoft's small model", "Le petit modèle de Microsoft"],
+ ["Mistral Nemo", "12 B dense", 8, "gen", "2026-12-03T21:30+01:00", "2026-12-03T23:00+01:00", 0, "Mistral AI, strong in French", "Mistral AI, bon en français"],
+ ["BioMistral-7B", "7 B dense", 5, "med", "2026-12-03T23:00+01:00", "2026-12-04T00:00+01:00", 1, "Medical and French; short 2k context, some MedHELM tasks may not fit", "Médical et français ; contexte court (2k), certaines tâches MedHELM pourraient ne pas passer"],
+ ["OpenBioLLM-8B", "8 B dense", 5, "med", "2026-12-04T00:00+01:00", "2026-12-04T01:00+01:00", 1, "Medical fine-tune of Llama 3", "Version médicale de Llama 3"],
+ ["Llama 3 8B", "8 B dense", 5, "gen", "2026-12-04T01:00+01:00", "2026-12-04T02:00+01:00", 0, "Meta's model, the base of OpenBioLLM-8B: does medical training help?", "Le modèle de Meta, base d'OpenBioLLM-8B : l'entraînement médical aide-t-il ?"],
+ ["Llama 3.1 8B", "8 B dense", 5, "gen", "2026-12-04T02:00+01:00", "2026-12-04T03:00+01:00", 0, "Meta's widely used 8 B model, longer context", "Le modèle 8 B de Meta, très utilisé, contexte plus long"],
+ ["Phi-4-reasoning", "14 B dense", 9, "reason", "2026-12-04T03:00+01:00", "2026-12-04T08:00+01:00", 0, "Reasoning version of Phi-4", "Version raisonnement de Phi-4"],
+ ["DeepSeek-R1-Distill-Qwen-14B", "14 B dense", 9, "reason", "2026-12-04T08:00+01:00", "2026-12-04T13:00+01:00", 0, "Reasoning, distilled from DeepSeek-R1", "Raisonnement, distillé de DeepSeek-R1"],
+ ["Qwen3-32B", "32 B dense", 19, "gen", "2026-12-04T13:00+01:00", "2026-12-04T19:00+01:00", 0, "Largest dense Qwen3", "Le plus grand Qwen3 dense"],
+ ["Muse Glimmer 30B", "30 B dense", 18, "gen", "2026-12-04T19:00+01:00", "2026-12-05T01:00+01:00", 0, "Meta's latest open model (Muse), reasoning switched off as for Qwen3", "Le dernier modèle ouvert de Meta (Muse), raisonnement désactivé comme pour Qwen3"],
+ ["DeepSeek-R1-Distill-Qwen-32B", "32 B dense", 19, "reason", "2026-12-05T01:00+01:00", "2026-12-05T16:00+01:00", 0, "Large reasoning model, half on CPU: slow", "Grand modèle de raisonnement, à moitié sur le processeur : lent"],
+ ["QwQ-32B", "32 B dense", 19, "reason", "2026-12-05T16:00+01:00", "2026-12-06T08:00+01:00", 0, "Qwen's reasoning model, half on CPU: slow", "Le modèle de raisonnement de Qwen, à moitié sur le processeur : lent"]];
 const NEXTC=[
  ["Gemini 4 Neon","Google · cloud","Google's latest Gemini 4 model, full protocol: exams, MedHELM, and through the app","Le dernier modèle Gemini 4 de Google, protocole complet : examens, MedHELM et à travers l'app"],
  ["Muse Spark Open","Meta · cloud","Meta's largest open model (816 B, 42 B active), too big for this PC: full protocol through a hosting provider","Le plus grand modèle ouvert de Meta (816 B, 42 B actifs), trop grand pour ce PC : protocole complet via un hébergeur"],
  [{en:"Gemini 4 family",fr:"Famille Gemini 4"},"Google · cloud","The other Gemini 4 models, under the same protocol, as new releases ship","Les autres modèles Gemini 4, avec le même protocole, au fil des sorties"]];
 // Simulated consultations (ECOS): runs done per doctor at time t (FR, EN, of 150 each), rate per hour over the last hours, ETA; refreshed by site_update.py
-const ECOS={t:"2026-12-03T12:43+01:00",d:[["Mistral Large 4",150,41,22.5,"2026-12-03T17:30+01:00"],["Fable 5.2",150,39,30.5,"2026-12-03T16:15+01:00"],["Astra 6.2",26,0,3.7,"2026-12-06T15:15+01:00"]]};
+const ECOS={t:"2026-12-03T14:43+01:00",d:[["Mistral Large 4",150,94,26.5,"2026-12-03T16:45+01:00"],["Fable 5.2",150,115,38.0,"2026-12-03T15:30+01:00"],["Astra 6.2",27,0,0.5,"2026-12-26T08:30+01:00"]]};
 function fmtWhen(iso){return new Intl.DateTimeFormat(L==="en"?"en-GB":"fr-FR",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"}).format(new Date(iso))}
 function drawNext(){
  const t=T[L],now=Date.now(),col={med:"var(--dk)",gen:"var(--local)",reason:"var(--dt)"};
@@ -751,7 +751,7 @@ const XV=[
   tx:{en:"A well-calibrated model sits on the diagonal: when it says 90%, it is right 90% of the time. Every local model is overconfident except Qwen3.6; the 4 B models are the furthest off.",fr:"Un modèle bien calibré suit la diagonale : quand il se dit sûr à 90 %, il a raison 90 % du temps. Tous les modèles locaux sont trop sûrs d'eux sauf Qwen3.6 ; les modèles de 4 B sont les plus éloignés."},
   n:{en:"MedQA, first-token probabilities of the four letters. Points: answers grouped by confidence (groups of 10 or more). ECE = average gap between confidence and accuracy. Cloud models and gpt-oss return no probabilities.",fr:"MedQA, probabilités des quatre lettres au premier token. Points : réponses groupées par confiance (groupes de 10 ou plus). ECE = écart moyen entre confiance et justesse. Les modèles cloud et gpt-oss ne renvoient pas de probabilités."}}];
 const CAL={"Qwen3.6-35B-A3B":{"ece":4.0,"acc":85.8,"conf":89.7,"b":[[36.9,18.8,16],[45.3,35.9,39],[54.3,47.8,67],[65.9,53.2,62],[74.9,69.1,68],[85.3,72.5,91],[98.2,96.5,930]]},"Qwen3-30B-A3B":{"ece":20.3,"acc":76.8,"conf":97.0,"b":[[55.5,35.7,14],[64.9,46.9,32],[74.3,42.9,28],[85.8,53.7,41],[99.5,79.8,1154]]},"MedGemma-27B":{"ece":20.3,"acc":73.4,"conf":93.6,"b":[[46.0,31.8,22],[55.4,44.4,36],[65.2,48.6,35],[75.1,40.7,54],[85.7,39.5,81],[98.8,80.7,1039]]},"Mistral-Small-3.2":{"ece":14.7,"acc":71.6,"conf":86.3,"b":[[36.2,37.5,16],[45.9,33.3,48],[55.3,44.2,86],[65.2,49.5,97],[75.5,52.5,118],[85.8,64.4,163],[98.2,85.5,745]]},"Gemma 3 27B":{"ece":28.3,"acc":69.6,"conf":97.8,"b":[[54.9,50.0,12],[64.8,36.8,19],[75.1,42.3,26],[84.9,60.0,30],[99.7,71.2,1184]]},"Qwen3-4B":{"ece":35.0,"acc":60.3,"conf":95.4,"b":[[55.5,33.3,27],[64.9,28.6,35],[75.3,22.0,50],[85.5,50.7,75],[99.3,64.7,1080]]},"MedGemma-4B":{"ece":38.4,"acc":55.6,"conf":94.0,"b":[[54.7,29.7,37],[64.5,31.9,47],[75.2,38.6,44],[85.3,36.1,83],[98.8,60.1,1050]]}};
-const PAIRS=[["Mistral-Small-3.2","MedGemma-27B",{en:"24–27 B",fr:"24–27 B"}],["Gemma 3 27B","MedGemma-27B",{en:"same base",fr:"même base"}],["Qwen3-4B","MedGemma-4B",{en:"≈ 4 B",fr:"≈ 4 B"}],[["Llama 3 8B","2026-12-03T21:43+01:00"],["OpenBioLLM-8B","2026-12-03T20:43+01:00"],{en:"same base",fr:"même base"}]];
+const PAIRS=[["Mistral-Small-3.2","MedGemma-27B",{en:"24–27 B",fr:"24–27 B"}],["Gemma 3 27B","MedGemma-27B",{en:"same base",fr:"même base"}],["Qwen3-4B","MedGemma-4B",{en:"≈ 4 B",fr:"≈ 4 B"}],[["Llama 3 8B","2026-12-04T02:00+01:00"],["OpenBioLLM-8B","2026-12-04T01:00+01:00"],{en:"same base",fr:"même base"}]];
 let XI=0,XTOUR=null;
 const tr=v=>v&&typeof v==="object"?v[L]:v;
 function drawExplorer(){
