@@ -69,7 +69,7 @@ h1 .t1,h1 .t2{display:block;white-space:nowrap}h1 .t2{color:var(--local)}
 .facts div{display:grid}
 .facts b{font:200 40px/1 var(--sans)}
 .facts span{font-size:12px;color:var(--muted)}
-section{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:22px;margin-bottom:22px;display:grid;gap:12px;min-width:0}
+section{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:22px;margin-bottom:22px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
 h2{font:300 24px/1.2 var(--sans);margin:0;letter-spacing:-.01em}
 .note{color:var(--muted);font-size:14px;margin:0}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:22px}
@@ -347,6 +347,8 @@ a.chip{text-decoration:none}a.chip:hover{border-color:var(--cloud);color:var(--c
 .pick button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
 .pick button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .dtab tr.self>th:first-child{font-weight:600}
+.dtab tr>th:first-child{position:sticky;left:0;z-index:1;background:var(--paper)}
+@media (max-width:640px){.dtab{min-width:0;width:auto}.dtab tr>th:first-child{white-space:normal;min-width:96px;max-width:120px;font-size:12px;padding-right:6px}.dtab tr>th:first-child small{display:none}.dtab td{min-width:50px;padding:8px 3px}}
 .dtab td.dbest{font-weight:600;outline:1.5px solid var(--ink);outline-offset:-1.5px}
 @media (max-width:560px){.rrow{grid-template-columns:minmax(0,118px) 1fr 40px;gap:8px;font-size:12px}.rrow>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mres .ih .note{order:3;flex-basis:100%}.mres .ih b{margin-left:auto}}
 </style>
