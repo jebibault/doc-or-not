@@ -60,8 +60,8 @@ b,strong{font-weight:500}
 .wrap{max-width:1100px;margin:0 auto}
 .hero{position:relative;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 8px);padding-bottom:36px;
   margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
-  background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--cloud) 16%,transparent),transparent 55%),radial-gradient(90% 120% at 0% 100%,color-mix(in srgb,var(--local) 16%,transparent),transparent 60%),var(--paper);border-bottom:1px solid var(--rule)}
-.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:48px 48px;opacity:.35;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
+  background:radial-gradient(110% 140% at 0% 0%,color-mix(in srgb,var(--cloud) 16%,transparent),transparent 60%),radial-gradient(90% 120% at 0% 100%,color-mix(in srgb,var(--local) 16%,transparent),transparent 60%),linear-gradient(90deg,var(--paper) 35%,var(--bg));border-bottom:1px solid var(--rule)}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:48px 48px;opacity:.35;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%),linear-gradient(90deg,#000 55%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000,transparent 85%),linear-gradient(90deg,#000 55%,transparent);mask-composite:intersect}
 .hin{position:relative;z-index:1;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
 .top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding-block:28px 8px}
