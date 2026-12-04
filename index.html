@@ -342,6 +342,11 @@ a.chip{text-decoration:none}a.chip:hover{border-color:var(--cloud);color:var(--c
 .dtab th small{display:block;font:400 10.5px var(--mono);color:var(--muted)}
 .dtab .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
 .dtab td{text-align:center;border-radius:6px;padding:9px 4px;min-width:58px}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.pick button{font:400 12px var(--sans);padding:4px 11px;border-radius:999px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.pick button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.dtab tr.self>th:first-child{font-weight:600}
 .dtab td.dbest{font-weight:600;outline:1.5px solid var(--ink);outline-offset:-1.5px}
 @media (max-width:560px){.rrow{grid-template-columns:minmax(0,118px) 1fr 40px;gap:8px;font-size:12px}.rrow>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mres .ih .note{order:3;flex-basis:100%}.mres .ih b{margin-left:auto}}
 </style>
@@ -1207,6 +1212,7 @@ function modelPage(m){const t=T[L],d=DT[L],e=L==="en",i=MINFO[m.n]||{},dev=DEV(m
   <section style="--c:${c}"><h2>${d.comp}</h2><div class="mcard bench" style="--c:${c};animation:none"><div class="big"><b>${nf(cv)}</b><span>${cl}</span></div>${domb}</div>
    <div class="mini" style="--c:${c}"><b>${d.sum}</b><p>${sum}</p></div></section>
   <section><h2>${d.det}</h2><p class="note">${e?"Bar: this model; thin line: median of all models; dashed line: guessing (multiple choice). Each benchmark name opens its page.":"Barre : ce modèle ; trait fin : médiane de tous les modèles ; pointillés : hasard (QCM). Chaque nom de benchmark ouvre sa page."}</p><div class="mres">${rows}</div></section>
+  ${cmpSection(m,CMP.sel)}
   <p class="note">${d.allr}: ${[...M].map(x=>x===m?`<b>${x.n}</b>`:mlink(x)).join(" · ")}</p>`}
 
 
@@ -1232,28 +1238,46 @@ function devPage(dev){const t=T[L],d=DT[L],e=L==="en",ms=M.filter(m=>DEV(m.n)===
  const fr=ms.filter(m=>m.s[0]!=null&&m.s[1]!=null);
  if(fr.length>1){const gap=m=>m.s[0]-m.s[1],lo=[...fr].sort((a,b)=>gap(a)-gap(b))[0],hi=[...fr].sort((a,b)=>gap(b)-gap(a))[0];
   sum+=e?` French language costs its models from ${nf(gap(lo))} (${lo.n}) to ${nf(gap(hi))} points (${hi.n}) between MedQA and FrenchMedMCQA.`:` Le français coûte à ses modèles de ${nf(gap(lo))} (${lo.n}) à ${nf(gap(hi))} points (${hi.n}) entre MedQA et FrenchMedMCQA.`}
- // comparison table: every benchmark, best of the developer in bold
- const cols=[...B.map((n,j)=>[j===2?(e?"FrMCQA partial":"FrMCQA partiel"):n,j]),[d.comp,-1]];
- const val=(m,j)=>j<0?sc(m):m.s[j];
- const best=cols.map(([,j])=>Math.max(...ms.map(m=>val(m,j)).filter(v=>v!=null)));
- const head=`<tr><th></th>${cols.map(([n,j])=>`<th>${j<0?n:blink(JB[j],n)}</th>`).join("")}</tr>`;
- const rows=ms.map(m=>`<tr><th><span class="dot" style="background:${col(m.w)}"></span>${mlink(m)}<small>${pLab(m.p)}${REL[m.n]?" · "+relFmt(REL[m.n]):""}</small></th>${cols.map(([,j],k)=>{const v=val(m,j);
-   return `<td style="background:${v==null?"transparent":heat(v)};color:${heatInk(v)}"${v!=null&&ms.length>1&&v===best[k]?' class="dbest"':""}>${v==null?"·":nf(v)}</td>`}).join("")}</tr>`).join("");
- const domb=ms.map(m=>`<div class="bench mcard" style="--c:${col(m.w)};animation:none"><div class="bhead"><span class="rank">${m.comp==null&&m.comp3==null?"–":rk(m)}</span><div><h3>${mlink(m)}</h3><div class="chips"><span class="chip d">${m.w}</span><span class="chip">${pLab(m.p)}</span>${REL[m.n]?`<span class="chip">${relFmt(REL[m.n])}</span>`:""}${MINFO[m.n]?.med?`<span class="chip">${e?"medical":"médical"}</span>`:""}${m.r?`<span class="chip reason">${t.reason}</span>`:""}</div></div></div>
-   ${Object.keys(DOM).map(k=>{const v=m.dom[k];return `<div class="dbar" style="--dc:${DCC[k]}"><span>${t.d[k][0]}</span><div class="track"><div class="fill${v==null?" pend":""}" style="width:${v??0}%"></div></div><em>${v==null?"…":nf(v)}</em></div>`}).join("")}</div>`).join("");
  const flag=ms[0]?.o||"";
  return `<div class="dhead" style="--c:var(--ink)"><div class="eyebrow">${e?"Developer":"Éditeur"}</div><h1>${dev}</h1>
   <div class="chips"><span class="chip">${flag}</span>${loc.length?`<span class="chip">${loc.length} local</span>`:""}${cl.length?`<span class="chip">${cl.length} cloud</span>`:""}</div></div>
   <section><div class="mini" style="--c:var(--ink)"><b>${d.sum}</b><p>${sum}</p></div></section>
   <section><h2>${e?"Side by side":"Côte à côte"}</h2><p class="note">${e?"Every benchmark; bold: this developer's best model on it. The number on each card is its rank in the overall ranking.":"Chaque benchmark ; en gras : le meilleur modèle de l'éditeur. Le numéro de chaque carte est son rang au classement général."}</p>
-   <div class="scroll"><table class="dtab">${head}${rows}</table></div>
-   <div class="benches" style="margin-top:8px">${domb}</div>
+   ${cmpHTML(ms)}
    ${next.length?`<p class="note">${e?"Being tested now":"En cours de test"}: ${next.join(", ")}</p>`:""}</section>
   <p class="note">${e?"Other developers":"Autres éditeurs"}: ${DEVS().filter(x=>x!==dev).map(x=>dlink(x)).join(" · ")}</p>`}
+// side-by-side table + domain cards (developer pages; model pages' « compare », 04/12 user: « compare it to a few
+// other models of our choice »). Bold: best of the models shown. self: the model whose page this is.
+function cmpHTML(ms,self){const t=T[L],d=DT[L],e=L==="en",all=[...M].sort((a,b)=>rkey(b)-rkey(a)),rk=m=>all.indexOf(m)+1,sc=m=>m.comp??m.comp3??m.kq;
+ const cols=[...B.map((n,j)=>[j===2?(e?"FrMCQA partial":"FrMCQA partiel"):n,j]),[d.comp,-1]];
+ const val=(m,j)=>j<0?sc(m):m.s[j];
+ const best=cols.map(([,j])=>Math.max(...ms.map(m=>val(m,j)).filter(v=>v!=null)));
+ const head=`<tr><th></th>${cols.map(([n,j])=>`<th>${j<0?n:blink(JB[j],n)}</th>`).join("")}</tr>`;
+ const rows=ms.map(m=>`<tr${m===self?' class="self"':""}><th><span class="dot" style="background:${col(m.w)}"></span>${mlink(m)}<small>${pLab(m.p)}${REL[m.n]?" · "+relFmt(REL[m.n]):""}</small></th>${cols.map(([,j],k)=>{const v=val(m,j);
+   return `<td style="background:${v==null?"transparent":heat(v)};color:${heatInk(v)}"${v!=null&&ms.length>1&&v===best[k]?' class="dbest"':""}>${v==null?"·":nf(v)}</td>`}).join("")}</tr>`).join("");
+ const domb=ms.map(m=>`<div class="bench mcard" style="--c:${col(m.w)};animation:none"><div class="bhead"><span class="rank">${m.comp==null&&m.comp3==null?"–":rk(m)}</span><div><h3>${mlink(m)}</h3><div class="chips"><span class="chip d">${m.w}</span><span class="chip">${pLab(m.p)}</span>${REL[m.n]?`<span class="chip">${relFmt(REL[m.n])}</span>`:""}${MINFO[m.n]?.med?`<span class="chip">${e?"medical":"médical"}</span>`:""}${m.r?`<span class="chip reason">${t.reason}</span>`:""}</div></div></div>
+   ${Object.keys(DOM).map(k=>{const v=m.dom[k];return `<div class="dbar" style="--dc:${DCC[k]}"><span>${t.d[k][0]}</span><div class="track"><div class="fill${v==null?" pend":""}" style="width:${v??0}%"></div></div><em>${v==null?"…":nf(v)}</em></div>`}).join("")}</div>`).join("");
+ return `<div class="scroll"><table class="dtab">${head}${rows}</table></div><div class="benches" style="margin-top:8px">${domb}</div>`}
+// model page comparison: #m/<slug>/vs/<slug>,<slug>; default: its paired models and its neighbours in the ranking
+const CMPMAX=4;
+function cmpDefault(m){const all=[...M].sort((a,b)=>rkey(b)-rkey(a)),i=all.indexOf(m);
+ const p=PAIRS.filter(x=>typeof x[0]==="string"&&typeof x[1]==="string"&&(x[0]===m.n||x[1]===m.n)).map(x=>M.find(y=>y.n===(x[0]===m.n?x[1]:x[0])));
+ return [...new Set([...p,all[i-1],all[i+1]].filter(x=>x&&x!==m))].slice(0,3)}
+function cmpSection(m,sel){const e=L==="en",all=[...M].sort((a,b)=>rkey(b)-rkey(a)),shown=[m,...all.filter(x=>sel.includes(x))];
+ return `<section id="cmp"><h2>${e?"Compare with other models":"Comparer avec d'autres modèles"}</h2><p class="note">${e?`Pick up to ${CMPMAX} models. Bold: best of the models shown on each benchmark. The link of this page keeps your choice.`:`Choisissez jusqu'à ${CMPMAX} modèles. En gras : le meilleur des modèles affichés sur chaque benchmark. Le lien de cette page garde votre choix.`}</p>
+  <div class="pick" role="group" aria-label="${e?"Models to compare":"Modèles à comparer"}">${all.filter(x=>x!==m).map(x=>`<button type="button" data-s="${slug(x.n)}" aria-pressed="${sel.includes(x)}" style="--c:${col(x.w)}">${x.n}</button>`).join("")}</div>
+  <div id="cmpb">${cmpHTML(shown,m)}</div></section>`}
+function wireCmp(m,sel){const box=document.getElementById("cmp");if(!box)return;
+ box.querySelectorAll(".pick button").forEach(b=>b.onclick=()=>{const x=M.find(y=>slug(y.n)===b.dataset.s),k=sel.indexOf(x);
+  if(k>=0)sel.splice(k,1);else{sel.push(x);if(sel.length>CMPMAX)sel.shift()}
+  history.replaceState(null,"",`#m/${slug(m.n)}/vs/${sel.map(y=>slug(y.n)).join(",")}`);
+  const fresh=document.createElement("div");fresh.innerHTML=cmpSection(m,sel);box.replaceWith(fresh.firstElementChild);wireCmp(m,sel)})}
+let CMP=null;
 let DETAIL=false,MAINY=0;
 function route(scroll){const h=decodeURIComponent(location.hash.slice(1)),box=document.getElementById("detail");let html=null;
  if(h.startsWith("b/")){const b=BINFO.find(x=>x.id===h.slice(2));if(b)html=benchPage(b)}
- else if(h.startsWith("m/")){const m=M.find(x=>slug(x.n)===h.slice(2));if(m)html=modelPage(m)}
+ else if(h.startsWith("m/")){const [ms,vs]=h.slice(2).split("/vs/"),m=M.find(x=>slug(x.n)===ms);
+  if(m){CMP={m,sel:vs!=null?vs.split(",").map(s=>M.find(x=>slug(x.n)===s)).filter(x=>x&&x!==m).slice(0,CMPMAX):cmpDefault(m)};html=modelPage(m)}}
  else if(h.startsWith("d/")){const dv=DEVS().find(x=>slug(x)===h.slice(2));if(dv)html=devPage(dv)}
  const on=html!=null,was=DETAIL;
  if(on&&!was)MAINY=scrollY;
@@ -1262,7 +1286,8 @@ function route(scroll){const h=decodeURIComponent(location.hash.slice(1)),box=do
   box.innerHTML=`<div class="dtop"><button type="button" class="dback" id="dback">${d.back}</button><a class="logo" href="#top"><span>Doc or <em>not?</em></span></a><div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="${L==="en"}">EN</button> <button data-l="fr" aria-pressed="${L==="fr"}">FR</button></div></div>`+html;
   box.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{L=b.dataset.l;render()});
   document.getElementById("dback").onclick=()=>{if(ROUTED>0)history.back();else location.hash="results"};
-  document.title=(h.startsWith("b/")?BINFO.find(x=>x.id===h.slice(2)).n:h.startsWith("d/")?DEVS().find(x=>slug(x)===h.slice(2)):M.find(x=>slug(x.n)===h.slice(2)).n)+" · Doc or Not?";
+  document.title=(h.startsWith("b/")?BINFO.find(x=>x.id===h.slice(2)).n:h.startsWith("d/")?DEVS().find(x=>slug(x)===h.slice(2)):CMP.m.n)+" · Doc or Not?";
+  if(h.startsWith("m/"))wireCmp(CMP.m,CMP.sel);
   if(scroll)scrollTo(0,0);
   requestAnimationFrame(()=>requestAnimationFrame(()=>box.querySelectorAll(".fill[data-w]").forEach(f=>f.style.width=f.dataset.w+"%")))}
  else if(was){document.title="Doc or Not?";drawExplorer();if(!h)scrollTo(0,MAINY)}
