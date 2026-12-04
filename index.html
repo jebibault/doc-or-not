@@ -342,6 +342,25 @@ a.chip{text-decoration:none}a.chip:hover{border-color:var(--cloud);color:var(--c
 .dtab th small{display:block;font:400 10.5px var(--mono);color:var(--muted)}
 .dtab .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
 .dtab td{text-align:center;border-radius:6px;padding:9px 4px;min-width:58px}
+.cmpk{display:flex;flex-wrap:wrap;gap:6px 8px;margin:4px 0 6px;position:sticky;top:0;z-index:2;background:var(--paper);padding:8px 0}
+.cmpk>span{display:inline-flex;align-items:center;gap:7px;font:400 13px var(--sans);padding:4px 6px 4px 10px;border:1px solid var(--rule);border-radius:999px;background:var(--paper)}
+.cmpk>span>i{width:11px;height:11px;border-radius:3px;background:var(--k);flex:none}
+.cmpk>span.self{font-weight:600}
+.cmpk small{font:400 10.5px var(--mono);color:var(--muted)}
+.cmpk button{border:0;background:none;color:var(--muted);font:400 16px/1 var(--sans);padding:0 4px;cursor:pointer}
+.cmpk button:hover{color:var(--ink)}
+.cmpadd{font:400 13px var(--sans);padding:6px 10px;border-radius:999px;border:1px dashed var(--muted);background:var(--paper);color:var(--ink);max-width:100%}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px 28px}
+.cdom{grid-column:1/-1;font:400 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dc);border-top:1px solid var(--rule);padding-top:14px;margin-top:4px}
+.cg h4{margin:0 0 6px;font:500 13.5px var(--sans);display:flex;justify-content:space-between;gap:8px}
+.cg h4 small{font:400 10.5px var(--mono);color:var(--muted)}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) 46px;align-items:center;gap:8px;height:20px}
+.cr .tr{height:12px;border-radius:4px;background:var(--soft);position:relative;overflow:hidden}
+.cr .tr i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--k)}
+.cr b{font:400 12.5px var(--mono);text-align:right;color:var(--muted)}
+.cr b.cbest{font-weight:700;color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cr.na .tr{background:repeating-linear-gradient(90deg,var(--soft) 0 6px,transparent 6px 10px)}
 .pick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
 .pick button{font:400 12px var(--sans);padding:4px 11px;border-radius:999px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer}
 .pick button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
@@ -1244,36 +1263,37 @@ function devPage(dev){const t=T[L],d=DT[L],e=L==="en",ms=M.filter(m=>DEV(m.n)===
  return `<div class="dhead" style="--c:var(--ink)"><div class="eyebrow">${e?"Developer":"Éditeur"}</div><h1>${dev}</h1>
   <div class="chips"><span class="chip">${flag}</span>${loc.length?`<span class="chip">${loc.length} local</span>`:""}${cl.length?`<span class="chip">${cl.length} cloud</span>`:""}</div></div>
   <section><div class="mini" style="--c:var(--ink)"><b>${d.sum}</b><p>${sum}</p></div></section>
-  <section><h2>${e?"Side by side":"Côte à côte"}</h2><p class="note">${e?"Every benchmark; bold: this developer's best model on it. The number on each card is its rank in the overall ranking.":"Chaque benchmark ; en gras : le meilleur modèle de l'éditeur. Le numéro de chaque carte est son rang au classement général."}</p>
+  <section><h2>${e?"Side by side":"Côte à côte"}</h2><p class="note">${e?"One colour per model; the number next to each name is its rank in the overall ranking.":"Une couleur par modèle ; le numéro à côté de chaque nom est son rang au classement général."}</p>
    ${cmpHTML(ms)}
    ${next.length?`<p class="note">${e?"Being tested now":"En cours de test"}: ${next.join(", ")}</p>`:""}</section>
   <p class="note">${e?"Other developers":"Autres éditeurs"}: ${DEVS().filter(x=>x!==dev).map(x=>dlink(x)).join(" · ")}</p>`}
 // side-by-side table + domain cards (developer pages; model pages' « compare », 04/12 user: « compare it to a few
 // other models of our choice »). Bold: best of the models shown. self: the model whose page this is.
-function cmpHTML(ms,self){const t=T[L],d=DT[L],e=L==="en",all=[...M].sort((a,b)=>rkey(b)-rkey(a)),rk=m=>all.indexOf(m)+1,sc=m=>m.comp??m.comp3??m.kq;
- const cols=[...B.map((n,j)=>[j===2?(e?"FrMCQA partial":"FrMCQA partiel"):n,j]),[d.comp,-1]];
- const val=(m,j)=>j<0?sc(m):m.s[j];
- const best=cols.map(([,j])=>Math.max(...ms.map(m=>val(m,j)).filter(v=>v!=null)));
- const head=`<tr><th></th>${cols.map(([n,j])=>`<th>${j<0?n:blink(JB[j],n)}</th>`).join("")}</tr>`;
- const rows=ms.map(m=>`<tr${m===self?' class="self"':""}><th><span class="dot" style="background:${col(m.w)}"></span>${mlink(m)}<small>${pLab(m.p)}${REL[m.n]?" · "+relFmt(REL[m.n]):""}</small></th>${cols.map(([,j],k)=>{const v=val(m,j);
-   return `<td style="background:${v==null?"transparent":heat(v)};color:${heatInk(v)}"${v!=null&&ms.length>1&&v===best[k]?' class="dbest"':""}>${v==null?"·":nf(v)}</td>`}).join("")}</tr>`).join("");
- const domb=ms.map(m=>`<div class="bench mcard" style="--c:${col(m.w)};animation:none"><div class="bhead"><span class="rank">${m.comp==null&&m.comp3==null?"–":rk(m)}</span><div><h3>${mlink(m)}</h3><div class="chips"><span class="chip d">${m.w}</span><span class="chip">${pLab(m.p)}</span>${REL[m.n]?`<span class="chip">${relFmt(REL[m.n])}</span>`:""}${MINFO[m.n]?.med?`<span class="chip">${e?"medical":"médical"}</span>`:""}${m.r?`<span class="chip reason">${t.reason}</span>`:""}</div></div></div>
-   ${Object.keys(DOM).map(k=>{const v=m.dom[k];return `<div class="dbar" style="--dc:${DCC[k]}"><span>${t.d[k][0]}</span><div class="track"><div class="fill${v==null?" pend":""}" style="width:${v??0}%"></div></div><em>${v==null?"…":nf(v)}</em></div>`}).join("")}</div>`).join("");
- return `<div class="scroll"><table class="dtab">${head}${rows}</table></div><div class="benches" style="margin-top:8px">${domb}</div>`}
+const CPAL=["#16a37f","#5b6ef0","#e0892a","#d6467f","#2f9bd6","#8a9a1f","#a05cd6","#c0582a","#4fb3a9","#7b8494"];
+function cmpHTML(ms,self,removable){const t=T[L],d=DT[L],e=L==="en",all=[...M].sort((a,b)=>rkey(b)-rkey(a)),rk=m=>all.indexOf(m)+1,sc=m=>m.comp??m.comp3??m.kq;
+ const K=new Map(ms.map((m,i)=>[m,CPAL[i%CPAL.length]]));
+ const key=`<div class="cmpk">${ms.map(m=>`<span class="${m===self?"self":""}" style="--k:${K.get(m)}"><i></i>${mlink(m)}<small>${m.comp==null&&m.comp3==null?"–":"#"+rk(m)}</small>${removable&&m!==self?`<button type="button" data-rm="${slug(m.n)}" aria-label="${e?"Remove":"Retirer"} ${m.n}">×</button>`:""}</span>`).join("")}</div>`;
+ const grp=(title,sub,f)=>{const vs=ms.map(f),best=Math.max(...vs.filter(v=>v!=null));
+  return `<div class="cg"><h4><span>${title}</span>${sub?`<small>${sub}</small>`:""}</h4>${ms.map((m,i)=>{const v=vs[i];
+   return `<div class="cr${v==null?" na":""}" style="--k:${K.get(m)}" title="${m.n}"><div class="tr"><i style="width:${v==null?0:Math.max(v,.8)}%"></i></div><b class="${v!=null&&ms.length>1&&v===best?"cbest":""}"><span class="sr">${m.n}: </span>${v==null?"·":nf(v)}</b></div>`}).join("")}</div>`};
+ const bname=j=>{const bi=BINFO.find(x=>x.id===JB[j]);return blink(JB[j],j===2?(e?"FrenchMedMCQA · partial":"FrenchMedMCQA · partiel"):j===10?`${d.osce} (OSCE)`:(bi?bi.n:B[j]))};
+ let h=`<div class="cgrid">`+grp(`<b>${d.comp}</b>`,e?"0–100":"0–100",sc)+Object.keys(DOM).map(k=>grp(`<span style="color:${DCC[k]}">●</span> ${t.d[k][0]}`,"",m=>m.dom[k])).join("");
+ for(const k of Object.keys(DOM)){h+=`<div class="cdom" style="--dc:${DCC[k]}">${t.d[k][0]}</div>`+DOM[k].map(j=>grp(bname(j),"",m=>m.s[j])).join("")}
+ return key+h+`</div><p class="note">${e?"Composite: models still missing a domain use the domains measured so far; · = not measured yet. Bold: best of the models shown.":"Score composite : les modèles à qui il manque un domaine utilisent les domaines déjà mesurés ; · = pas encore mesuré. En gras : le meilleur des modèles affichés."}</p>`}
 // model page comparison: #m/<slug>/vs/<slug>,<slug>; default: its paired models and its neighbours in the ranking
 const CMPMAX=4;
 function cmpDefault(m){const all=[...M].sort((a,b)=>rkey(b)-rkey(a)),i=all.indexOf(m);
  const p=PAIRS.filter(x=>typeof x[0]==="string"&&typeof x[1]==="string"&&(x[0]===m.n||x[1]===m.n)).map(x=>M.find(y=>y.n===(x[0]===m.n?x[1]:x[0])));
  return [...new Set([...p,all[i-1],all[i+1]].filter(x=>x&&x!==m))].slice(0,3)}
-function cmpSection(m,sel){const e=L==="en",all=[...M].sort((a,b)=>rkey(b)-rkey(a)),shown=[m,...all.filter(x=>sel.includes(x))];
- return `<section id="cmp"><h2>${e?"Compare with other models":"Comparer avec d'autres modèles"}</h2><p class="note">${e?`Pick up to ${CMPMAX} models. Bold: best of the models shown on each benchmark. The link of this page keeps your choice.`:`Choisissez jusqu'à ${CMPMAX} modèles. En gras : le meilleur des modèles affichés sur chaque benchmark. Le lien de cette page garde votre choix.`}</p>
-  <div class="pick" role="group" aria-label="${e?"Models to compare":"Modèles à comparer"}">${all.filter(x=>x!==m).map(x=>`<button type="button" data-s="${slug(x.n)}" aria-pressed="${sel.includes(x)}" style="--c:${col(x.w)}">${x.n}</button>`).join("")}</div>
-  <div id="cmpb">${cmpHTML(shown,m)}</div></section>`}
+function cmpSection(m,sel){const e=L==="en",all=[...M].sort((a,b)=>rkey(b)-rkey(a)),shown=[m,...sel],full=sel.length>=CMPMAX;
+ const add=`<select class="cmpadd" aria-label="${e?"Add a model":"Ajouter un modèle"}"${full?" disabled":""}><option value="">${full?(e?`${CMPMAX} models at most: remove one to add another`:`${CMPMAX} modèles au plus : retirez-en un pour en ajouter`):(e?"+ Add a model…":"+ Ajouter un modèle…")}</option>${all.filter(x=>x!==m&&!sel.includes(x)).map(x=>`<option value="${slug(x.n)}">${x.n}</option>`).join("")}</select>`;
+ return `<section id="cmp"><h2>${e?"Compare with other models":"Comparer avec d'autres modèles"}</h2><p class="note">${e?`Add up to ${CMPMAX} models; × removes one. The link of this page keeps your choice.`:`Ajoutez jusqu'à ${CMPMAX} modèles ; × en retire un. Le lien de cette page garde votre choix.`}</p>
+  <div>${add}</div><div id="cmpb">${cmpHTML(shown,m,true)}</div></section>`}
 function wireCmp(m,sel){const box=document.getElementById("cmp");if(!box)return;
- box.querySelectorAll(".pick button").forEach(b=>b.onclick=()=>{const x=M.find(y=>slug(y.n)===b.dataset.s),k=sel.indexOf(x);
-  if(k>=0)sel.splice(k,1);else{sel.push(x);if(sel.length>CMPMAX)sel.shift()}
-  history.replaceState(null,"",`#m/${slug(m.n)}/vs/${sel.map(y=>slug(y.n)).join(",")}`);
-  const fresh=document.createElement("div");fresh.innerHTML=cmpSection(m,sel);box.replaceWith(fresh.firstElementChild);wireCmp(m,sel)})}
+ const redraw=()=>{history.replaceState(null,"",`#m/${slug(m.n)}/vs/${sel.map(y=>slug(y.n)).join(",")}`);
+  const fresh=document.createElement("div");fresh.innerHTML=cmpSection(m,sel);box.replaceWith(fresh.firstElementChild);wireCmp(m,sel)};
+ box.querySelector(".cmpadd").onchange=ev=>{const x=M.find(y=>slug(y.n)===ev.target.value);if(x&&sel.length<CMPMAX){sel.push(x);redraw()}};
+ box.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{const k=sel.findIndex(y=>slug(y.n)===b.dataset.rm);if(k>=0){sel.splice(k,1);redraw()}})}
 let CMP=null;
 let DETAIL=false,MAINY=0;
 function route(scroll){const h=decodeURIComponent(location.hash.slice(1)),box=document.getElementById("detail");let html=null;
