@@ -334,6 +334,14 @@ a.mlink:hover{color:var(--cloud);border-bottom-color:var(--cloud)}
 svg a text.lbl{cursor:pointer}svg a:hover text.lbl{fill:var(--cloud)}
 .bmore{font:400 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--c);text-decoration:none;justify-self:start}
 .bmore:hover{text-decoration:underline}
+a.chip{text-decoration:none}a.chip:hover{border-color:var(--cloud);color:var(--cloud)}
+.dtab{border-collapse:separate;border-spacing:3px;font:400 12px var(--mono);min-width:900px;width:100%}
+.dtab th{font:400 11px var(--mono);color:var(--muted);text-align:center;padding:4px;vertical-align:bottom}
+.dtab tr>th:first-child{text-align:left;font:400 13px var(--sans);color:var(--ink);white-space:nowrap;padding-right:10px;vertical-align:middle}
+.dtab th small{display:block;font:400 10.5px var(--mono);color:var(--muted)}
+.dtab .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
+.dtab td{text-align:center;border-radius:6px;padding:9px 4px;min-width:58px}
+.dtab td.dbest{font-weight:600;outline:1.5px solid var(--ink);outline-offset:-1.5px}
 @media (max-width:560px){.rrow{grid-template-columns:minmax(0,118px) 1fr 40px;gap:8px;font-size:12px}.rrow>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mres .ih .note{order:3;flex-basis:100%}.mres .ih b{margin-left:auto}}
 </style>
 </head>
@@ -667,7 +675,7 @@ function drawComp(){
  const o=[...M].sort((a,b)=>{const ka=key(a),kb=key(b);if(ka==null&&kb==null)return 0;if(ka==null)return 1;if(kb==null)return -1;if(CS==="rel")return kb.localeCompare(ka);if(CS==="dev"){const[da,ra]=ka.split("|"),[db,rb]=kb.split("|");return da.localeCompare(db)||rb.localeCompare(ra)}return typeof ka==="string"?ka.localeCompare(kb):kb-ka});
  document.getElementById("mcards").innerHTML=o.map((m,i)=>{const full=m.comp!=null,dl=i*60,k=key(m),show=CS in DOM?m.dom[CS]:(full?m.comp:(m.comp3??m.kq));
    return `<div class="bench mcard" style="--c:${col(m.w)};--dl:${dl}ms"><div class="bhead"><span class="rank">${k==null||CS==="dev"||CS==="rel"?"–":i+1}</span><div><h3>${mlink(m)}</h3>
-   <div class="chips"><span class="chip d">${m.w}</span><span class="chip">${m.o} ${DEV(m.n)}</span><span class="chip">${m.p}</span>${REL[m.n]?`<span class="chip">${relFmt(REL[m.n])}</span>`:""}${m.r?`<span class="chip reason">${t.reason}</span>`:""}</div></div></div>
+   <div class="chips"><span class="chip d">${m.w}</span><a class="chip" href="#d/${slug(DEV(m.n))}">${m.o} ${DEV(m.n)}</a><span class="chip">${m.p}</span>${REL[m.n]?`<span class="chip">${relFmt(REL[m.n])}</span>`:""}${m.r?`<span class="chip reason">${t.reason}</span>`:""}</div></div></div>
    <div class="big"><b style="${CS in DOM?`color:${DCC[CS]}`:!full?"color:var(--muted)":""}">${show==null?"…":show.toFixed(1)}${full&&m.flag&&CS!=="knowledge"?"*":""}</b><span>${CS in DOM?t.d[CS][0]:full?t.full:m.comp3!=null?t.c3:t.core+" · "+t.pending}</span></div>
    ${Object.keys(DOM).map(d=>{const v=m.dom[d];return `<div class="dbar" style="--dc:${DCC[d]}"><span>${t.d[d][0]}</span><div class="track"><div class="fill${v==null?" pend":""}" style="width:${v??0}%;--dl:${dl+150}ms"></div></div><em>${v==null?"…":v.toFixed(1)}</em></div>`}).join("")}</div>`}).join("");
  // formula, with a worked example on the best full-composite model
@@ -1162,7 +1170,7 @@ function modelPage(m){const t=T[L],d=DT[L],e=L==="en",i=MINFO[m.n]||{},dev=DEV(m
  const kv=(k,v)=>v==null||v===""?"":`<div><span>${k}</span><b>${v}</b></div>`;
  const lic=i.lic?(typeof LIC[i.lic]==="string"?LIC[i.lic]:LIC[i.lic][L]):null;
  const cal=CAL[m.n];
- const chars=[kv(d.dev,`${m.o} ${dev}`),kv(d.rel,REL[m.n]?new Intl.DateTimeFormat(e?"en-GB":"fr-FR",{day:"numeric",month:"long",year:"numeric"}).format(new Date(REL[m.n])):null),
+ const chars=[kv(d.dev,`${m.o} <a href="#d/${slug(dev)}">${dev}</a> · ${e?"compare its models →":"comparer ses modèles →"}`),kv(d.rel,REL[m.n]?new Intl.DateTimeFormat(e?"en-GB":"fr-FR",{day:"numeric",month:"long",year:"numeric"}).format(new Date(REL[m.n])):null),
   kv(d.par,m.p==="undisclosed"?d.undisc:m.p),kv(d.act,ACT[m.n]!=null?`≈ ${ACT[m.n]} B`:null),kv(d.mem,m.gb!=null?`${m.gb} ${e?"GB":"Go"}`:null),
   kv(d.type,(i.med?d.med:d.gen)+(m.r?` · ${d.reasonY}`:"")),i.base?kv(d.basedOn,i.base):"",kv(d.lic,lic),
   kv(d.acc,m.w==="local"?d.accL:d.accC),
@@ -1191,17 +1199,58 @@ function modelPage(m){const t=T[L],d=DT[L],e=L==="en",i=MINFO[m.n]||{},dev=DEV(m
   return `<div class="item" style="--c:${dc}"><div class="ih">${blink(id,name)}<span class="note">${d.rank} ${r} ${d.of} ${st.n} · ${d.median} ${nf(st.med)} · ${d.best} ${nf(st.a[0])}</span><b>${nf(v)}</b></div>
    <div class="rrow solo" style="--c2:${c}"><div class="track">${bi&&bi.chance?`<i class="chance" style="left:${bi.chance}%"></i>`:""}<i class="medm" style="left:${st.med}%"></i><div class="fill" data-w="${v}"></div></div></div><p>${interp(m,j)}</p></div>`}).join("");
  return `<div class="dhead" style="--c:${c}"><div class="eyebrow">${d.model} · ${m.w}</div><h1>${m.n}</h1>
-  <div class="chips"><span class="chip d">${m.w}</span><span class="chip">${m.o} ${dev}</span><span class="chip">${m.p==="undisclosed"?d.undisc:m.p}</span>${m.r?`<span class="chip reason">${t.reason}</span>`:""}${i.med?`<span class="chip">${e?"medical":"médical"}</span>`:""}</div></div>
+  <div class="chips"><span class="chip d">${m.w}</span><a class="chip" href="#d/${slug(dev)}">${m.o} ${dev}</a><span class="chip">${m.p==="undisclosed"?d.undisc:m.p}</span>${m.r?`<span class="chip reason">${t.reason}</span>`:""}${i.med?`<span class="chip">${e?"medical":"médical"}</span>`:""}</div></div>
   <section><h2>${d.chars}</h2><div class="kv">${chars}</div></section>
   <section style="--c:${c}"><h2>${d.comp}</h2><div class="mcard bench" style="--c:${c};animation:none"><div class="big"><b>${nf(cv)}</b><span>${cl}</span></div>${domb}</div>
    <div class="mini" style="--c:${c}"><b>${d.sum}</b><p>${sum}</p></div></section>
   <section><h2>${d.det}</h2><p class="note">${e?"Bar: this model; thin line: median of all models; dashed line: guessing (multiple choice). Each benchmark name opens its page.":"Barre : ce modèle ; trait fin : médiane de tous les modèles ; pointillés : hasard (QCM). Chaque nom de benchmark ouvre sa page."}</p><div class="mres">${rows}</div></section>
   <p class="note">${d.allr}: ${[...M].map(x=>x===m?`<b>${x.n}</b>`:mlink(x)).join(" · ")}</p>`}
 
+
+// developer pages (04/12, user: « un lien pour voir et comparer les modèles d'un même éditeur »): #d/<slug>
+const dlink=(dev,txt)=>`<a class="mlink" href="#d/${slug(dev)}">${txt??dev}</a>`;
+const DEVS=()=>[...new Set(M.map(m=>DEV(m.n)).filter(Boolean))].sort();
+const rkey=x=>x.comp??(x.comp3!=null?x.comp3-1000:x.kq-2000);
+function devPage(dev){const t=T[L],d=DT[L],e=L==="en",ms=M.filter(m=>DEV(m.n)===dev).sort((a,b)=>rkey(b)-rkey(a));
+ const all=[...M].sort((a,b)=>rkey(b)-rkey(a)),rk=m=>all.indexOf(m)+1;
+ const next=[...NEXT.map(x=>x[0]),...NEXTC.map(x=>x[0]).filter(x=>typeof x==="string")].filter(n=>DEV(n)===dev&&!M.some(m=>m.n===n));
+ const sc=m=>m.comp??m.comp3??m.kq;
+ // summary
+ const b=ms[0],sg=x=>`${x>=0?"+":"−"}${nf(Math.abs(x))}`;
+ const ord=r=>e?(r===1?"first":r+(r%10===2&&r%100!==12?"nd":r%10===3&&r%100!==13?"rd":r%10===1&&r%100!==11?"st":"th")):(r===1?"premier":r+"e"),kqs=ms.map(m=>m.kq);
+ let sum=ms.length===1?(e?`One model tested so far: ${mlink(b)}, ${ord(rk(b))} in the overall ranking.`:`Un seul modèle testé pour l'instant : ${mlink(b)}, ${ord(rk(b))} du classement général.`)
+  :(e?`Its best-ranked model is ${mlink(b)}, ${ord(rk(b))} in the overall ranking. On the exams (EN + FR), its models range from ${nf(Math.min(...kqs))} to ${nf(Math.max(...kqs))}.`:`Son modèle le mieux classé est ${mlink(b)}, ${ord(rk(b))} du classement général. Aux examens (EN + FR), ses modèles vont de ${nf(Math.min(...kqs))} à ${nf(Math.max(...kqs))}.`);
+ {const kb=[...ms].sort((x,y)=>y.kq-x.kq)[0];if(ms.length>1&&kb!==b&&kb.comp==null&&kb.comp3==null)sum+=e?` ${mlink(kb)} scores higher on the exams (${nf(kb.kq)}) but ranks lower for now: its MedHELM tasks are still running.`:` ${mlink(kb)} fait mieux aux examens (${nf(kb.kq)}) mais est classé plus bas pour l'instant : ses tâches MedHELM sont encore en cours.`}
+ const loc=ms.filter(m=>m.w==="local"),cl=ms.filter(m=>m.w==="cloud");
+ if(loc.length&&cl.length)sum+=e?` Its best model you can run yourself, ${mlink(loc[0])}, is ${nf(cl[0].kq-loc[0].kq)} points behind its cloud model ${mlink(cl[0])} on the exams (EN + FR).`:` Son meilleur modèle utilisable chez soi, ${mlink(loc[0])}, est à ${nf(cl[0].kq-loc[0].kq)} points de son modèle cloud ${mlink(cl[0])} aux examens (EN + FR).`;
+ PAIRS.filter(p=>typeof p[0]==="string"&&typeof p[1]==="string"&&DEV(p[0])===dev&&DEV(p[1])===dev).forEach(p=>{const g=M.find(m=>m.n===p[0]),md=M.find(m=>m.n===p[1]);if(!g||!md)return;
+  sum+=e?` ${mlink(md)} against ${mlink(g)} (${p[2][L]}): ${sg(md.kq-g.kq)} points on the exams.`:` ${mlink(md)} face à ${mlink(g)} (${p[2][L]}) : ${sg(md.kq-g.kq)} points aux examens.`});
+ const fr=ms.filter(m=>m.s[0]!=null&&m.s[1]!=null);
+ if(fr.length>1){const gap=m=>m.s[0]-m.s[1],lo=[...fr].sort((a,b)=>gap(a)-gap(b))[0],hi=[...fr].sort((a,b)=>gap(b)-gap(a))[0];
+  sum+=e?` French costs its models from ${nf(gap(lo))} (${lo.n}) to ${nf(gap(hi))} points (${hi.n}) between MedQA and FrenchMedMCQA.`:` Le français coûte à ses modèles de ${nf(gap(lo))} (${lo.n}) à ${nf(gap(hi))} points (${hi.n}) entre MedQA et FrenchMedMCQA.`}
+ // comparison table: every benchmark, best of the developer in bold
+ const cols=[...B.map((n,j)=>[j===2?(e?"FrMCQA partial":"FrMCQA partiel"):n,j]),[d.comp,-1]];
+ const val=(m,j)=>j<0?sc(m):m.s[j];
+ const best=cols.map(([,j])=>Math.max(...ms.map(m=>val(m,j)).filter(v=>v!=null)));
+ const head=`<tr><th></th>${cols.map(([n,j])=>`<th>${j<0?n:blink(JB[j],n)}</th>`).join("")}</tr>`;
+ const rows=ms.map(m=>`<tr><th><span class="dot" style="background:${col(m.w)}"></span>${mlink(m)}<small>${m.p==="undisclosed"?d.undisc:m.p}${REL[m.n]?" · "+relFmt(REL[m.n]):""}</small></th>${cols.map(([,j],k)=>{const v=val(m,j);
+   return `<td style="background:${v==null?"transparent":heat(v)};color:${heatInk(v)}"${v!=null&&ms.length>1&&v===best[k]?' class="dbest"':""}>${v==null?"·":nf(v)}</td>`}).join("")}</tr>`).join("");
+ const domb=ms.map(m=>`<div class="bench mcard" style="--c:${col(m.w)};animation:none"><div class="bhead"><span class="rank">${rk(m)}</span><div><h3>${mlink(m)}</h3><div class="chips"><span class="chip d">${m.w}</span><span class="chip">${m.p==="undisclosed"?d.undisc:m.p}</span>${REL[m.n]?`<span class="chip">${relFmt(REL[m.n])}</span>`:""}${MINFO[m.n]?.med?`<span class="chip">${e?"medical":"médical"}</span>`:""}${m.r?`<span class="chip reason">${t.reason}</span>`:""}</div></div></div>
+   ${Object.keys(DOM).map(k=>{const v=m.dom[k];return `<div class="dbar" style="--dc:${DCC[k]}"><span>${t.d[k][0]}</span><div class="track"><div class="fill${v==null?" pend":""}" style="width:${v??0}%"></div></div><em>${v==null?"…":nf(v)}</em></div>`}).join("")}</div>`).join("");
+ const flag=ms[0]?.o||"";
+ return `<div class="dhead" style="--c:var(--ink)"><div class="eyebrow">${e?"Developer":"Éditeur"}</div><h1>${dev}</h1>
+  <div class="chips"><span class="chip">${flag}</span>${loc.length?`<span class="chip">${loc.length} local</span>`:""}${cl.length?`<span class="chip">${cl.length} cloud</span>`:""}</div></div>
+  <section><div class="mini" style="--c:var(--ink)"><b>${d.sum}</b><p>${sum}</p></div></section>
+  <section><h2>${e?"Side by side":"Côte à côte"}</h2><p class="note">${e?"Every benchmark; bold: this developer's best model on it. The number on each card is its rank in the overall ranking.":"Chaque benchmark ; en gras : le meilleur modèle de l'éditeur. Le numéro de chaque carte est son rang au classement général."}</p>
+   <div class="scroll"><table class="dtab">${head}${rows}</table></div>
+   <div class="benches" style="margin-top:8px">${domb}</div>
+   ${next.length?`<p class="note">${e?"Being tested now":"En cours de test"}: ${next.join(", ")}</p>`:""}</section>
+  <p class="note">${e?"Other developers":"Autres éditeurs"}: ${DEVS().filter(x=>x!==dev).map(x=>dlink(x)).join(" · ")}</p>`}
 let DETAIL=false,MAINY=0;
 function route(scroll){const h=decodeURIComponent(location.hash.slice(1)),box=document.getElementById("detail");let html=null;
  if(h.startsWith("b/")){const b=BINFO.find(x=>x.id===h.slice(2));if(b)html=benchPage(b)}
  else if(h.startsWith("m/")){const m=M.find(x=>slug(x.n)===h.slice(2));if(m)html=modelPage(m)}
+ else if(h.startsWith("d/")){const dv=DEVS().find(x=>slug(x)===h.slice(2));if(dv)html=devPage(dv)}
  const on=html!=null,was=DETAIL;
  if(on&&!was)MAINY=scrollY;
  DETAIL=on;document.getElementById("top").hidden=on;document.getElementById("main").hidden=on;box.hidden=!on;
@@ -1209,7 +1258,7 @@ function route(scroll){const h=decodeURIComponent(location.hash.slice(1)),box=do
   box.innerHTML=`<div class="dtop"><button type="button" class="dback" id="dback">${d.back}</button><a class="logo" href="#top"><span>Doc or <em>not?</em></span></a><div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="${L==="en"}">EN</button> <button data-l="fr" aria-pressed="${L==="fr"}">FR</button></div></div>`+html;
   box.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{L=b.dataset.l;render()});
   document.getElementById("dback").onclick=()=>{if(ROUTED>0)history.back();else location.hash="results"};
-  document.title=(h.startsWith("b/")?BINFO.find(x=>x.id===h.slice(2)).n:M.find(x=>slug(x.n)===h.slice(2)).n)+" · Doc or Not?";
+  document.title=(h.startsWith("b/")?BINFO.find(x=>x.id===h.slice(2)).n:h.startsWith("d/")?DEVS().find(x=>slug(x)===h.slice(2)):M.find(x=>slug(x.n)===h.slice(2)).n)+" · Doc or Not?";
   if(scroll)scrollTo(0,0);
   requestAnimationFrame(()=>requestAnimationFrame(()=>box.querySelectorAll(".fill[data-w]").forEach(f=>f.style.width=f.dataset.w+"%")))}
  else if(was){document.title="Doc or Not?";drawExplorer();if(!h)scrollTo(0,MAINY)}
