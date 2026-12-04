@@ -661,6 +661,7 @@ function drawHeat(){
 
 let CS="comp";
 // developer of each model, from its name (03/12: sort by release date and developer)
+const pLab=p=>p==="undisclosed"?(L==="en"?"number of parameters undisclosed":"nombre de paramètres non publié"):p;
 const DEV=n=>/^OpenBioLLM/.test(n)?"Saama AI":/^BioMistral/.test(n)?"BioMistral":/^(Med)?Gemma/i.test(n)?"Google":/^(Qwen|QwQ)/.test(n)?"Alibaba":/^Mistral/.test(n)?"Mistral AI":/^(gpt-oss|Astra)/.test(n)?"OpenAI":/^Fable/.test(n)?"Anthropic":/^Phi/.test(n)?"Microsoft":/^DeepSeek|^R1/.test(n)?"DeepSeek":/^(Llama|Muse)/.test(n)?"Meta":"";
 const relFmt=d=>new Intl.DateTimeFormat(L==="en"?"en-GB":"fr-FR",{month:"short",year:"numeric"}).format(new Date(d));
 const DCC={knowledge:"var(--dk)",tasks:"var(--dt)",safety:"var(--ds)",consultation:"var(--dx)"};
@@ -675,7 +676,7 @@ function drawComp(){
  const o=[...M].sort((a,b)=>{const ka=key(a),kb=key(b);if(ka==null&&kb==null)return 0;if(ka==null)return 1;if(kb==null)return -1;if(CS==="rel")return kb.localeCompare(ka);if(CS==="dev"){const[da,ra]=ka.split("|"),[db,rb]=kb.split("|");return da.localeCompare(db)||rb.localeCompare(ra)}return typeof ka==="string"?ka.localeCompare(kb):kb-ka});
  document.getElementById("mcards").innerHTML=o.map((m,i)=>{const full=m.comp!=null,dl=i*60,k=key(m),show=CS in DOM?m.dom[CS]:(full?m.comp:(m.comp3??m.kq));
    return `<div class="bench mcard" style="--c:${col(m.w)};--dl:${dl}ms"><div class="bhead"><span class="rank">${k==null||CS==="dev"||CS==="rel"?"–":i+1}</span><div><h3>${mlink(m)}</h3>
-   <div class="chips"><span class="chip d">${m.w}</span><a class="chip" href="#d/${slug(DEV(m.n))}">${m.o} ${DEV(m.n)}</a><span class="chip">${m.p}</span>${REL[m.n]?`<span class="chip">${relFmt(REL[m.n])}</span>`:""}${m.r?`<span class="chip reason">${t.reason}</span>`:""}</div></div></div>
+   <div class="chips"><span class="chip d">${m.w}</span><a class="chip" href="#d/${slug(DEV(m.n))}">${m.o} ${DEV(m.n)}</a><span class="chip">${pLab(m.p)}</span>${REL[m.n]?`<span class="chip">${relFmt(REL[m.n])}</span>`:""}${m.r?`<span class="chip reason">${t.reason}</span>`:""}</div></div></div>
    <div class="big"><b style="${CS in DOM?`color:${DCC[CS]}`:!full?"color:var(--muted)":""}">${show==null?"…":show.toFixed(1)}${full&&m.flag&&CS!=="knowledge"?"*":""}</b><span>${CS in DOM?t.d[CS][0]:full?t.full:m.comp3!=null?t.c3:t.core+" · "+t.pending}</span></div>
    ${Object.keys(DOM).map(d=>{const v=m.dom[d];return `<div class="dbar" style="--dc:${DCC[d]}"><span>${t.d[d][0]}</span><div class="track"><div class="fill${v==null?" pend":""}" style="width:${v??0}%;--dl:${dl+150}ms"></div></div><em>${v==null?"…":v.toFixed(1)}</em></div>`}).join("")}</div>`}).join("");
  // formula, with a worked example on the best full-composite model
@@ -1199,7 +1200,7 @@ function modelPage(m){const t=T[L],d=DT[L],e=L==="en",i=MINFO[m.n]||{},dev=DEV(m
   return `<div class="item" style="--c:${dc}"><div class="ih">${blink(id,name)}<span class="note">${d.rank} ${r} ${d.of} ${st.n} · ${d.median} ${nf(st.med)} · ${d.best} ${nf(st.a[0])}</span><b>${nf(v)}</b></div>
    <div class="rrow solo" style="--c2:${c}"><div class="track">${bi&&bi.chance?`<i class="chance" style="left:${bi.chance}%"></i>`:""}<i class="medm" style="left:${st.med}%"></i><div class="fill" data-w="${v}"></div></div></div><p>${interp(m,j)}</p></div>`}).join("");
  return `<div class="dhead" style="--c:${c}"><div class="eyebrow">${d.model} · ${m.w}</div><h1>${m.n}</h1>
-  <div class="chips"><span class="chip d">${m.w}</span><a class="chip" href="#d/${slug(dev)}">${m.o} ${dev}</a><span class="chip">${m.p==="undisclosed"?d.undisc:m.p}</span>${m.r?`<span class="chip reason">${t.reason}</span>`:""}${i.med?`<span class="chip">${e?"medical":"médical"}</span>`:""}</div></div>
+  <div class="chips"><span class="chip d">${m.w}</span><a class="chip" href="#d/${slug(dev)}">${m.o} ${dev}</a><span class="chip">${pLab(m.p)}</span>${m.r?`<span class="chip reason">${t.reason}</span>`:""}${i.med?`<span class="chip">${e?"medical":"médical"}</span>`:""}</div></div>
   <section><h2>${d.chars}</h2><div class="kv">${chars}</div></section>
   <section style="--c:${c}"><h2>${d.comp}</h2><div class="mcard bench" style="--c:${c};animation:none"><div class="big"><b>${nf(cv)}</b><span>${cl}</span></div>${domb}</div>
    <div class="mini" style="--c:${c}"><b>${d.sum}</b><p>${sum}</p></div></section>
@@ -1227,15 +1228,15 @@ function devPage(dev){const t=T[L],d=DT[L],e=L==="en",ms=M.filter(m=>DEV(m.n)===
   sum+=e?` ${mlink(md)} against ${mlink(g)} (${p[2][L]}): ${sg(md.kq-g.kq)} points on the exams.`:` ${mlink(md)} face à ${mlink(g)} (${p[2][L]}) : ${sg(md.kq-g.kq)} points aux examens.`});
  const fr=ms.filter(m=>m.s[0]!=null&&m.s[1]!=null);
  if(fr.length>1){const gap=m=>m.s[0]-m.s[1],lo=[...fr].sort((a,b)=>gap(a)-gap(b))[0],hi=[...fr].sort((a,b)=>gap(b)-gap(a))[0];
-  sum+=e?` French costs its models from ${nf(gap(lo))} (${lo.n}) to ${nf(gap(hi))} points (${hi.n}) between MedQA and FrenchMedMCQA.`:` Le français coûte à ses modèles de ${nf(gap(lo))} (${lo.n}) à ${nf(gap(hi))} points (${hi.n}) entre MedQA et FrenchMedMCQA.`}
+  sum+=e?` French language costs its models from ${nf(gap(lo))} (${lo.n}) to ${nf(gap(hi))} points (${hi.n}) between MedQA and FrenchMedMCQA.`:` Le français coûte à ses modèles de ${nf(gap(lo))} (${lo.n}) à ${nf(gap(hi))} points (${hi.n}) entre MedQA et FrenchMedMCQA.`}
  // comparison table: every benchmark, best of the developer in bold
  const cols=[...B.map((n,j)=>[j===2?(e?"FrMCQA partial":"FrMCQA partiel"):n,j]),[d.comp,-1]];
  const val=(m,j)=>j<0?sc(m):m.s[j];
  const best=cols.map(([,j])=>Math.max(...ms.map(m=>val(m,j)).filter(v=>v!=null)));
  const head=`<tr><th></th>${cols.map(([n,j])=>`<th>${j<0?n:blink(JB[j],n)}</th>`).join("")}</tr>`;
- const rows=ms.map(m=>`<tr><th><span class="dot" style="background:${col(m.w)}"></span>${mlink(m)}<small>${m.p==="undisclosed"?d.undisc:m.p}${REL[m.n]?" · "+relFmt(REL[m.n]):""}</small></th>${cols.map(([,j],k)=>{const v=val(m,j);
+ const rows=ms.map(m=>`<tr><th><span class="dot" style="background:${col(m.w)}"></span>${mlink(m)}<small>${pLab(m.p)}${REL[m.n]?" · "+relFmt(REL[m.n]):""}</small></th>${cols.map(([,j],k)=>{const v=val(m,j);
    return `<td style="background:${v==null?"transparent":heat(v)};color:${heatInk(v)}"${v!=null&&ms.length>1&&v===best[k]?' class="dbest"':""}>${v==null?"·":nf(v)}</td>`}).join("")}</tr>`).join("");
- const domb=ms.map(m=>`<div class="bench mcard" style="--c:${col(m.w)};animation:none"><div class="bhead"><span class="rank">${rk(m)}</span><div><h3>${mlink(m)}</h3><div class="chips"><span class="chip d">${m.w}</span><span class="chip">${m.p==="undisclosed"?d.undisc:m.p}</span>${REL[m.n]?`<span class="chip">${relFmt(REL[m.n])}</span>`:""}${MINFO[m.n]?.med?`<span class="chip">${e?"medical":"médical"}</span>`:""}${m.r?`<span class="chip reason">${t.reason}</span>`:""}</div></div></div>
+ const domb=ms.map(m=>`<div class="bench mcard" style="--c:${col(m.w)};animation:none"><div class="bhead"><span class="rank">${rk(m)}</span><div><h3>${mlink(m)}</h3><div class="chips"><span class="chip d">${m.w}</span><span class="chip">${pLab(m.p)}</span>${REL[m.n]?`<span class="chip">${relFmt(REL[m.n])}</span>`:""}${MINFO[m.n]?.med?`<span class="chip">${e?"medical":"médical"}</span>`:""}${m.r?`<span class="chip reason">${t.reason}</span>`:""}</div></div></div>
    ${Object.keys(DOM).map(k=>{const v=m.dom[k];return `<div class="dbar" style="--dc:${DCC[k]}"><span>${t.d[k][0]}</span><div class="track"><div class="fill${v==null?" pend":""}" style="width:${v??0}%"></div></div><em>${v==null?"…":nf(v)}</em></div>`}).join("")}</div>`).join("");
  const flag=ms[0]?.o||"";
  return `<div class="dhead" style="--c:var(--ink)"><div class="eyebrow">${e?"Developer":"Éditeur"}</div><h1>${dev}</h1>
