@@ -2,7 +2,7 @@
 
 An independent benchmark of medical AI models, local and cloud, in English and in French.
 
-**Results page: [prbibault.fr/doc-or-not](https://prbibault.fr/doc-or-not)** (also in this repo as [`index.html`](index.html))
+**Results page: [docornot.org](https://docornot.org/)** (also in this repo as [`index.html`](index.html))
 
 > Medical AI is chosen today on numbers its makers publish: English only, one exam at a time, under conditions nobody else reproduces. Doctors, patients and hospitals need the same tests, run the same way, on every model, open weights and commercial, in English and in French.
 
