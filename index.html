@@ -230,7 +230,7 @@ footer{display:none}
 .scrollcue::after{content:"";width:14px;height:14px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
 @media (prefers-reduced-motion:no-preference){.scrollcue::after{animation:nudge 1.8s ease-in-out infinite}}
 @keyframes nudge{0%,100%{transform:translateY(0) rotate(45deg)}50%{transform:translateY(6px) rotate(45deg)}}
-@media (max-height:620px),(max-width:900px){.hero{min-height:auto}.scrollcue{display:none}}
+@media (max-height:620px),(max-width:900px){.scrollcue{display:none}}   /* 04/12 (user: "Menu shouldn't appear here"): the hero keeps a full screen everywhere, the menu starts below it */
 .tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;display:flex;gap:6px;overflow-x:auto;padding-block:12px;margin-block:18px 14px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
