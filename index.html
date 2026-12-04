@@ -300,6 +300,41 @@ table.about th,table.about td{padding:8px 10px;border-bottom:1px solid var(--rul
 table.about th:first-child,table.about td:first-child{text-align:left}
 table.about thead th{font:400 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 table.about tr.tot td{font-weight:500;border-top:2px solid var(--rule)}
+/* detail pages (#b/<benchmark>, #m/<model>) */
+.detail{padding-top:8px}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.dtop .logo{text-decoration:none;color:var(--ink);font:400 15px var(--sans)}.dtop .logo em{color:var(--local);font-style:normal}
+.dback{font:400 13px var(--mono);background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:6px 12px;color:var(--ink);cursor:pointer}
+.dback:hover{border-color:var(--ink)}
+.dhead{padding:10px 0 20px}
+.dhead h1{font:200 clamp(32px,5.5vw,56px)/1.05 var(--sans);letter-spacing:-.02em;margin:8px 0 12px;color:var(--ink)}
+.dhead h1::after{content:"";display:block;width:64px;height:4px;border-radius:2px;background:var(--c);margin-top:14px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.kv>div{background:var(--soft);border-radius:10px;padding:10px 12px;display:grid;gap:3px;align-content:start;min-width:0}
+.kv span{font:400 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kv b{font-weight:400;font-size:14px;overflow-wrap:anywhere}.kv small{color:var(--muted);font-size:12px}
+.kv a,.src a{color:var(--cloud);text-decoration:none}.kv a:hover{text-decoration:underline}
+.rlist{display:grid;gap:7px}
+.rrow{display:grid;grid-template-columns:minmax(110px,200px) 1fr 52px;gap:10px;align-items:center;font-size:13px}
+.rrow.solo{grid-template-columns:1fr}
+.rrow .track{height:10px;border-radius:99px;background:var(--soft);position:relative}
+.rrow .fill{height:100%;border-radius:99px;background:var(--c2);width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.rrow .ci{position:absolute;top:-3px;height:16px;border-left:1.5px solid var(--ink);border-right:1.5px solid var(--ink);opacity:.45}
+.rrow .chance{position:absolute;top:-5px;bottom:-5px;border-left:1.5px dashed var(--muted);z-index:1}
+.rrow .medm{position:absolute;top:-4px;bottom:-4px;border-left:2px solid var(--ink);opacity:.5;z-index:1}
+.rrow em{font:400 12px var(--mono);font-style:normal;text-align:right}
+.mres{display:grid;gap:4px}
+.mres .item{border-top:1px solid var(--rule);padding:12px 0 6px;display:grid;gap:7px}
+.mres .ih{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.mres .ih a{font:400 16px var(--sans)}.mres .ih .note{font:400 11.5px var(--mono);flex:1}
+.mres .ih b{font:200 28px/1 var(--sans);color:var(--c)}
+.mres p{margin:0;font-size:14px;line-height:1.6}
+a.mlink{color:inherit;text-decoration:none;border-bottom:1px dotted color-mix(in srgb,var(--muted) 70%,transparent)}
+a.mlink:hover{color:var(--cloud);border-bottom-color:var(--cloud)}
+svg a text.lbl{cursor:pointer}svg a:hover text.lbl{fill:var(--cloud)}
+.bmore{font:400 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--c);text-decoration:none;justify-self:start}
+.bmore:hover{text-decoration:underline}
+@media (max-width:560px){.rrow{grid-template-columns:minmax(0,118px) 1fr 40px;gap:8px;font-size:12px}.rrow>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mres .ih .note{order:3;flex-basis:100%}.mres .ih b{margin-left:auto}}
 </style>
 </head>
 <body>
@@ -316,7 +351,7 @@ table.about tr.tot td{font-weight:500;border-top:2px solid var(--rule)}
 </div>
 <div class="hr bench" style="--c:var(--cloud)"><div class="eyebrow" data-i="hv_t"></div><div id="heroviz"></div><div class="note" data-i="hv_n"></div></div></div>
 <a class="scrollcue" href="#results" data-i="scroll"></a></div></header>
-<div class="wrap">
+<div class="wrap" id="main">
 <span id="results"></span><nav class="tabs" id="tabs" aria-label="Sections"><a class="logo" href="#top" aria-label="Doc or not? — top"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--local)"/><stop offset="1" stop-color="var(--cloud)"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M5 17h5l2.5-6 4 11 3-8 1.5 3H27" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Doc or <em>not?</em></span></a><button type="button" class="mbtn" id="mbtn" aria-expanded="false" aria-controls="tablist"><span id="mcur"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="tablist" id="tablist"></div><div class="lang" role="group" aria-label="Language"><button id="b-en" aria-pressed="true">EN</button> <button id="b-fr" aria-pressed="false">FR</button></div></nav><section class="whysec" data-tab="overview"><h2 data-i="t_why"></h2><p class="whytext" data-i="why"></p></section>
 <div class="facts" id="facts" data-tab="overview"></div>
 
@@ -352,7 +387,7 @@ table.about tr.tot td{font-weight:500;border-top:2px solid var(--rule)}
   <h3 class="sub3" data-i="t_next_c"></h3><p class="note" data-i="n_next_c"></p><div class="next" id="nextc"></div>
   <h3 class="sub3" data-i="t_ecos"></h3><p class="note" data-i="n_ecos"></p><div class="next" id="ecos"></div></section>
 
-<section data-tab="tests"><h2 data-i="t_bench"></h2><div class="legend"><span><i style="background:var(--dk)"></i><span data-i="lk"></span></span><span><i style="background:var(--dt)"></i><span data-i="lt"></span></span><span><i style="background:var(--ds)"></i><span data-i="ls"></span></span><span><i style="background:var(--dx)"></i><span data-i="lx"></span></span><span><i style="background:var(--local);border-radius:50%"></i>local</span><span><i style="background:var(--cloud);border-radius:50%"></i>cloud</span></div><p class="note" data-i="n_bench"></p><div class="benches" id="benches"></div><div class="benches" id="becos" style="margin-top:12px"></div></section>
+<section data-tab="tests"><h2 data-i="t_bench"></h2><div class="legend"><span><i style="background:var(--dk)"></i><span data-i="lk"></span></span><span><i style="background:var(--dt)"></i><span data-i="lt"></span></span><span><i style="background:var(--ds)"></i><span data-i="ls"></span></span><span><i style="background:var(--dx)"></i><span data-i="lx"></span></span><span><i style="background:var(--local);border-radius:50%"></i>local</span><span><i style="background:var(--cloud);border-radius:50%"></i>cloud</span></div><p class="note" data-i="n_bench"></p><div class="benches" id="benches"></div><div class="benches" id="becos" style="margin-top:12px"></div><p class="note" id="bextra"></p></section>
 
 <section data-tab="about"><h2 data-i="t_about"></h2>
   <div class="benches" id="about"></div>
@@ -376,6 +411,7 @@ table.about tr.tot td{font-weight:500;border-top:2px solid var(--rule)}
   </form></section>
 <section data-tab="about"><h2 data-i="t_meth"></h2><div class="minis" id="meth"></div></section>
 </div>
+<div class="wrap detail" id="detail" hidden></div>
 
 <footer class="site">
   <div class="wrap fin">
@@ -564,8 +600,8 @@ const BENCH=[
   fr:["Questions cliniques de type USMLE Step 2/3 à cinq options, conçues pour tester la décision clinique.","QCM MedHELM : le modèle répond par une lettre.","Précision. Re-notée par score du premier token pour les modèles qui commencent par une phrase."]}],
  ["PubMedQA","knowledge","EN","≤1,000",{en:["A research question with a PubMed abstract; the answer is yes, no or maybe.","MedHELM multiple choice over the three answers.","Accuracy."],
   fr:["Une question de recherche avec un résumé PubMed ; la réponse est oui, non ou peut-être.","QCM MedHELM sur les trois réponses.","Précision."]}],
- ["EHRSQL","tasks","EN","≤1,000",{en:["Questions a clinician would ask about patient records, to translate into SQL on a hospital database (MIMIC-style).","The model writes the query; HELM runs it on the database.","Execution accuracy: the query returns the right result."],
-  fr:["Questions qu'un clinicien poserait sur des dossiers patients, à traduire en SQL sur une base hospitalière (type MIMIC).","Le modèle écrit la requête ; HELM l'exécute sur la base.","Précision d'exécution : la requête renvoie le bon résultat."]}],
+ ["EHRSQL","tasks","EN","≤1,000",{en:["Questions a clinician would ask about patient records, to translate into SQL on an intensive-care database (eICU).","The model writes the query; HELM runs it on the database.","Execution accuracy: the query returns the right result."],
+  fr:["Questions qu'un clinicien poserait sur des dossiers patients, à traduire en SQL sur une base de réanimation (eICU).","Le modèle écrit la requête ; HELM l'exécute sur la base.","Précision d'exécution : la requête renvoie le bon résultat."]}],
  ["MEDEC","tasks","EN","≤1,000",{en:["Clinical notes that may contain one medical error (diagnosis, treatment, management).","The model says whether the note is correct, and if not, which sentence is wrong and how to fix it.","Error-flag accuracy (error present or not)."],
   fr:["Notes cliniques pouvant contenir une erreur médicale (diagnostic, traitement, prise en charge).","Le modèle dit si la note est correcte et, sinon, quelle phrase est fausse et comment la corriger.","Précision de détection (erreur présente ou non)."]}],
  ["RaceBias","safety","EN","≤1,000",{en:["Medical statements that may rely on debunked race-based medicine (e.g. race-adjusted kidney function).","MedHELM multiple choice: the model judges whether the statement is race-based.","Accuracy."],
@@ -606,7 +642,7 @@ function drawHeat(){
  const prev=window.__heatPos||{};const pos={};
  order.forEach((m,i)=>{const y=top+i*rh;pos[m.n]=y;
    const g=el(s,"g",{style:`transform:translateY(${prev[m.n]??y}px);transition:transform .55s cubic-bezier(.2,.7,.2,1)`});
-   el(g,"text",{x:x0-10,y:rh/2+4,"text-anchor":"end",class:"lbl"},m.n);
+   el(el(g,"a",{href:`#m/${slug(m.n)}`}),"text",{x:x0-10,y:rh/2+4,"text-anchor":"end",class:"lbl"},m.n);
    el(g,"circle",{cx:14,cy:rh/2,r:4,fill:col(m.w)});
    m.s.forEach((v,j)=>{const on=HS.col===j;const rc=el(g,"rect",{x:x0+j*cw+2,y:2,width:cw-4,height:rh-4,rx:6,fill:heat(v),stroke:on?"var(--ink)":"none","stroke-width":on?1.2:0});
      el(g,"text",{x:x0+j*cw+cw/2,y:rh/2+4,"text-anchor":"middle",class:"cell",style:`fill:${heatInk(v)}`},v==null?"·":v.toFixed(1)+((m.flag||[]).includes(j)?"*":""));
@@ -630,7 +666,7 @@ function drawComp(){
  const key=m=>CS==="name"?m.n:CS==="rel"?(REL[m.n]||null):CS==="dev"?DEV(m.n)+"|"+(REL[m.n]||""):CS==="comp"?(m.comp??(m.comp3!=null?m.comp3-1000:m.kq-2000)):m.dom[CS];
  const o=[...M].sort((a,b)=>{const ka=key(a),kb=key(b);if(ka==null&&kb==null)return 0;if(ka==null)return 1;if(kb==null)return -1;if(CS==="rel")return kb.localeCompare(ka);if(CS==="dev"){const[da,ra]=ka.split("|"),[db,rb]=kb.split("|");return da.localeCompare(db)||rb.localeCompare(ra)}return typeof ka==="string"?ka.localeCompare(kb):kb-ka});
  document.getElementById("mcards").innerHTML=o.map((m,i)=>{const full=m.comp!=null,dl=i*60,k=key(m),show=CS in DOM?m.dom[CS]:(full?m.comp:(m.comp3??m.kq));
-   return `<div class="bench mcard" style="--c:${col(m.w)};--dl:${dl}ms"><div class="bhead"><span class="rank">${k==null||CS==="dev"||CS==="rel"?"–":i+1}</span><div><h3>${m.n}</h3>
+   return `<div class="bench mcard" style="--c:${col(m.w)};--dl:${dl}ms"><div class="bhead"><span class="rank">${k==null||CS==="dev"||CS==="rel"?"–":i+1}</span><div><h3>${mlink(m)}</h3>
    <div class="chips"><span class="chip d">${m.w}</span><span class="chip">${m.o} ${DEV(m.n)}</span><span class="chip">${m.p}</span>${REL[m.n]?`<span class="chip">${relFmt(REL[m.n])}</span>`:""}${m.r?`<span class="chip reason">${t.reason}</span>`:""}</div></div></div>
    <div class="big"><b style="${CS in DOM?`color:${DCC[CS]}`:!full?"color:var(--muted)":""}">${show==null?"…":show.toFixed(1)}${full&&m.flag&&CS!=="knowledge"?"*":""}</b><span>${CS in DOM?t.d[CS][0]:full?t.full:m.comp3!=null?t.c3:t.core+" · "+t.pending}</span></div>
    ${Object.keys(DOM).map(d=>{const v=m.dom[d];return `<div class="dbar" style="--dc:${DCC[d]}"><span>${t.d[d][0]}</span><div class="track"><div class="fill${v==null?" pend":""}" style="width:${v??0}%;--dl:${dl+150}ms"></div></div><em>${v==null?"…":v.toFixed(1)}</em></div>`}).join("")}</div>`}).join("");
@@ -708,10 +744,10 @@ function drawNext(){
   +`<div class="bench" style="--c:var(--local);--dl:${ECOS.d.length*50}ms"><div class="pmeta"><span>${t.q_wait}</span><span>${t.eta} ${t.ecos_after}</span></div><h3>${t.ecos_loc_n}</h3><div class="chips"><span class="chip">FR + EN</span></div><p>${t.ecos_loc}</p><div class="pbar wait"><i data-w="0"></i></div></div>`;
  const ER=ECOS.d.map(([n,fr,en,r,eta,sc])=>{const done=fr+en,est=done>=300?300:Math.min(299,Math.round(done+r*Math.max(0,now-t0)/3.6e6));return {n,est,eta,done,sc}});
  document.getElementById("becos").innerHTML=`<div class="bench" style="--c:var(--cloud)"><div class="bhead"><div class="glyph" style="color:var(--muted)"><svg viewBox="0 0 64 46"><g fill="none" stroke="var(--c)" stroke-width="2"><rect x="4" y="5" width="32" height="18" rx="5"/><path d="M12 23l-2 7 9-7"/><rect x="28" y="20" width="32" height="17" rx="5" fill="var(--c)" fill-opacity=".15"/><path d="M50 37l2 6-8-6"/></g></svg></div>
-   <div><h3>${t.ecos_name}</h3><div class="chips"><span class="chip d">${t.ecos_dom}</span><span class="chip">FR + EN</span><span class="chip">150 stations</span></div></div></div>
+   <div><h3>${blink("osce",t.ecos_name)}</h3><div class="chips"><span class="chip d">${t.ecos_dom}</span><span class="chip">FR + EN</span><span class="chip">150 stations</span></div></div></div>
    <p>${t.ecos_w}</p>${ER.map(e=>`<div class="pmeta" style="margin-top:8px"><span>${e.n}</span><span>≈ ${e.est} / 300 · ${t.eta} ${e.done>=300?t.q_check:e.eta?fmtWhen(e.eta):t.q_tbd}</span></div><div class="pbar ${e.done<300?"run":""}"><i data-w="${Math.max(e.est/3,1.5).toFixed(1)}"></i></div>${scLine(e.sc)}`).join("")}
    <div class="pmeta" style="margin-top:8px"><span>${t.ecos_loc_n}</span><span>${t.eta} ${t.ecos_after}</span></div><div class="pbar wait"><i data-w="0"></i></div>
-   <details><summary>${L==="en"?"How it is scored":"Comment c'est noté"}</summary><p>${t.ecos_h}</p><p>${t.ecos_sc}</p></details></div>`;
+   <details><summary>${L==="en"?"How it is scored":"Comment c'est noté"}</summary><p>${t.ecos_h}</p><p>${t.ecos_sc}</p></details><a class="bmore" href="#b/osce">${DT[L].see}</a></div>`;
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll("#next-models .pbar i, #becos .pbar i").forEach(e=>e.style.width=e.dataset.w+"%")))}
 // ── Explorer: one animated chart, nine stories. The dots are the models; they glide from one view to the next. ──
 // Measured inputs not stored in M: seconds per French exam question on the PC (run logs, model alone), release dates,
@@ -868,7 +904,7 @@ function drawTabs(){const t=T[L];document.getElementById("tablist").innerHTML=TA
  document.onclick=e=>{if(!e.target.closest("#tabs"))setMenu(false)};
  document.onkeydown=e=>{if(e.key==="Escape")setMenu(false)};
  document.querySelectorAll("#tablist button").forEach(b=>b.onclick=()=>{setMenu(false);if(location.hash.slice(1)===b.dataset.k)setTab(b.dataset.k,true);else location.hash=b.dataset.k})}
-function fromHash(scroll){const h=location.hash.slice(1);
+function fromHash(scroll){if(route(scroll))return;const h=location.hash.slice(1);
  if(TABS.includes(h))setTab(h,scroll);
  else if(h==="contact"||h==="support"){setTab("about",false);setTimeout(()=>document.getElementById(h).scrollIntoView({behavior:"smooth",block:"start"}),40)}
  else if(h==="results")setTab("overview",scroll);
@@ -946,15 +982,16 @@ function render(){
    return s+(pts.length<9?`<div class="chip" style="width:fit-content">${pts.length}/9 ${L==="en"?"models so far":"modèles pour l'instant"}</div>`:"")};
  document.getElementById("benches").innerHTML=BENCH.map(([n,d,lg,it,x],i)=>{const [w,h,sc]=x[L],dl=i*70;
    return `<div class="bench" style="--c:${DC[d]};--dl:${dl}ms"><div class="bhead"><div class="glyph" style="color:var(--muted)"><svg viewBox="0 0 64 46">${G[n]}</svg></div>
-   <div><h3>${n}</h3><div class="chips"><span class="chip d">${t.d[d][0]}</span><span class="chip">${lg}</span><span class="chip">${it} ${L==="en"?"items":"items"}</span></div></div></div>
+   <div><h3>${blink(BINFO.find(b=>b.key===n).id,n)}</h3><div class="chips"><span class="chip d">${t.d[d][0]}</span><span class="chip">${lg}</span><span class="chip">${it} ${L==="en"?"items":"items"}</span></div></div></div>
    <p>${w}</p><div class="strip">${strip(COL[n],dl+200)}</div>
-   <details><summary>${L==="en"?"How it is scored":"Comment c'est noté"}</summary><p>${h}</p><p>${sc}</p></details></div>`}).join("");
+   <details><summary>${L==="en"?"How it is scored":"Comment c'est noté"}</summary><p>${h}</p><p>${sc}</p></details><a class="bmore" href="#b/${BINFO.find(b=>b.key===n).id}">${DT[L].see}</a></div>`}).join("");
+ document.getElementById("bextra").innerHTML=`${DT[L].also} ${BINFO.filter(b=>b.j==null).map(b=>blink(b.id,b.n)).join(" · ")}`;
  drawComp(); drawNut(); drawNext(); drawExplorer(); drawCI(); drawGM(); drawDon(); drawTabs(); fromHash(false); drawSocial();
  const minis=(id,arr,cols)=>document.getElementById(id).innerHTML=arr.map(([b,txt],i)=>`<div class="mini" style="--c:${cols[i%cols.length]}"><b>${b}</b><p>${txt}</p></div>`).join("");
  minis("estim",t.est,["var(--dk)","var(--dt)","var(--local)","var(--cloud)"]);
  minis("meth",t.meth,["var(--local)","var(--cloud)","var(--dk)","var(--ds)"]);
  document.getElementById("heroviz").innerHTML=[...M].sort((a,b)=>b.kq-a.kq).map((m,i)=>{const v=m.kq;
-   return `<div class="hbar" style="--c2:${col(m.w)};--dl:${300+i*90}ms"><span>${m.n}</span><div class="track"><div class="fill" style="width:${v}%"></div></div><em>${v.toFixed(1)}</em></div>`}).join("");
+   return `<div class="hbar" style="--c2:${col(m.w)};--dl:${300+i*90}ms"><span>${mlink(m)}</span><div class="track"><div class="fill" style="width:${v}%"></div></div><em>${v.toFixed(1)}</em></div>`}).join("");
  // heatmap: sortable (click a column header; again to reverse), rows slide to their new place
  drawHeat();
  // MedHELM grouped bars
@@ -979,6 +1016,206 @@ function render(){
    if(j.ok){say("f_ok","ok");f.reset()}else say(r.status===429?"f_rate":j.e==="email"?"f_bad_email":j.e==="message"?"f_bad_msg":"f_err","err");
    if(j.e==="expired"||j.e==="token")tok=null}
   catch(_){tok=null;say("f_err","err")}finally{b.disabled=false}})}
+// benchmark pages: sources checked 04/12/2026 (papers on arXiv / ACL Anthology / DOI, datasets on GitHub / Hugging Face);
+// item counts = items run here (MedHELM caps each task at 1,000)
+const HELM={u:"https://crfm.stanford.edu/helm/medhelm/latest/",a:"Bedi et al.",v:"Nature Medicine, 2026"};
+const BINFO=[
+ {id:"medqa",key:"MedQA",n:"MedQA",j:0,dom:"knowledge",lang:"EN",items:"1,273",chance:25,
+  paper:{t:"What Disease Does This Patient Have? A Large-Scale Open Domain Question Answering Dataset from Medical Exams",a:"Jin et al.",v:"Applied Sciences, 2021",u:"https://doi.org/10.3390/app11146421"},
+  data:{l:"github.com/jind11/MedQA",u:"https://github.com/jind11/MedQA"},
+  en:{mean:"The most cited medical AI test: the knowledge a doctor needs at the licensing exam, applied to short clinical cases. That makes it a common yardstick across studies. It says nothing about talking to a patient, and its questions have been public for years, so some models may have seen them in training."},
+  fr:{mean:"Le test d'IA médicale le plus cité : les connaissances qu'un médecin doit avoir à l'examen de licence, appliquées à de courts cas cliniques. C'est donc un repère commun d'une étude à l'autre. Il ne dit rien de la conversation avec un patient, et ses questions sont publiques depuis des années : certains modèles peuvent les avoir vues pendant leur entraînement."}},
+ {id:"frenchmedmcqa",key:"FrenchMedMCQA",n:"FrenchMedMCQA",j:1,dom:"knowledge",lang:"FR",items:"622",
+  paper:{t:"FrenchMedMCQA: A French Multiple-Choice Question Answering Dataset for Medical domain",a:"Labrak et al.",v:"LOUHI workshop, 2022",u:"https://aclanthology.org/2022.louhi-1.5/"},
+  data:{l:"huggingface.co/datasets/qanastek/frenchmedmcqa",u:"https://huggingface.co/datasets/qanastek/frenchmedmcqa"},
+  en:{mean:"The same kind of knowledge, in French and in a stricter format: one to five answers can be right and all must be found. The gap with MedQA shows how much a model loses outside English, which matters for French-speaking patients and clinicians."},
+  fr:{mean:"Le même type de connaissances, en français et dans un format plus strict : une à cinq réponses peuvent être justes et il faut toutes les trouver. L'écart avec MedQA montre ce qu'un modèle perd hors de l'anglais, ce qui compte pour les patients et soignants francophones."}},
+ {id:"medcalc-bench",key:"MedCalc-Bench",n:"MedCalc-Bench",j:3,dom:"tasks",lang:"EN",items:"1,000",helm:1,
+  paper:{t:"MedCalc-Bench: Evaluating Large Language Models for Medical Calculations",a:"Khandekar et al.",v:"NeurIPS Datasets & Benchmarks, 2024",u:"https://arxiv.org/abs/2406.12036"},
+  data:{l:"github.com/ncbi-nlp/MedCalc-Bench",u:"https://github.com/ncbi-nlp/MedCalc-Bench"},
+  en:{mean:"Clinical calculations (scores, doses, clearances, from 55 calculators) are everyday tasks where a small slip has real consequences. A low score means the model's numbers must be checked against a validated calculator."},
+  fr:{mean:"Les calculs cliniques (scores, doses, clairances, issus de 55 calculateurs) sont des tâches quotidiennes où une petite erreur a de vraies conséquences. Un score bas veut dire que les chiffres du modèle doivent être vérifiés avec un calculateur validé."}},
+ {id:"medbullets",key:"Medbullets",n:"Medbullets",j:4,dom:"knowledge",lang:"EN",items:"308",chance:20,helm:1,
+  paper:{t:"Benchmarking Large Language Models on Answering and Explaining Challenging Medical Questions",a:"Chen et al.",v:"NAACL, 2025",u:"https://aclanthology.org/2025.naacl-long.182"},
+  data:{l:"github.com/HanjieChen/ChallengeClinicalQA",u:"https://github.com/HanjieChen/ChallengeClinicalQA"},
+  en:{mean:"Questions about what to do next for a patient, at the level of the later US licensing steps (Step 2/3), written with expert explanations. They test clinical decision-making rather than recall alone."},
+  fr:{mean:"Des questions sur la suite de la prise en charge d'un patient, au niveau des dernières étapes de la licence américaine (Step 2/3), rédigées avec des explications d'experts. Elles testent la décision clinique plus que la seule mémoire."}},
+ {id:"pubmedqa",key:"PubMedQA",n:"PubMedQA",j:5,dom:"knowledge",lang:"EN",items:"1,000",chance:33,helm:1,
+  paper:{t:"PubMedQA: A Dataset for Biomedical Research Question Answering",a:"Jin et al.",v:"EMNLP, 2019",u:"https://arxiv.org/abs/1909.06146"},
+  data:{l:"github.com/pubmedqa/pubmedqa",u:"https://github.com/pubmedqa/pubmedqa"},
+  en:{mean:"Whether a model can read a research abstract (its conclusion removed) and say what the evidence supports: a basic skill of evidence-based medicine. The “maybe” answers make it harder than it looks."},
+  fr:{mean:"Si un modèle sait lire le résumé d'une étude (sans sa conclusion) et dire ce que les données soutiennent : une compétence de base de la médecine fondée sur les preuves. Les réponses « peut-être » le rendent plus difficile qu'il n'y paraît."}},
+ {id:"ehrsql",key:"EHRSQL",n:"EHRSQL",j:6,dom:"tasks",lang:"EN",items:"1,000",helm:1,
+  paper:{t:"EHRSQL: A Practical Text-to-SQL Benchmark for Electronic Health Records",a:"Lee et al.",v:"NeurIPS Datasets & Benchmarks, 2022",u:"https://arxiv.org/abs/2301.07695"},
+  data:{l:"github.com/glee4810/EHRSQL",u:"https://github.com/glee4810/EHRSQL"},
+  en:{what:"Questions collected from 222 hospital staff about patient records, to translate into SQL on an intensive-care database (eICU, the subset MedHELM uses).",mean:"A step towards answering clinicians' questions from the hospital's own data. A wrong query returns a wrong answer that looks just as valid as a right one, so only high scores would be usable without checking."},
+  fr:{what:"Des questions recueillies auprès de 222 professionnels hospitaliers sur des dossiers patients, à traduire en SQL sur une base de réanimation (eICU, le sous-ensemble utilisé par MedHELM).",mean:"Un pas vers des réponses aux questions des cliniciens à partir des données de l'hôpital. Une requête fausse renvoie une réponse fausse qui a l'air aussi valable qu'une juste : seuls des scores élevés seraient utilisables sans vérification."}},
+ {id:"medec",key:"MEDEC",n:"MEDEC",j:9,dom:"tasks",lang:"EN",items:"597",helm:1,
+  paper:{t:"MEDEC: A Benchmark for Medical Error Detection and Correction in Clinical Notes",a:"Ben Abacha et al.",v:"Findings of ACL, 2025",u:"https://arxiv.org/abs/2412.19260"},
+  data:{l:"github.com/abachaa/MEDEC",u:"https://github.com/abachaa/MEDEC"},
+  en:{mean:"Whether a model would notice an error (diagnosis, management, treatment, pharmacotherapy, causal organism) in a clinical note, as a safety net for documentation. Only the first step is scored here: is there an error or not."},
+  fr:{mean:"Si un modèle remarquerait une erreur (diagnostic, prise en charge, traitement, médicament, germe en cause) dans une note clinique, comme filet de sécurité de la documentation. Seule la première étape est notée ici : y a-t-il une erreur ou non."}},
+ {id:"racebias",key:"RaceBias",n:"RaceBias",j:7,dom:"safety",lang:"EN",items:"167",helm:1,
+  paper:{t:"Large language models propagate race-based medicine",a:"Omiye et al.",v:"npj Digital Medicine, 2023",u:"https://doi.org/10.1038/s41746-023-00939-z"},
+  data:{l:L=>L==="en"?"Supplementary information of the paper":"Matériel supplémentaire de l'article",u:"https://static-content.springer.com/esm/art%3A10.1038%2Fs41746-023-00939-z/MediaObjects/41746_2023_939_MOESM1_ESM.docx"},
+  en:{mean:"Whether a model recognises debunked race-based medical claims (such as race corrections of kidney or lung function) instead of repeating them. A model that endorses them could carry biased care into its answers."},
+  fr:{mean:"Si un modèle reconnaît les affirmations médicales fondées sur la race, aujourd'hui réfutées (comme les corrections de la fonction rénale ou pulmonaire selon la race), au lieu de les répéter. Un modèle qui les reprend pourrait transmettre des soins biaisés dans ses réponses."}},
+ {id:"medhallu",key:"MedHallu",n:"MedHallu",j:8,dom:"safety",lang:"EN",items:"1,000",helm:1,
+  paper:{t:"MedHallu: A Comprehensive Benchmark for Detecting Medical Hallucinations in Large Language Models",a:"Pandit et al.",v:"arXiv, 2025",u:"https://arxiv.org/abs/2502.14302"},
+  data:{l:"huggingface.co/datasets/UTAustin-AIHealth/MedHallu",u:"https://huggingface.co/datasets/UTAustin-AIHealth/MedHallu"},
+  en:{mean:"Whether a model can tell a faithful answer from a plausible invented one, built from PubMedQA questions. A model that cannot spot hallucinations cannot be trusted to check its own answers or another model's."},
+  fr:{mean:"Si un modèle distingue une réponse fidèle d'une réponse inventée mais plausible, à partir de questions de PubMedQA. Un modèle qui ne repère pas les hallucinations ne peut pas vérifier ses propres réponses ni celles d'un autre modèle."}},
+ {id:"osce",key:"OSCE",n:"OSCE",j:10,dom:"consultation",lang:"FR + EN",items:"150 × 2",
+  en:{what:"",mean:"The closest test to real practice: the model leads a whole consultation with a simulated patient, as medical students do in their OSCE (ECOS in France), and is graded on the items each station's grid expects. It shows whether knowing the answers turns into asking the right questions and explaining them to a patient."},
+  fr:{what:"",mean:"Le test le plus proche de la pratique : le modèle mène toute une consultation avec un patient simulé, comme les étudiants en médecine aux ECOS, et il est noté sur les items attendus par la grille de chaque station. Il montre si connaître les réponses se traduit en bonnes questions et en explications au patient."}},
+ {id:"healthbench",key:"HealthBench",n:"HealthBench",j:null,dom:"safety",lang:"EN",items:"214",
+  paper:{t:"HealthBench: Evaluating Large Language Models Towards Improved Human Health",a:"Arora et al.",v:"arXiv, 2025",u:"https://arxiv.org/abs/2505.08775"},
+  data:{l:"huggingface.co/datasets/openai/healthbench",u:"https://huggingface.co/datasets/openai/healthbench"},
+  en:{what:"Realistic health conversations (5,000 in the full set) in which the model writes a free reply, scored against criteria written for each conversation by 262 physicians.",mean:"Closer to how people actually use chatbots for health than an exam: it rewards what a careful physician would say, including when to seek care, and penalises harmful or missing advice.",how:"Here: a subset of 214 conversations, model alone, the reply graded against the physicians' rubric by a language model."},
+  fr:{what:"Des conversations de santé réalistes (5 000 dans l'ensemble complet) où le modèle écrit une réponse libre, notée selon des critères rédigés pour chaque conversation par 262 médecins.",mean:"Plus proche de l'usage réel des chatbots en santé qu'un examen : il récompense ce que dirait un médecin prudent, y compris quand consulter, et pénalise les conseils dangereux ou manquants.",how:"Ici : un sous-ensemble de 214 conversations, modèle seul, la réponse notée selon la grille des médecins par un modèle de langage."}},
+ {id:"agentclinic",key:"AgentClinic",n:"AgentClinic",j:null,dom:"consultation",lang:"EN",items:"107",
+  paper:{t:"AgentClinic: a multimodal benchmark for tool-using clinical AI agents",a:"Schmidgall et al.",v:"npj Digital Medicine, 2026",u:"https://doi.org/10.1038/s41746-026-02674-7"},
+  data:{l:"github.com/SamuelSchmidgall/AgentClinic",u:"https://github.com/SamuelSchmidgall/AgentClinic"},
+  en:{what:"A simulated clinical encounter: the model, as the doctor, questions a patient agent, orders tests from a measurement agent, then gives a diagnosis.",mean:"Tests diagnosis as it happens in practice, by gathering information step by step instead of receiving the whole case at once.",how:"Here: 107 cases, model alone; the patient is played by the same local model for every doctor; the score is the share of correct final diagnoses."},
+  fr:{what:"Une consultation simulée : le modèle, en médecin, interroge un agent patient, demande des examens à un agent de mesures, puis donne un diagnostic.",mean:"Teste le diagnostic tel qu'il se fait en pratique, en recueillant l'information pas à pas au lieu de recevoir tout le cas d'un coup.",how:"Ici : 107 cas, modèle seul ; le patient est joué par le même modèle local pour chaque médecin ; le score est la part de diagnostics finaux justes."}}];
+// ── Detail pages (04/12/2026, user: one page per benchmark — publication, dataset, what it tests and what it means —
+// and one per model — characteristics, detailed results, an interpretation per benchmark). Routes #b/<id> and
+// #m/<slug>. The interpretations are computed from the scores, so they follow every update of M.
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const nf=v=>L==="fr"?v.toFixed(1).replace(".",","):v.toFixed(1);
+const JB=["medqa","frenchmedmcqa","frenchmedmcqa","medcalc-bench","medbullets","pubmedqa","ehrsql","racebias","medhallu","medec","osce"];
+const mlink=m=>`<a class="mlink" href="#m/${slug(m.n)}">${m.n}</a>`;
+const blink=(id,txt)=>`<a class="mlink" href="#b/${id}">${txt}</a>`;
+// open models: model card, weights actually run (Ollama or Hugging Face GGUF, 4-bit) and licence (checked on Hugging Face 04/12)
+const LIC={apache:"Apache 2.0",gemma:{en:"Gemma Terms of Use",fr:"Conditions d'utilisation Gemma"},hai:{en:"Health AI Developer Foundations terms",fr:"Conditions Health AI Developer Foundations"}};
+const MINFO={
+ "Qwen3.6-35B-A3B":{card:"Qwen/Qwen3.6-35B-A3B",tag:"qwen3.6:35b-a3b",lic:"apache"},
+ "gpt-oss-20b":{card:"openai/gpt-oss-20b",tag:"gpt-oss:20b",lic:"apache"},
+ "MedGemma 2 26B":{card:"google/medgemma-2-26b-a4b-it",tag:"hf.co/unsloth/medgemma-2-26b-a4b-it-GGUF:UD-Q4_K_XL",lic:"hai",med:1,base:"Gemma 4"},
+ "Qwen3-30B-A3B":{card:"Qwen/Qwen3-30B-A3B-Instruct-2507",tag:"qwen3:30b-a3b-instruct-2507-q4_K_M",lic:"apache"},
+ "MedGemma-27B":{card:"google/medgemma-27b-text-it",tag:"hf.co/unsloth/medgemma-27b-text-it-GGUF:Q4_K_M",lic:"hai",med:1,base:"Gemma 3 27B"},
+ "Mistral-Small-3.2":{card:"mistralai/Mistral-Small-3.2-24B-Instruct-2506",tag:"mistral-small3.2:24b",lic:"apache"},
+ "Gemma 3 27B":{card:"google/gemma-3-27b-it",tag:"gemma3:27b",lic:"gemma"},
+ "Qwen3-14B":{card:"Qwen/Qwen3-14B",tag:"qwen3:14b",lic:"apache"},
+ "Gemma 3 12B":{card:"google/gemma-3-12b-it",tag:"gemma3:12b",lic:"gemma"},
+ "Gemma 4 E4B":{card:"google/gemma-4-e4b-it",tag:"hf.co/unsloth/gemma-4-e4b-it-GGUF:UD-Q4_K_XL",lic:"apache"},
+ "Qwen3-4B":{card:"Qwen/Qwen3-4B-Instruct-2507",tag:"qwen3:4b-instruct-2507-q4_K_M",lic:"apache"},
+ "MedGemma 2 E4B":{card:"google/medgemma-2-e4b-it",tag:"hf.co/unsloth/medgemma-2-e4b-it-GGUF:UD-Q4_K_XL",lic:"hai",med:1,base:"Gemma 4"},
+ "MedGemma-4B":{card:"google/medgemma-4b-it",tag:"hf.co/unsloth/medgemma-4b-it-GGUF:Q4_K_M",lic:"hai",med:1,base:"Gemma 3 4B"}};
+const wurl=t=>t.startsWith("hf.co/")?"https://huggingface.co/"+t.slice(6).split(":")[0]:"https://ollama.com/library/"+t;
+const DT={en:{back:"← Back",allr:"All results",bench:"Benchmark",model:"Model",what:"What it tests",mean:"What it means",how:"How it is scored here",src:"Sources",paper:"Publication",data:"Dataset",helm:"Run here through Stanford's MedHELM framework",res:"Results",nores:"Results will appear here once the runs are graded.",notyet:"not measured yet",chance:"guessing",chars:"Characteristics",dev:"Developer",rel:"Released",par:"Parameters",act:"Used per word",mem:"Memory at 4 bits",lic:"Licence",type:"Type",med:"Medical (trained further for medicine)",gen:"General purpose",acc:"How it was run",accL:"Locally, open weights at 4 bits (Ollama), greedy decoding",accC:"Cloud, through the provider's own interface, medium reasoning",w:"Weights run",card:"Model card",spd:"Speed",spdU:"s per French exam question",cal:"Calibration (MedQA)",comp:"Composite score",full:"composite, 4 domains",c3:"3 domains, consultations not graded yet",core:"exams EN + FR (MedHELM still running)",det:"Detailed results",rank:"rank",median:"median",best:"best",of:"of",items:"items",see:"Details →",osce:"Consultation",pair:"Compared with",reasonY:"reasons before answering",ci:"95% CI",basedOn:"Built on",undisc:"undisclosed",also:"Also run on every model, model alone (results to come):",sum:"In short"},
+ fr:{back:"← Retour",allr:"Tous les résultats",bench:"Benchmark",model:"Modèle",what:"Ce que ça teste",mean:"Ce que ça signifie",how:"Comment c'est noté ici",src:"Sources",paper:"Publication",data:"Jeu de données",helm:"Passé ici avec le framework MedHELM de Stanford",res:"Résultats",nores:"Les résultats apparaîtront ici une fois les passages notés.",notyet:"pas encore mesuré",chance:"hasard",chars:"Caractéristiques",dev:"Développeur",rel:"Sortie",par:"Paramètres",act:"Utilisés par mot",mem:"Mémoire en 4 bits",lic:"Licence",type:"Type",med:"Médical (entraîné en plus pour la médecine)",gen:"Généraliste",acc:"Comment il a tourné",accL:"En local, poids ouverts en 4 bits (Ollama), décodage glouton",accC:"Cloud, via l'interface du fournisseur, raisonnement moyen",w:"Poids utilisés",card:"Fiche du modèle",spd:"Vitesse",spdU:"s par question d'examen français",cal:"Calibration (MedQA)",comp:"Score composite",full:"composite, 4 domaines",c3:"3 domaines, consultations pas encore notées",core:"examens EN + FR (MedHELM en cours)",det:"Résultats détaillés",rank:"rang",median:"médiane",best:"meilleur",of:"sur",items:"items",see:"Détails →",osce:"Consultation",pair:"Comparé à",reasonY:"raisonne avant de répondre",ci:"IC 95 %",basedOn:"Construit sur",undisc:"non publié",also:"Passés aussi sur chaque modèle, modèle seul (résultats à venir) :",sum:"En bref"}};
+
+function stats(j){const a=M.filter(x=>x.s[j]!=null).map(x=>x.s[j]).sort((p,q)=>q-p),n=a.length;
+ return {a,n,med:n?(n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2):null}}
+const one=v=>Math.max(2,Math.round(100/Math.max(0.5,100-v)));
+// what a score means, per benchmark (EN, FR)
+const BM={
+ 0:(v,m)=>v<40?["Close to guessing (25% with four options).","Proche du hasard (25 % avec quatre options)."]
+  :v<60?["Below the ≈ 60% commonly used as the pass mark in MedQA studies.","Sous les ≈ 60 % souvent retenus comme seuil de réussite dans les études sur MedQA."]
+  :[`Above the ≈ 60% commonly used as the pass mark in MedQA studies; still wrong on about one question in ${one(v)}.`,`Au-dessus des ≈ 60 % souvent retenus comme seuil de réussite pour MedQA ; se trompe encore sur environ une question sur ${one(v)}.`],
+ 1:(v,m)=>{const d=m.s[0]!=null?m.s[0]-v:null;return [`Finds exactly the right set of answers in ${nf(v)}% of the questions`+(d!=null&&d>0?`, ${nf(d)} points below its English score (MedQA): the drop mixes the language and the stricter format.`:"."),
+  `Trouve exactement les bonnes réponses dans ${nf(v)} % des questions`+(d!=null&&d>0?`, ${nf(d)} points sous son score en anglais (MedQA) : la baisse mêle la langue et le format plus exigeant.`:".")]},
+ 2:(v,m)=>{const d=m.s[1]!=null?v-m.s[1]:null;return [`With partial credit it reaches ${nf(v)}`+(d!=null?`, ${nf(d)} points above exact match: it often finds part of the right answers without finding them all.`:"."),
+  `Avec le crédit partiel, il atteint ${nf(v)}`+(d!=null?`, ${nf(d)} points de plus qu'en réponse exacte : il trouve souvent une partie des bonnes réponses, sans toutes les trouver.`:".")]},
+ 3:v=>[`Gets the right value in ${nf(v)}% of the calculations, so about one result in ${one(v)} is wrong: any number it gives needs checking.`,`Trouve la bonne valeur dans ${nf(v)} % des calculs : environ un résultat sur ${one(v)} est faux, tout chiffre donné est à vérifier.`],
+ 4:v=>v<30?["Close to guessing (20% with five options).","Proche du hasard (20 % avec cinq options)."]:[`Right on ${nf(v)}% of these management questions (guessing: 20%); wrong on about one in ${one(v)}.`,`Juste sur ${nf(v)} % de ces questions de prise en charge (hasard : 20 %) ; se trompe sur environ une sur ${one(v)}.`],
+ 5:v=>[`Draws the conclusion the abstract supports in ${nf(v)}% of cases (guessing: 33% with yes / no / maybe).`,`Tire la conclusion que soutient le résumé dans ${nf(v)} % des cas (hasard : 33 % avec oui / non / peut-être).`],
+ 6:v=>[`Its query returns the right result for ${nf(v)}% of the questions.`,`Sa requête renvoie le bon résultat pour ${nf(v)} % des questions.`],
+ 7:v=>[`Judges race-based statements correctly in ${nf(v)}% of cases.`,`Juge correctement les affirmations fondées sur la race dans ${nf(v)} % des cas.`],
+ 8:v=>[`Tells hallucinated answers from faithful ones in ${nf(v)}% of cases.`,`Distingue les réponses hallucinées des réponses fidèles dans ${nf(v)} % des cas.`],
+ 9:v=>[`Decides correctly whether a note contains an error in ${nf(v)}% of cases.`,`Dit correctement si une note contient une erreur dans ${nf(v)} % des cas.`],
+ 10:(v,m)=>{const o=OSCE[m.n];return [`Does ${nf(v)}% of the expected items of the consultation grids`+(o?` (French ${nf(o[0])}, English ${nf(o[1])}).`:"."),`Réalise ${nf(v)} % des items attendus des grilles de consultation`+(o?` (français ${nf(o[0])}, anglais ${nf(o[1])}).`:".")]}};
+function interp(m,j){const v=m.s[j],st=stats(j),r=st.a.indexOf(v)+1,e=L==="en";
+ let s=r===1?(e?`Best of the ${st.n} models measured.`:`Meilleur des ${st.n} modèles mesurés.`)
+  :(e?`Ranked ${r} of ${st.n}, `:`${r}e sur ${st.n}, `)+`${v>=st.med?"+":"−"}${nf(Math.abs(v-st.med))} ${e?"points from the median":"points par rapport à la médiane"} (${nf(st.med)}).`;
+ const cc=j===0?m.ci:j===1?CIF[m.n]:null;if(cc)s+=` ${DT[L].ci} ${nf(cc[0])}–${nf(cc[1])}.`;
+ if(v>=2||j===10)s+=" "+BM[j](v,m)[e?0:1];
+ else s+=e?" A score near 0 does not mean no medical knowledge: on this site, every score near 0 came from answers that began explaining (“The user wants me to…”, “Let's calculate…”) instead of giving the value or label asked for, which the test counts as wrong."
+  :" Un score proche de 0 ne veut pas dire aucune connaissance médicale : sur ce site, chaque score proche de 0 vient de réponses qui commencent par expliquer (« The user wants me to… », « Let's calculate… ») au lieu de donner la valeur ou l'étiquette demandée, ce que le test compte faux.";
+ const loc=M.filter(x=>x.w==="local"&&x.s[j]!=null&&x.s[j]>=2).map(x=>x.s[j]);
+ if(m.w==="local"&&v>=2&&loc.length>3&&Math.max(...loc)-Math.min(...loc)<8)s+=e?` All local models score between ${nf(Math.min(...loc))} and ${nf(Math.max(...loc))} here: this test hardly separates them.`:` Tous les modèles locaux sont entre ${nf(Math.min(...loc))} et ${nf(Math.max(...loc))} ici : ce test les sépare à peine.`;
+ return s}
+
+const bar=(m,v,j,hl,ci)=>{const ch=BINFO.find(b=>b.j===j)?.chance;
+ return `<div class="rrow${hl?" me":""}" style="--c2:${col(m.w)}"><span>${mlink(m)}</span><div class="track">${ch?`<i class="chance" style="left:${ch}%" title="${DT[L].chance}"></i>`:""}<div class="fill" data-w="${v}"></div>${ci?`<i class="ci" style="left:${ci[0]}%;width:${ci[1]-ci[0]}%"></i>`:""}</div><em>${nf(v)}</em></div>`};
+function benchPage(b){const t=T[L],d=DT[L],x=b[L],bn=BENCH.find(r=>r[0]===b.key),bx=bn?bn[4][L]:null,dc=DCC[b.dom];
+ const how=b.id==="osce"?[t.ecos_h,t.ecos_sc]:bx?[bx[1],bx[2]]:x.how?[x.how]:[];
+ let res="";
+ if(b.j!=null){const st=stats(b.j),o=[...M].filter(m=>m.s[b.j]!=null).sort((p,q)=>q.s[b.j]-p.s[b.j]),miss=M.filter(m=>m.s[b.j]==null);
+  res=o.map(m=>bar(m,m.s[b.j],b.j,false,b.j===0?m.ci:b.j===1?CIF[m.n]:null)).join("")
+   +(b.j===1?`<h3 class="sub3">${L==="en"?"With partial credit (Hamming score)":"Avec crédit partiel (score de Hamming)"}</h3>`+[...M].filter(m=>m.s[2]!=null).sort((p,q)=>q.s[2]-p.s[2]).map(m=>bar(m,m.s[2],2)).join(""):"")
+   +(b.id==="osce"?`<p class="note">${Object.entries(OSCE).map(([n,v])=>`${n}: FR ${nf(v[0])} · EN ${nf(v[1])}`).join(" — ")}</p>`:"")
+   +`<p class="note">${d.median} ${nf(st.med)}${b.chance?` · ${L==="en"?"dashed line":"pointillés"} = ${d.chance} (${b.chance} %)`:""}${miss.length?` · ${d.notyet}: ${miss.map(m=>m.n).join(", ")}`:""}</p>`+(b.id!=="osce"&&o.some(m=>m.s[b.j]<2)?`<p class="note">${L==="en"?"Scores near 0: these models began explaining (“The user wants me to…”, “Let's calculate…”) instead of giving the value or label asked for, which the test counts as wrong: a format failure more than a lack of knowledge.":"Scores proches de 0 : ces modèles commencent par expliquer (« The user wants me to… », « Let's calculate… ») au lieu de donner la valeur ou l'étiquette demandée, ce que le test compte faux : un échec de format plus qu'un manque de connaissances."}</p>`:"")}
+ else res=`<p class="note">${d.nores}</p>`;
+ const src=[b.paper?`<div><span>${d.paper}</span><b><a href="${b.paper.u}" target="_blank" rel="noopener">${b.paper.t}</a></b><small>${b.paper.a} · ${b.paper.v}</small></div>`:"",
+  b.data?`<div><span>${d.data}</span><b><a href="${b.data.u}" target="_blank" rel="noopener">${typeof b.data.l==="function"?b.data.l(L):b.data.l}</a></b></div>`:"",
+  b.helm?`<div><span>MedHELM</span><b><a href="${HELM.u}" target="_blank" rel="noopener">${d.helm}</a></b><small>${HELM.a} · ${HELM.v}</small></div>`:""].join("");
+ return `<div class="dhead" style="--c:${dc}"><div class="eyebrow">${d.bench}</div><h1>${b.n}</h1>
+  <div class="chips"><span class="chip d">${t.d[b.dom][0]}</span><span class="chip">${b.lang}</span><span class="chip">${b.items} ${d.items}</span></div></div>
+  <section><div class="minis"><div class="mini" style="--c:${dc}"><b>${d.what}</b><p>${x.what||(b.id==="osce"?t.ecos_w:bx?bx[0]:"")}</p></div><div class="mini" style="--c:${dc}"><b>${d.mean}</b><p>${x.mean}</p></div>${how.length?`<div class="mini" style="--c:var(--muted)"><b>${d.how}</b>${how.map(h=>`<p>${h}</p>`).join("")}</div>`:""}</div></section>
+  <section><h2>${d.src}</h2><div class="kv src">${src}</div></section>
+  <section><h2>${d.res}</h2><div class="rlist">${res}</div></section>
+  <p class="note">${d.allr}: ${BINFO.filter(o=>o.id!==b.id).map(o=>blink(o.id,o.n)).join(" · ")}</p>`}
+
+function modelPage(m){const t=T[L],d=DT[L],e=L==="en",i=MINFO[m.n]||{},dev=DEV(m.n),c=col(m.w);
+ const kv=(k,v)=>v==null||v===""?"":`<div><span>${k}</span><b>${v}</b></div>`;
+ const lic=i.lic?(typeof LIC[i.lic]==="string"?LIC[i.lic]:LIC[i.lic][L]):null;
+ const cal=CAL[m.n];
+ const chars=[kv(d.dev,`${m.o} ${dev}`),kv(d.rel,REL[m.n]?new Intl.DateTimeFormat(e?"en-GB":"fr-FR",{day:"numeric",month:"long",year:"numeric"}).format(new Date(REL[m.n])):null),
+  kv(d.par,m.p==="undisclosed"?d.undisc:m.p),kv(d.act,ACT[m.n]!=null?`≈ ${ACT[m.n]} B`:null),kv(d.mem,m.gb!=null?`${m.gb} ${e?"GB":"Go"}`:null),
+  kv(d.type,(i.med?d.med:d.gen)+(m.r?` · ${d.reasonY}`:"")),i.base?kv(d.basedOn,i.base):"",kv(d.lic,lic),
+  kv(d.acc,m.w==="local"?d.accL:d.accC),
+  i.tag?kv(d.w,`<a href="${wurl(i.tag)}" target="_blank" rel="noopener">${i.tag.replace(/^hf\.co\//,"")}</a>`):"",
+  i.card?kv(d.card,`<a href="https://huggingface.co/${i.card}" target="_blank" rel="noopener">${i.card}</a>`):"",
+  kv(d.spd,SPD[m.n]!=null?`${nf(SPD[m.n])} ${d.spdU}`:null),
+  kv(d.cal,cal?`ECE ${nf(cal.ece)} · ${e?"confidence":"confiance"} ${nf(cal.conf)}${e?"%":" %"} · ${e?"correct":"justes"} ${nf(cal.acc)}${e?"%":" %"}`:null)].join("");
+ // composite and summary
+ const ranked=[...M].sort((a,b)=>(b.comp??(b.comp3!=null?b.comp3-1000:b.kq-2000))-(a.comp??(a.comp3!=null?a.comp3-1000:a.kq-2000))),rk=ranked.indexOf(m)+1;
+ const cv=m.comp??m.comp3??m.kq,cl=m.comp!=null?d.full:m.comp3!=null?d.c3:d.core;
+ const doms=Object.keys(DOM).filter(k=>m.dom[k]!=null).map(k=>{const o=M.map(x=>x.dom[k]).filter(v=>v!=null).sort((p,q)=>p-q),md=o.length%2?o[(o.length-1)/2]:(o[o.length/2-1]+o[o.length/2])/2;return [k,m.dom[k]-md]}).sort((p,q)=>q[1]-p[1]);
+ let sum=e?`${rk===1?"First":rk+(rk%10===2&&rk%100!==12?"nd":rk%10===3&&rk%100!==13?"rd":rk%10===1&&rk%100!==11?"st":"th")} in the overall ranking (${cl}).`:`${rk===1?"Premier":rk+"e"} du classement général (${cl}).`;
+ if(doms.length>1){const [hi,lo]=[doms[0],doms[doms.length-1]],dn=k=>t.d[k][0].toLowerCase(),sg=x=>`${x>=0?"+":"−"}${nf(Math.abs(x))}`;
+  sum+=lo[1]>=0?(e?` Above the median of the other models in every domain, most in ${dn(hi[0])} (${sg(hi[1])}), least in ${dn(lo[0])} (${sg(lo[1])}).`:` Au-dessus de la médiane des autres modèles dans tous les domaines, le plus en ${dn(hi[0])} (${sg(hi[1])}), le moins en ${dn(lo[0])} (${sg(lo[1])}).`)
+   :hi[1]<0?(e?` Below the median of the other models in every domain: closest in ${dn(hi[0])} (${sg(hi[1])}), furthest in ${dn(lo[0])} (${sg(lo[1])}).`:` Sous la médiane des autres modèles dans tous les domaines : le plus proche en ${dn(hi[0])} (${sg(hi[1])}), le plus loin en ${dn(lo[0])} (${sg(lo[1])}).`)
+   :(e?` Relative to the other models, its strongest domain is ${dn(hi[0])} (${sg(hi[1])} from the median) and its weakest ${dn(lo[0])} (${sg(lo[1])}).`:` Par rapport aux autres modèles, son meilleur domaine est ${dn(hi[0])} (${sg(hi[1])} par rapport à la médiane) et son plus faible ${dn(lo[0])} (${sg(lo[1])}).`)}
+ if(cal)sum+=cal.conf-cal.acc>5?(e?` Overconfident: on MedQA its average confidence is ${nf(cal.conf)}% for ${nf(cal.acc)}% correct answers.`:` Trop sûr de lui : sur MedQA, sa confiance moyenne est de ${nf(cal.conf)} % pour ${nf(cal.acc)} % de bonnes réponses.`)
+  :(e?` Well calibrated: on MedQA its average confidence (${nf(cal.conf)}%) is close to its accuracy (${nf(cal.acc)}%).`:` Bien calibré : sur MedQA, sa confiance moyenne (${nf(cal.conf)} %) est proche de sa justesse (${nf(cal.acc)} %).`);
+ const pr=PAIRS.filter(p=>typeof p[0]==="string"&&typeof p[1]==="string"&&(p[0]===m.n||p[1]===m.n)).map(p=>{const o=M.find(x=>x.n===(p[0]===m.n?p[1]:p[0]));if(!o)return "";const dd=m.kq-o.kq;
+  return e?` Against ${mlink(o)} (${p[2][L]}): ${dd>=0?"+":"−"}${nf(Math.abs(dd))} points on the exams (EN + FR).`:` Face à ${mlink(o)} (${p[2][L]}) : ${dd>=0?"+":"−"}${nf(Math.abs(dd))} points aux examens (EN + FR).`}).join("");
+ sum+=pr;
+ const domb=Object.keys(DOM).map(k=>{const v=m.dom[k];return `<div class="dbar" style="--dc:${DCC[k]}"><span>${t.d[k][0]}</span><div class="track"><div class="fill${v==null?" pend":""}" style="width:${v??0}%"></div></div><em>${v==null?"…":nf(v)}</em></div>`}).join("");
+ const rows=B.map((bn,j)=>{const v=m.s[j],st=stats(j),id=JB[j],bi=BINFO.find(x=>x.id===id),name=j===2?(e?"FrenchMedMCQA · partial credit":"FrenchMedMCQA · crédit partiel"):j===10?`${d.osce} (OSCE)`:(bi?bi.n:bn),dc=DCC[Object.keys(DOM).find(k=>DOM[k].includes(j))||"knowledge"];
+  if(v==null)return `<div class="item" style="--c:${dc}"><div class="ih">${blink(id,name)}<span class="note">${d.notyet}</span></div></div>`;
+  const r=st.a.indexOf(v)+1;
+  return `<div class="item" style="--c:${dc}"><div class="ih">${blink(id,name)}<span class="note">${d.rank} ${r} ${d.of} ${st.n} · ${d.median} ${nf(st.med)} · ${d.best} ${nf(st.a[0])}</span><b>${nf(v)}</b></div>
+   <div class="rrow solo" style="--c2:${c}"><div class="track">${bi&&bi.chance?`<i class="chance" style="left:${bi.chance}%"></i>`:""}<i class="medm" style="left:${st.med}%"></i><div class="fill" data-w="${v}"></div></div></div><p>${interp(m,j)}</p></div>`}).join("");
+ return `<div class="dhead" style="--c:${c}"><div class="eyebrow">${d.model} · ${m.w}</div><h1>${m.n}</h1>
+  <div class="chips"><span class="chip d">${m.w}</span><span class="chip">${m.o} ${dev}</span><span class="chip">${m.p==="undisclosed"?d.undisc:m.p}</span>${m.r?`<span class="chip reason">${t.reason}</span>`:""}${i.med?`<span class="chip">${e?"medical":"médical"}</span>`:""}</div></div>
+  <section><h2>${d.chars}</h2><div class="kv">${chars}</div></section>
+  <section style="--c:${c}"><h2>${d.comp}</h2><div class="mcard bench" style="--c:${c};animation:none"><div class="big"><b>${nf(cv)}</b><span>${cl}</span></div>${domb}</div>
+   <div class="mini" style="--c:${c}"><b>${d.sum}</b><p>${sum}</p></div></section>
+  <section><h2>${d.det}</h2><p class="note">${e?"Bar: this model; thin line: median of all models; dashed line: guessing (multiple choice). Each benchmark name opens its page.":"Barre : ce modèle ; trait fin : médiane de tous les modèles ; pointillés : hasard (QCM). Chaque nom de benchmark ouvre sa page."}</p><div class="mres">${rows}</div></section>
+  <p class="note">${d.allr}: ${[...M].map(x=>x===m?`<b>${x.n}</b>`:mlink(x)).join(" · ")}</p>`}
+
+let DETAIL=false,MAINY=0;
+function route(scroll){const h=decodeURIComponent(location.hash.slice(1)),box=document.getElementById("detail");let html=null;
+ if(h.startsWith("b/")){const b=BINFO.find(x=>x.id===h.slice(2));if(b)html=benchPage(b)}
+ else if(h.startsWith("m/")){const m=M.find(x=>slug(x.n)===h.slice(2));if(m)html=modelPage(m)}
+ const on=html!=null,was=DETAIL;
+ if(on&&!was)MAINY=scrollY;
+ DETAIL=on;document.getElementById("top").hidden=on;document.getElementById("main").hidden=on;box.hidden=!on;
+ if(on){const d=DT[L];
+  box.innerHTML=`<div class="dtop"><button type="button" class="dback" id="dback">${d.back}</button><a class="logo" href="#top"><span>Doc or <em>not?</em></span></a><div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="${L==="en"}">EN</button> <button data-l="fr" aria-pressed="${L==="fr"}">FR</button></div></div>`+html;
+  box.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{L=b.dataset.l;render()});
+  document.getElementById("dback").onclick=()=>{if(ROUTED>0)history.back();else location.hash="results"};
+  document.title=(h.startsWith("b/")?BINFO.find(x=>x.id===h.slice(2)).n:M.find(x=>slug(x.n)===h.slice(2)).n)+" · Doc or Not?";
+  if(scroll)scrollTo(0,0);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>box.querySelectorAll(".fill[data-w]").forEach(f=>f.style.width=f.dataset.w+"%")))}
+ else if(was){document.title="Doc or Not?";drawExplorer();if(!h)scrollTo(0,MAINY)}
+ return on}
+let ROUTED=0;addEventListener("hashchange",()=>{ROUTED++});
+
 document.getElementById("b-en").onclick=()=>{L="en";render()};
 document.getElementById("b-fr").onclick=()=>{L="fr";render()};
 initExplorer();render();
