@@ -36,7 +36,7 @@ if ($age > 7200) out(400, ['ok' => false, 'e' => 'expired']);
 if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 200) out(400, ['ok' => false, 'e' => 'email']);
 if (mb_strlen($name) > 100 || preg_match('/[\r\n]/', $name . $email)) out(400, ['ok' => false, 'e' => 'name']);
 if (mb_strlen($msg) < 10 || mb_strlen($msg) > 5000) out(400, ['ok' => false, 'e' => 'message']);
-$topics = ['model' => 'Suggest a model', 'support' => 'Support the project', 'other' => 'Other'];
+$topics = ['model' => 'Suggest a model', 'bench' => 'Suggest a benchmark', 'support' => 'Support the project', 'other' => 'Other'];
 $topicLabel = $topics[$topic] ?? 'Other';
 
 // Rate limits: one-hour windows.
