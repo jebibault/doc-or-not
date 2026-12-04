@@ -11,7 +11,8 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
-$base = dirname(__DIR__, 2) . '/.doc-or-not';
+// 04/12: docornot.org serves from www/ (settings one level up), the old copy from www/doc-or-not/ (two levels up)
+$base = is_dir(dirname(__DIR__) . '/.doc-or-not') ? dirname(__DIR__) . '/.doc-or-not' : dirname(__DIR__, 2) . '/.doc-or-not';
 $cfg = @include $base . '/config.php';
 if (!is_array($cfg) || empty($cfg['to']) || empty($cfg['secret'])) { http_response_code(500); echo '{"ok":false,"e":"config"}'; exit; }
 

@@ -261,6 +261,7 @@ h1 .t2i{color:var(--local)}
  .tabs .tablist button{text-align:left;font-size:16px;padding:12px 16px;border-radius:12px}
  .tabs .lang{margin-left:8px}
 }
+footer.site a[rel=author]{color:inherit;text-decoration:underline;text-underline-offset:2px}
 footer.site{display:block;margin-top:40px;border-top:1px solid var(--rule);background:var(--paper);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));margin-bottom:-56px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}
 .fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;padding-block:32px 20px}
 @media (max-width:800px){.fin{grid-template-columns:1fr}}
@@ -427,7 +428,7 @@ a.chip{text-decoration:none}a.chip:hover{border-color:var(--cloud);color:var(--c
       <p class="fby" data-i="fby"></p><div class="social" id="social"></div></div>
     <div class="disc"><b data-i="disc_t"></b><p data-i="disc"></p></div>
   </div>
-  <div class="wrap fcopy"><span>© 2026 Jean-Emmanuel Bibault, MD, PhD</span><span data-i="fupd"></span></div>
+  <div class="wrap fcopy"><span>© 2026 <a href="https://prbibault.fr/" rel="author">Jean-Emmanuel Bibault</a>, MD, PhD</span><span data-i="fupd"></span></div>
 </footer>
 
 <script>
@@ -516,7 +517,7 @@ const T={en:{
  tabs:{overview:"Overview",composite:"Composite score",scores:"All scores",compare:"Comparisons",next:"Coming next",tests:"The benchmarks",about:"About"},
  don_hero:"Want to help?",
  t_why:"Why this benchmark",
- fby:"An independent benchmark by Jean-Emmanuel Bibault, MD, PhD.",fupd:"Last updated December 2026",disc_t:"Disclaimer",
+ fby:"An independent benchmark by <a href=\"https://prbibault.fr/\" rel=\"author\">Jean-Emmanuel Bibault</a>, MD, PhD.",fupd:"Last updated December 2026",disc_t:"Disclaimer",
  disc:"For research and information only. Nothing here is medical advice, and no score means a model is safe or approved for clinical use: always rely on a qualified health professional. Results describe specific model versions, settings and dates, and models change. Several measures rely on automated grading by a language model and on simulated patients, without physician validation yet. Model names and trademarks belong to their owners; this benchmark is not affiliated with or endorsed by any model provider.",
  indep:"Independent benchmark",
  t_meth:"Method",
@@ -581,7 +582,7 @@ fr:{
  tabs:{overview:"Vue d'ensemble",composite:"Score composite",scores:"Tous les scores",compare:"Comparaisons",next:"À venir",tests:"Les benchmarks",about:"À propos"},
  don_hero:"Envie d'aider ?",
  t_why:"Pourquoi ce benchmark",
- fby:"Un benchmark indépendant de Jean-Emmanuel Bibault, MD, PhD.",fupd:"Dernière mise à jour : décembre 2026",disc_t:"Avertissement",
+ fby:"Un benchmark indépendant de <a href=\"https://prbibault.fr/\" rel=\"author\">Jean-Emmanuel Bibault</a>, MD, PhD.",fupd:"Dernière mise à jour : décembre 2026",disc_t:"Avertissement",
  disc:"À des fins de recherche et d'information uniquement. Rien ici ne constitue un avis médical, et aucun score ne signifie qu'un modèle est sûr ou autorisé pour un usage clinique : référez-vous toujours à un professionnel de santé qualifié. Les résultats décrivent des versions, réglages et dates de modèles précis, et les modèles évoluent. Plusieurs mesures reposent sur une notation automatique par un modèle de langage et sur des patients simulés, sans validation par des médecins à ce stade. Les noms de modèles et marques appartiennent à leurs propriétaires ; ce benchmark n'est ni affilié à un fournisseur de modèles ni approuvé par lui.",
  indep:"Benchmark indépendant",
  t_meth:"Méthode",
