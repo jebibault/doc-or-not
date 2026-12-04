@@ -511,7 +511,7 @@ const M=[
  {n:"Qwen3-4B",w:"local",o:"🇨🇳",p:"4 B dense",gb:2.5,ci:[57.9,63.2],s:[60.6,25.6,57.3,9.4,43.2,69.9,10.8,55.7,78.1,52.9,null]},
  {n:"Llama 3 8B",w:"local",o:"🇺🇸",p:"8 B dense",gb:5,ci:[57.8,63.1],s:[60.5,22.0,48.1,6.9,47.7,75.2,6.8,73.7,72.1,52.1,null]},
  {n:"MedGemma 2 E4B",w:"local",o:"🇺🇸",p:"4 B effective",gb:5,ci:[57.6,63.0],s:[60.3,20.4,51.0,0.0,45.8,68.0,0.0,50.9,0.0,52.1,null]},
- {n:"Llama 3.1 8B",w:"local",o:"🇺🇸",p:"8 B dense",gb:5,ci:[57.5,62.9],s:[60.3,32.5,56.8,4.1,null,null,null,null,null,null,null]},
+ {n:"Llama 3.1 8B",w:"local",o:"🇺🇸",p:"8 B dense",gb:5,ci:[57.5,62.9],s:[60.3,32.5,56.8,4.1,45.1,77.8,8.2,52.1,70.0,52.1,null]},
  {n:"MedGemma-4B",w:"local",o:"🇺🇸",p:"4 B dense",gb:3,ci:[52.9,58.3],s:[55.6,26.2,50.6,0.0,40.9,63.2,11.0,50.3,0.2,51.1,null]},
  {n:"Mistral Nemo",w:"local",o:"🇫🇷",p:"12 B dense",gb:8,ci:[52.2,57.7],s:[55.0,31.0,52.9,7.9,42.5,69.8,10.7,62.9,71.8,48.4,null]},
  {n:"OpenBioLLM-8B",w:"local",o:"🇺🇸",p:"8 B dense",gb:5,ci:[50.2,55.7],s:[52.9,20.6,45.6,0.0,35.7,59.6,1.0,68.9,0.1,52.1,null]},
@@ -772,17 +772,16 @@ function drawGM(){
   const d=document.createElement("div");d.appendChild(s);box.appendChild(d)})}
 // Upcoming models: estimated schedule (Paris time) from typical run times on this PC; progress is an estimate, updated as runs finish
 const NEXT=[
- ["Llama 3.1 8B", "8 B dense", 5, "gen", "2026-12-04T22:43+01:00", "2026-12-05T00:00+01:00", 0, "Meta's widely used 8 B model, longer context", "Le modèle 8 B de Meta, très utilisé, contexte plus long"],
- ["Phi-4-reasoning", "14 B dense", 9, "reason", "2026-12-05T00:00+01:00", "2026-12-05T05:00+01:00", 0, "Reasoning version of Phi-4", "Version raisonnement de Phi-4"],
- ["DeepSeek-R1-Distill-Qwen-14B", "14 B dense", 9, "reason", "2026-12-05T05:00+01:00", "2026-12-05T10:00+01:00", 0, "Reasoning, distilled from DeepSeek-R1", "Raisonnement, distillé de DeepSeek-R1"],
- ["Qwen3-32B", "32 B dense", 19, "gen", "2026-12-04T23:07+01:00", "2026-12-05T11:07+01:00", 0, "Largest dense Qwen3", "Le plus grand Qwen3 dense"],
- ["Muse Glimmer 30B", "30 B dense", 18, "gen", "2026-12-05T11:07+01:00", "2026-12-05T23:07+01:00", 0, "Meta's latest open model (Muse), reasoning switched off as for Qwen3", "Le dernier modèle ouvert de Meta (Muse), raisonnement désactivé comme pour Qwen3"],
- ["DeepSeek-R1-Distill-Qwen-32B", "32 B dense", 19, "reason", "2026-12-05T23:07+01:00", "2026-12-07T05:07+01:00", 0, "Large reasoning model, half on CPU: slow", "Grand modèle de raisonnement, à moitié sur le processeur : lent"],
- ["QwQ-32B", "32 B dense", 19, "reason", "2026-12-07T05:07+01:00", "2026-12-08T13:07+01:00", 0, "Qwen's reasoning model, half on CPU: slow", "Le modèle de raisonnement de Qwen, à moitié sur le processeur : lent"]];
+ ["Phi-4-reasoning", "14 B dense", 9, "reason", "2026-12-05T00:00+01:00", "2026-12-05T05:30+01:00", 0, "Reasoning version of Phi-4", "Version raisonnement de Phi-4"],
+ ["DeepSeek-R1-Distill-Qwen-14B", "14 B dense", 9, "reason", "2026-12-05T05:30+01:00", "2026-12-05T10:30+01:00", 0, "Reasoning, distilled from DeepSeek-R1", "Raisonnement, distillé de DeepSeek-R1"],
+ ["Qwen3-32B", "32 B dense", 19, "gen", "2026-12-05T00:43+01:00", "2026-12-05T12:43+01:00", 0, "Largest dense Qwen3", "Le plus grand Qwen3 dense"],
+ ["Muse Glimmer 30B", "30 B dense", 18, "gen", "2026-12-05T12:43+01:00", "2026-12-06T00:43+01:00", 0, "Meta's latest open model (Muse), reasoning switched off as for Qwen3", "Le dernier modèle ouvert de Meta (Muse), raisonnement désactivé comme pour Qwen3"],
+ ["DeepSeek-R1-Distill-Qwen-32B", "32 B dense", 19, "reason", "2026-12-06T00:43+01:00", "2026-12-07T06:43+01:00", 0, "Large reasoning model, half on CPU: slow", "Grand modèle de raisonnement, à moitié sur le processeur : lent"],
+ ["QwQ-32B", "32 B dense", 19, "reason", "2026-12-07T06:43+01:00", "2026-12-08T14:43+01:00", 0, "Qwen's reasoning model, half on CPU: slow", "Le modèle de raisonnement de Qwen, à moitié sur le processeur : lent"]];
 const NEXTC=[
  ["Muse Spark Open","Meta · cloud","Meta's largest open model (816 B, 42 B active), too big for this PC: full protocol through a hosting provider","Le plus grand modèle ouvert de Meta (816 B, 42 B actifs), trop grand pour ce PC : protocole complet via un hébergeur"]];
 // Simulated consultations (ECOS): runs done per doctor at time t (FR, EN, of 150 each), rate per hour over the last hours, ETA; refreshed by site_update.py
-const ECOS={t:"2026-12-04T23:07+01:00",d:[["Mistral Large 4",150,150,0.0,"2026-12-03T16:54+01:00",{"fr":[31.5,31.3,150],"en":[34.2,33.9,150]}],["Fable 5.2",150,150,0.0,"2026-12-03T15:36+01:00",{"fr":[52.8,47.1,150],"en":[50.4,45.0,150]}],["Astra 6.2",50,21,0.0,null,null,50],["Gemini 4 Neon",1,0,0.0,null,null,50]]};
+const ECOS={t:"2026-12-05T00:43+01:00",d:[["Mistral Large 4",150,150,0.0,"2026-12-03T16:54+01:00",{"fr":[31.5,31.3,150],"en":[34.2,33.9,150]}],["Fable 5.2",150,150,0.0,"2026-12-03T15:36+01:00",{"fr":[52.8,47.1,150],"en":[50.4,45.0,150]}],["Astra 6.2",50,21,0.0,null,null,50],["Gemini 4 Neon",28,0,14.0,"2026-12-05T05:45+01:00",null,50]]};
 function fmtWhen(iso){return new Intl.DateTimeFormat(L==="en"?"en-GB":"fr-FR",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"}).format(new Date(iso))}
 function drawNext(){
  const t=T[L],now=Date.now(),col={med:"var(--dk)",gen:"var(--local)",reason:"var(--dt)"};
