@@ -165,6 +165,7 @@ footer{display:none}
 .sortbar button[aria-pressed="true"]{background:var(--bc,var(--ink));border-color:var(--bc,var(--ink));color:var(--paper)}
 .sortbar button:focus-visible{outline:2px solid var(--cloud);outline-offset:2px}
 .minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+#meth{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:900px){#meth{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:520px){#meth{grid-template-columns:minmax(0,1fr)}}   /* 04/12 (user): the 4 method cards on one line */
 .mini{background:var(--soft);border-radius:12px;padding:14px;display:grid;gap:6px;align-content:start}
 .mini b{font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c,var(--muted))}
 .mini p{margin:0;font-size:14px;line-height:1.55}
@@ -551,7 +552,7 @@ const T={en:{
  t_don:"Help benchmark bigger local models",
  n_don:"The local models here ran on consumer hardware with 12 to 32 GB of memory. Larger models spill onto the processor and run several times slower, and the large open models (70 to 120 billion parameters) do not fit at all, so they are missing from this benchmark.",
  don:[["What a better machine changes","A graphics card with 48 GB or a computer with 128 GB of shared memory would run the large open models locally, under the same protocol as everything else."],["Faster, so more often","Runs that take a night today would take an hour: every new model could be re-tested the week it comes out."],["Where the money goes","Hardware only. What it buys and every result it produces will be listed on this page."]],
- don_cta:"Want to help? Get in touch",don_how:"To help fund the machine, or to lend one, write to me:",don_write:"Write about supporting",don_axis:"memory needed at 4-bit (GB)",don_line:"12 GB: this PC's graphics card",
+ don_cta:"Want to help? Get in touch",don_how:"To help fund the machine, or to lend one, write to me:",don_write:"Write about supporting",don_axis:"memory needed at 4-bit (GB)",don_line:"32 GB: the memory of this benchmark's computers",
  scroll:"Scroll",
  tabs:{overview:"Overview",composite:"Composite score",scores:"All scores",compare:"Comparisons",next:"Coming next",tests:"The benchmarks",about:"About"},
  don_hero:"Want to help?",
@@ -616,7 +617,7 @@ fr:{
  t_don:"Aidez à tester de plus gros modèles locaux",
  n_don:"Les modèles locaux ont tourné ici sur du matériel grand public de 12 à 32 Go de mémoire. Les modèles plus gros débordent sur le processeur et tournent plusieurs fois plus lentement, et les grands modèles ouverts (70 à 120 milliards de paramètres) ne rentrent pas du tout : ils manquent à ce benchmark.",
  don:[["Ce que change une meilleure machine","Une carte graphique de 48 Go ou un ordinateur avec 128 Go de mémoire partagée ferait tourner les grands modèles ouverts en local, avec le même protocole que tout le reste."],["Plus rapide, donc plus souvent","Les tests qui prennent une nuit aujourd'hui prendraient une heure : chaque nouveau modèle pourrait être évalué la semaine de sa sortie."],["Où va l'argent","Uniquement au matériel. Ce qui est acheté et chaque résultat obtenu seront listés sur cette page."]],
- don_cta:"Envie d'aider ? Contactez-moi",don_how:"Pour aider à financer la machine, ou en prêter une, écrivez-moi :",don_write:"Écrire pour soutenir",don_axis:"mémoire nécessaire en 4 bits (Go)",don_line:"12 Go : la carte graphique de ce PC",
+ don_cta:"Envie d'aider ? Contactez-moi",don_how:"Pour aider à financer la machine, ou en prêter une, écrivez-moi :",don_write:"Écrire pour soutenir",don_axis:"mémoire nécessaire en 4 bits (Go)",don_line:"32 Go : la mémoire des ordinateurs de ce banc",
  scroll:"Défiler",
  tabs:{overview:"Vue d'ensemble",composite:"Score composite",scores:"Tous les scores",compare:"Comparaisons",next:"À venir",tests:"Les benchmarks",about:"À propos"},
  don_hero:"Envie d'aider ?",
@@ -931,13 +932,13 @@ function drawNut(){
 
 function drawDon(){
  const t=T[L],rows=[["Qwen3-4B",2.5],["gpt-oss-20b",13],["Mistral-Small-3.2",15],["MedGemma-27B",16],["Qwen3-30B-A3B",18],["Qwen3.6-35B-A3B",22],[L==="en"?"70 B class (not tested)":"classe 70 B (non testée)",42],[L==="en"?"120 B class (not tested)":"classe 120 B (non testée)",70]];
- const W=760,rh=30,x0=190,x1=W-40,sx=v=>x0+v/75*(x1-x0),H=40+rows.length*rh,s=svg(W,H);
- rows.forEach(([n,gb],i)=>{const y=14+i*rh,out=gb>12;el(s,"text",{x:x0-10,y:y+13,"text-anchor":"end",class:"lbl"},n);
-  el(s,"rect",{x:x0,y,width:sx(Math.min(gb,12))-x0,height:18,rx:4,fill:"var(--local)",class:"grow",style:`--dl:${i*70}ms`});
-  if(out)el(s,"rect",{x:sx(12),y,width:sx(gb)-sx(12),height:18,rx:4,fill:i>5?"var(--pend)":"var(--dt)",opacity:.85,class:"grow",style:`--dl:${i*70+150}ms`});
+ const W=760,rh=30,x0=190,x1=W-40,sx=v=>x0+v/75*(x1-x0),H=40+rows.length*rh,s=svg(W,H),LIM=32;   // 04/12 (user): the line is the 32 GB of memory of the benchmark machines
+ rows.forEach(([n,gb],i)=>{const y=14+i*rh,out=gb>LIM;el(s,"text",{x:x0-10,y:y+13,"text-anchor":"end",class:"lbl"},n);
+  el(s,"rect",{x:x0,y,width:sx(Math.min(gb,LIM))-x0,height:18,rx:4,fill:"var(--local)",class:"grow",style:`--dl:${i*70}ms`});
+  if(out)el(s,"rect",{x:sx(LIM),y,width:sx(gb)-sx(LIM),height:18,rx:4,fill:"var(--pend)",opacity:.85,class:"grow",style:`--dl:${i*70+150}ms`});
   el(s,"text",{x:sx(gb)+6,y:y+13,class:"val"},gb+(L==="en"?" GB":" Go"))});
- el(s,"line",{x1:sx(12),x2:sx(12),y1:6,y2:H-24,stroke:"var(--ink)","stroke-dasharray":"4 3"});
- el(s,"text",{x:sx(12)+6,y:H-8,class:"val"},t.don_line);
+ el(s,"line",{x1:sx(LIM),x2:sx(LIM),y1:6,y2:H-24,stroke:"var(--ink)","stroke-dasharray":"4 3"});
+ el(s,"text",{x:sx(LIM)+6,y:H-8,class:"val"},t.don_line);
  document.getElementById("c_don").replaceChildren(s);
  document.getElementById("don").innerHTML=t.don.map(([b,p],i)=>`<div class="mini" style="--c:${["var(--dt)","var(--local)","var(--cloud)"][i]}"><b>${b}</b><p>${p}</p></div>`).join("")}
 
