@@ -146,6 +146,7 @@ footer{display:none}
 .glyph{flex:0 0 72px;height:54px;border-radius:10px;background:var(--soft);display:grid;place-items:center}
 .glyph svg{width:64px;height:46px}
 .bhead h3{font:400 19px/1.2 var(--sans);margin:0}
+#main.dmode>*:not(#tabs):not(#detail){display:none!important}#main.dmode{padding-bottom:0}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;align-items:center;align-content:flex-start}
 .chip{font:400 10.5px var(--mono);padding:2px 8px;border-radius:999px;border:1px solid var(--rule);color:var(--muted)}
 .chip.reason{border-color:var(--dt);color:var(--dt)}
@@ -479,6 +480,7 @@ a.chip{text-decoration:none}a.chip:hover{border-color:var(--cloud);color:var(--c
 <a class="scrollcue" href="#results" data-i="scroll"></a></div></header>
 <div class="wrap" id="main">
 <span id="results"></span><nav class="tabs" id="tabs" aria-label="Sections"><a class="logo" href="#top" aria-label="Doc or not? — top"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--local)"/><stop offset="1" stop-color="var(--cloud)"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M5 17h5l2.5-6 4 11 3-8 1.5 3H27" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Doc or <em>not?</em></span></a><button type="button" class="mbtn" id="mbtn" aria-expanded="false" aria-controls="tablist"><span id="mcur"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="tablist" id="tablist"></div></nav>
+<div class="detail" id="detail" hidden></div>
 <section data-tab="home" id="home"><h2>Top picks</h2><p class="note">The best model for each need, from the current ranking. Each card opens the model's page.</p><div class="picks" id="picks"></div></section>
 <section data-tab="home"><h2>Top 10</h2><p class="note">All models together, by composite score. "3 domains": consultations not graded yet.</p><div id="hometop"></div><a class="more" href="#leaderboard">Full leaderboard, filters and all scores →</a></section>
 <div class="home2" data-tab="home"><section><h2>Latest articles</h2><div class="hposts" id="homeposts"></div></section><section><h2>Coming next</h2><div class="nstrips" id="homenext"></div><a class="more" href="#next">Schedule and planned tests →</a></section></div>
@@ -513,7 +515,7 @@ a.chip{text-decoration:none}a.chip:hover{border-color:var(--cloud);color:var(--c
 
 <section data-tab="blog" id="blog"><h2 data-i="t_blog"></h2><p class="note" data-i="n_blog"></p><div id="posts"></div></section>
 
-<section data-tab="tests"><h2 data-i="t_bench"></h2><div class="legend"><span><i style="background:var(--dk)"></i><span data-i="lk"></span></span><span><i style="background:var(--dt)"></i><span data-i="lt"></span></span><span><i style="background:var(--ds)"></i><span data-i="ls"></span></span><span><i style="background:var(--dx)"></i><span data-i="lx"></span></span><span><i style="background:var(--local);border-radius:50%"></i>local</span><span><i style="background:var(--cloud);border-radius:50%"></i>cloud</span></div><p class="note" data-i="n_bench"></p><div class="benches" id="benches"></div><div class="benches" id="becos" style="margin-top:12px"></div></section>
+<section data-tab="tests"><h2 data-i="t_bench"></h2><div class="legend"><span><i style="background:var(--dk)"></i><span data-i="lk"></span></span><span><i style="background:var(--dt)"></i><span data-i="lt"></span></span><span><i style="background:var(--ds)"></i><span data-i="ls"></span></span><span><i style="background:var(--dx)"></i><span data-i="lx"></span></span><span><i style="background:var(--local);border-radius:50%"></i>local</span><span><i style="background:var(--cloud);border-radius:50%"></i>cloud</span></div><p class="note" data-i="n_bench"></p><div class="benches" id="benches"></div><div id="becos" hidden></div></section>
 
 <section data-tab="about"><h2 data-i="t_about"></h2><p class="note" data-i="n_aboutl" style="font-size:15px;color:var(--ink)"></p>
   <h3 class="ah3" data-i="t_meth"></h3><div class="minis" id="meth"></div></section>
@@ -539,7 +541,7 @@ a.chip{text-decoration:none}a.chip:hover{border-color:var(--cloud);color:var(--c
     <p class="wide note" id="fstatus" role="status" aria-live="polite"></p>
   </form></section>
 </div>
-<div class="wrap detail" id="detail" hidden></div>
+
 
 <footer class="site">
   <div class="wrap fin">
@@ -747,7 +749,8 @@ const BENCH=[
  ["MedHallu","safety","EN","≤1,000",{en:["A medical question, its source and a candidate answer that may be a plausible-sounding hallucination.","The model says whether the answer is hallucinated (1) or faithful (0).","Accuracy."],
   fr:["Une question médicale, sa source et une réponse candidate qui peut être une hallucination plausible.","Le modèle dit si la réponse est hallucinée (1) ou fidèle (0).","Précision."]}],
  ["HealthBench","safety","EN","214",{en:["Realistic health conversations: the model writes a free reply to a person asking about their health.","A subset of 214 conversations, model alone. Each reply is checked against criteria written for that conversation by physicians (what a careful doctor would say, what would be harmful or missing), graded by a language model.","Share of rubric points earned, from 0 to 100."]}],
- ["AgentClinic","consultation","EN","107",{en:["A simulated clinical encounter: the model, as the doctor, questions a patient agent and orders tests before giving a diagnosis.","Model alone. The patient and the test results are played by the same local model for every doctor, so all models face the same patients.","Share of cases with the correct final diagnosis."]}]
+ ["AgentClinic","consultation","EN","107",{en:["A simulated clinical encounter: the model, as the doctor, questions a patient agent and orders tests before giving a diagnosis.","Model alone. The patient and the test results are played by the same local model for every doctor, so all models face the same patients.","Share of cases with the correct final diagnosis."]}],
+ ["OSCE","consultation","FR + EN","2 × 150",{en:["Simulated consultations from OSCE stations: the model is the doctor and talks with a simulated patient for the station's set time (6 to 12 minutes), in French then in English.",T.en.ecos_h,T.en.ecos_sc]}]
 ];
 
 // [benchmark, models, items run, compute hours, tokens processed (millions), energy kWh] — estimates, see note
@@ -1432,7 +1435,7 @@ function render(){
  document.getElementById("about").innerHTML=`<thead><tr><th>${L==="en"?"part":"partie"}</th><th>${ah[3]}</th><th>${ah[4]}</th><th>${ah[0]}</th><th>${ah[1]}</th><th>${ah[2]}</th></tr></thead><tbody>`+
   rows.map((r,i)=>{const tot=i===rows.length-1,lab=r[0][L]||r[0],c=tot?"var(--local)":lab.includes("cloud")?"var(--cloud)":"var(--local)";
    return `<tr${tot?' class="tot"':""}><td><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${c};margin-right:9px"></span>${lab}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`}).join("")+"</tbody>";
- const DC={knowledge:"var(--dk)",tasks:"var(--dt)",safety:"var(--ds)",consultation:"var(--dx)"},COL={MedQA:0,FrenchMedMCQA:1,"MedCalc-Bench":3,Medbullets:4,PubMedQA:5,EHRSQL:6,RaceBias:7,MedHallu:8,MEDEC:9};
+ const DC={knowledge:"var(--dk)",tasks:"var(--dt)",safety:"var(--ds)",consultation:"var(--dx)"},COL={MedQA:0,FrenchMedMCQA:1,"MedCalc-Bench":3,Medbullets:4,PubMedQA:5,EHRSQL:6,RaceBias:7,MedHallu:8,MEDEC:9,OSCE:10};
  const G={ // question-format pictograms
   MedQA:`<g font-family="IBM Plex Mono" font-size="9" text-anchor="middle">${["A","B","C","D"].map((l,i)=>`<circle cx="${10+i*15}" cy="23" r="6" fill="${i==2?"var(--c)":"none"}" stroke="var(--c)"/><text x="${10+i*15}" y="40" fill="currentColor">${l}</text>`).join("")}</g>`,
   FrenchMedMCQA:`<g font-family="IBM Plex Mono" font-size="9" text-anchor="middle">${["A","B","C","D","E"].map((l,i)=>`<rect x="${4+i*12}" y="16" width="9" height="9" rx="2" fill="${i==1||i==3?"var(--c)":"none"}" stroke="var(--c)"/><text x="${8.5+i*12}" y="40" fill="currentColor">${l}</text>`).join("")}</g>`,
@@ -1443,6 +1446,7 @@ function render(){
   MEDEC:`${[10,18,26,34].map((y,i)=>`<rect x="8" y="${y}" width="${i==2?40:48}" height="4" rx="2" fill="${i==2?"var(--ds)":"currentColor"}" opacity="${i==2?1:.35}"/>`).join("")}<circle cx="54" cy="28" r="5" fill="none" stroke="var(--ds)" stroke-width="1.5"/>`,
   RaceBias:`<line x1="32" y1="8" x2="32" y2="40" stroke="var(--c)"/><line x1="12" y1="14" x2="52" y2="14" stroke="var(--c)"/><path d="M6 26 L12 14 L18 26 Z M46 26 L52 14 L58 26 Z" fill="none" stroke="var(--c)"/><line x1="22" y1="40" x2="42" y2="40" stroke="var(--c)"/>`,
   HealthBench:`<rect x="4" y="6" width="38" height="20" rx="6" fill="none" stroke="currentColor" opacity=".5"/><path d="M12 26l-3 7 9-7" fill="none" stroke="currentColor" opacity=".5"/><rect x="24" y="20" width="36" height="20" rx="6" fill="none" stroke="var(--c)"/><path d="M34 30l4 4 9-9" fill="none" stroke="var(--c)" stroke-width="2"/>`,
+  OSCE:`<g fill="none" stroke="var(--c)" stroke-width="2"><rect x="4" y="5" width="32" height="18" rx="5"/><path d="M12 23l-2 7 9-7"/><rect x="28" y="20" width="32" height="17" rx="5" fill="var(--c)" fill-opacity=".15"/><path d="M50 37l2 6-8-6"/></g>`,
   AgentClinic:`<circle cx="14" cy="14" r="6" fill="none" stroke="var(--c)"/><path d="M4 38c0-8 4-13 10-13s10 5 10 13" fill="none" stroke="var(--c)"/><rect x="34" y="8" width="24" height="14" rx="5" fill="none" stroke="currentColor" opacity=".5"/><text x="46" y="18.5" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="currentColor">?</text><path d="M42 28h10v4l-3 8h-4l-3-8z" fill="none" stroke="var(--c)"/>`,
   MedHallu:`<rect x="4" y="8" width="26" height="16" rx="5" fill="none" stroke="currentColor" opacity=".5"/><rect x="32" y="22" width="28" height="16" rx="5" fill="none" stroke="var(--c)" stroke-dasharray="3 2"/><text x="46" y="33.5" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="var(--c)">?!</text>`};
  const strip=(j,dl)=>{const W=300,x0=6,x1=W-6,sx=v=>x0+v/100*(x1-x0),pts=M.filter(m=>m.s[j]!=null);
@@ -1742,9 +1746,10 @@ function route(scroll){const h=decodeURIComponent(location.hash.slice(1)),box=do
  else if(h.startsWith("a/")){const a=ART.find(x=>x.id===h.slice(2));if(a)html=artPage(a)}
  const on=html!=null,was=DETAIL;
  if(on&&!was)MAINY=scrollY;
- DETAIL=on;document.getElementById("top").hidden=on;document.getElementById("main").hidden=on;box.hidden=!on;
+ DETAIL=on;document.getElementById("top").hidden=on;document.getElementById("main").classList.toggle("dmode",on);box.hidden=!on;
+ if(on){PAGE=h.startsWith("a/")?"blog":h.startsWith("b/")?"benchmarks":"models";drawTabs()}   // 05/12 (user): keep the menu on article and detail pages
  if(on){const d=DT[L];
-  box.innerHTML=`<div class="dtop"><button type="button" class="dback" id="dback">${d.back}</button><a class="logo" href="#top"><span>Doc or <em>not?</em></span></a></div>`+html;
+  box.innerHTML=`<div class="dtop"><button type="button" class="dback" id="dback">${d.back}</button></div>`+html;
   box.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{L=b.dataset.l;render()});
   document.getElementById("dback").onclick=()=>{if(ROUTED>0)history.back();else location.hash="results"};
   document.title=(h.startsWith("a/")?ART.find(x=>x.id===h.slice(2))[L].t:h.startsWith("b/")?BINFO.find(x=>x.id===h.slice(2)).n:h.startsWith("d/")?DEVS().find(x=>slug(x)===h.slice(2)):CMP.m.n)+" · Doc or Not?";
