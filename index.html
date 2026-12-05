@@ -599,7 +599,7 @@ M.forEach(m=>{m.dom={};for(const d in DOM)m.dom[d]=DOM[d].every(i=>m.s[i]!=null)
   m.comp3=m.comp==null&&["knowledge","tasks","safety"].every(d=>m.dom[d]!=null)?avg([m.dom.knowledge,m.dom.tasks,m.dom.safety]):null});
 
 const T={en:{
- eyebrow:"Independent medical AI benchmark · Dec 2026",
+ eyebrow:"Independent medical AI benchmark",
  title:"Doc or <span class=\"t2i\">not?</span>",
  subt:"A living meta-benchmark of medical AI, in English and French.",
  lede:"AI models that run on your own computer or in the cloud, measured on English and French medical exams, clinical tasks, safety, health conversations and simulated consultations with a patient. Medical images, ECGs and sounds come next.",
