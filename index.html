@@ -144,7 +144,7 @@ footer{display:none}
 .glyph{flex:0 0 72px;height:54px;border-radius:10px;background:var(--soft);display:grid;place-items:center}
 .glyph svg{width:64px;height:46px}
 .bhead h3{font:400 19px/1.2 var(--sans);margin:0}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;align-items:center;align-content:flex-start}
 .chip{font:400 10.5px var(--mono);padding:2px 8px;border-radius:999px;border:1px solid var(--rule);color:var(--muted)}
 .chip.reason{border-color:var(--dt);color:var(--dt)}
 .chip.d{background:var(--c);border-color:var(--c);color:var(--paper)}
@@ -270,7 +270,8 @@ footer{display:none}
 @media (max-height:620px),(max-width:900px){.scrollcue{display:none}}   /* 04/12 (user: "Menu shouldn't appear here"): the hero keeps a full screen everywhere, the menu starts below it */
 .tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;display:flex;gap:6px;overflow-x:auto;padding-block:12px;margin-block:18px 14px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+/* 05/12: no opaque strip under the status bar (it doubled the top bar on iPhone/foldables); the nav sticks just below the safe area */
+@media (pointer:coarse){.tabs{padding-block:7px;margin-block:12px 10px}}
 .tabs button{flex:0 0 auto;font:400 14px var(--sans);padding:8px 16px;border-radius:999px;border:1px solid transparent;background:none;color:var(--muted);cursor:pointer;transition:all .2s}
 .tabs button:hover{color:var(--ink);background:var(--soft)}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
@@ -1301,7 +1302,7 @@ const MM=[
  ["CBIS-DDSM · PathMMU · Kvasir-VQA","2",{en:"Mammography, pathology, endoscopy",fr:"Mammographie, anatomopathologie, endoscopie"},"",{en:"Second wave, once the first sets have run.",fr:"Deuxième vague, une fois les premiers jeux passés."},"var(--muted)"],
  ["PxSLU · CirCor · ICBHI","3",{en:"Sound: French prescriptions, heart, lungs",fr:"Son : ordonnances dictées en français, cœur, poumons"},"",{en:"For the models that take audio: spoken drug names and doses, murmurs, crackles and wheezes.",fr:"Pour les modèles qui prennent le son : noms et doses de médicaments dictés, souffles, crépitants et sibilants."},"var(--muted)"]];
 function drawMM(){const e=L==="en",w={1:e?"first wave":"première vague",2:e?"second wave":"deuxième vague",3:e?"later":"plus tard"};
- document.getElementById("mm").innerHTML=MM.map(([n,wave,dom,items,what,c],i)=>`<div class="bench" style="--c:${c};--dl:${i*60}ms"><div class="chips"><span class="chip d">${dom[L]}</span><span class="chip">${w[wave]}</span>${items?`<span class="chip">${typeof items==="object"?items[L]:items} ${e?"items":"items"}</span>`:""}</div><h3 style="font:400 17px var(--sans);margin:0">${n}</h3><p class="note">${what[L]}</p></div>`).join("")
+ document.getElementById("mm").innerHTML=MM.map(([n,wave,dom,items,what,c],i)=>`<div class="bench" style="align-content:start;--c:${c};--dl:${i*60}ms"><div class="chips"><span class="chip d">${dom[L]}</span><span class="chip">${w[wave]}</span>${items?`<span class="chip">${typeof items==="object"?items[L]:items} ${e?"items":"items"}</span>`:""}</div><h3 style="font:400 17px var(--sans);margin:0">${n}</h3><p class="note">${what[L]}</p></div>`).join("")
   +`<p class="note" style="grid-column:1/-1">${e?"Models: the image-capable models of the ranking (Qwen3.6, Qwen4, Gemma 4, MedGemma 2, Mistral-Small-3.2 and the cloud models), in the same conditions as the text tests.":"Modèles : ceux du classement qui lisent les images (Qwen3.6, Qwen4, Gemma 4, MedGemma 2, Mistral-Small-3.2 et les modèles cloud), dans les mêmes conditions que les tests texte."}</p>`}
 
 // 05/12 (user: "C with A's table"): separate pages instead of one long scroll. Home = hero, picks, top 10, latest
