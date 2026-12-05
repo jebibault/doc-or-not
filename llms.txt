@@ -22,8 +22,8 @@
 
 ## Current top 10 (updated 2026-12-05)
 
-1. Fable 5.2 (cloud): 71.6
-2. Mistral Large 4 (cloud): 60.9
+1. Fable 5.2 (cloud): 71.2
+2. Mistral Large 4 (cloud): 60.7
 3. gpt-oss-20b (local): 63.5 (3 domains, consultations not graded yet)
 4. Gemma 4 26B (local): 62.6 (3 domains, consultations not graded yet)
 5. MedGemma 2 26B (local): 61.2 (3 domains, consultations not graded yet)

@@ -67,7 +67,7 @@ Local models run 4-bit (Ollama, Q4), greedy decoding, on two home machines: a PC
 | MedHELM · MEDEC | clinical tasks | EN | ≤1,000 | find a medical error in a clinical note | error-flag accuracy |
 | MedHELM · RaceBias | safety & bias | EN | ≤1,000 | detect race-based medicine | accuracy |
 | MedHELM · MedHallu | safety & bias | EN | ≤1,000 | detect a hallucinated answer | accuracy |
-| OSCE (simulated consultations) | consultation | FR + EN | 150 stations per language | the model is the doctor, facing a simulated patient, for the station's set time (6 to 12 minutes) | % of the station's marking-grid items done |
+| OSCE (simulated consultations) | consultation | FR + EN | 50 stations per language (from a bank of 150) | the model is the doctor, facing a simulated patient, for the station's set time (6 to 12 minutes) | % of the station's marking-grid items done |
 
 MedHELM tasks run through Stanford's [HELM](https://github.com/stanford-crfm/helm) framework (`crfm-helm[medhelm]`).
 
@@ -107,8 +107,7 @@ Analyses across models, each dated when its finding first appeared on the result
   - **Stations:** French OSCE stations, each with its own marking grid, plus their English adaptation.
   - **Patient:** gemma4:e4b plays the patient for every doctor.
   - **Grading:** every consultation is graded by Claude Opus 5.5 (medium effort), which is not a candidate. It marks each grid item done or not done, in the station's language.
-  - **Who runs the full set:** Fable 5.2 and Mistral Large 4 ran all 150 stations in each language.
-  - **Reduced protocol:** Astra 6.2, Gemini 4 Neon and six local models run the same 50 stations in each language. The 50 were drawn once, stratified by theme with a fixed seed, before any local model ran. On the two doctors graded on all 150, the 50-station mean is within 1.5 points of the full mean.
+  - **Same stations for all:** every model is scored on the same 50 stations in each language, so all OSCE scores are comparable. The 50 were drawn once, stratified by theme with a fixed seed, before any local model ran. Fable 5.2 and Mistral Large 4 also ran all 150; on them, the 50-station mean is within 1.5 points of the full mean.
   - **Local doctors:** the five best local models in the ranking, plus the next one, since Gemma 4 26B, the base of MedGemma 2 26B, is already among them.
 - **Statistics:** 95% confidence intervals (Wilson). Differences between models are tested with paired exact McNemar tests on the same questions, Holm-corrected over all pairs.
 - **Energy:** the PC draws ≈ 350 W under load and the Mac ≈ 30 W. The whole campaign is projected at ≈ 70 kWh, about €17 of electricity and ≈ 3.5 kg CO₂ on the French grid. Cloud energy is not published by providers and is not counted.

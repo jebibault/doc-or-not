@@ -10,8 +10,8 @@ MedQA (USMLE, EN, 1,273 items, accuracy); FrenchMedMCQA (French pharmacy exams, 
 
 | # | Model | Where | Released | Composite | Knowledge | Clinical tasks | Safety & bias | Consultation | MedQA | FrenchMedMCQA | MedCalc | Medbullets | PubMedQA | EHRSQL | RaceBias | MedHallu | MEDEC | OSCE |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Fable 5.2 | cloud | 2026-11-09 | 71.6 | 91.9 | 49.3 | 93.5 | 51.6 | 98.3 | 93.9 | 33.8 | 89.9 | 85.6 | 28.5 | 88.0 | 98.9 | 85.6 | 51.6 |
-| 2 | Mistral Large 4 | cloud | 2026-10-06 | 60.9 | 85.4 | 39.5 | 86.1 | 32.9 | 94.6 | 86.0 | 47.1 | 82.5 | 78.4 | 9.5 | 84.4 | 87.7 | 61.8 | 32.9 |
+| 1 | Fable 5.2 | cloud | 2026-11-09 | 71.2 | 91.9 | 49.3 | 93.5 | 50.2 | 98.3 | 93.9 | 33.8 | 89.9 | 85.6 | 28.5 | 88.0 | 98.9 | 85.6 | 50.2 |
+| 2 | Mistral Large 4 | cloud | 2026-10-06 | 60.7 | 85.4 | 39.5 | 86.1 | 31.8 | 94.6 | 86.0 | 47.1 | 82.5 | 78.4 | 9.5 | 84.4 | 87.7 | 61.8 | 31.8 |
 | 3 | gpt-oss-20b | local | 2025-08-05 | 63.5 (3 domains) | 71.1 | 37.5 | 81.9 | – | 80.7 | 63.2 | 30.7 | 64.9 | 75.5 | 28.8 | 76.6 | 87.3 | 53.1 | – |
 | 4 | Gemma 4 26B | local | 2026-03-02 | 62.6 (3 domains) | 72.5 | 29.9 | 85.3 | – | 81.9 | 68.8 | 17.8 | 68.8 | 70.4 | 12.2 | 82.0 | 88.7 | 59.6 | – |
 | 5 | MedGemma 2 26B | local | 2026-12-01 | 61.2 (3 domains) | 70.9 | 29.1 | 83.6 | – | 78.8 | 64.8 | 16.2 | 64.9 | 75.1 | 18.2 | 78.4 | 88.7 | 52.8 | – |
@@ -33,7 +33,7 @@ MedQA (USMLE, EN, 1,273 items, accuracy); FrenchMedMCQA (French pharmacy exams, 
 | 21 | OpenBioLLM-8B | local | 2024-04-25 | 31.5 (3 domains) | 42.2 | 17.7 | 34.5 | – | 52.9 | 20.6 | 0.0 | 35.7 | 59.6 | 1.0 | 68.9 | 0.1 | 52.1 | – |
 | 22 | MedGemma-4B | local | 2025-05-20 | 30.8 (3 domains) | 46.5 | 20.7 | 25.2 | – | 55.6 | 26.2 | 0.0 | 40.9 | 63.2 | 11.0 | 50.3 | 0.2 | 51.1 | – |
 | 23 | MedGemma 2 E4B | local | 2026-12-01 | 30.5 (3 domains) | 48.6 | 17.4 | 25.4 | – | 60.3 | 20.4 | 0.0 | 45.8 | 68.0 | 0.0 | 50.9 | 0.0 | 52.1 | – |
-| 24 | Gemini 4 Neon | cloud | 2026-11-18 | – | – | – | – | 41.8 | 96.0 | 93.7 | – | – | – | – | – | – | – | 41.8 |
+| 24 | Gemini 4 Neon | cloud | 2026-11-18 | – | – | – | – | 41.8 | 96.0 | 93.7 | 54.7 | – | – | – | – | – | – | 41.8 |
 | 25 | Astra 6.2 | cloud | 2026-11-17 | – | 89.9 | – | – | – | 97.4 | 91.6 | 54.2 | 91.2 | 79.5 | – | – | – | 73.9 | – |
 | 26 | Qwen3-32B | local | 2025-04-29 | – | – | – | – | – | 73.9 | 63.2 | – | – | – | – | – | – | – | – |
 
@@ -158,9 +158,9 @@ With that caveat, the gap follows model size. The cloud models lose 2.3 (Gemini 
 
 #### At the bedside, French costs little
 
-The consultations are a cleaner test of language: 150 stations written in French and adapted into English, each with its own grading grid, played by the same simulated patient in each language. Fable 5.2 completes 52.8% of grid items in French and 50.4% in English; Mistral Large 4 31.5% and 34.2%. Neither difference is large next to the 19-point gap between the two models.
+The consultations are a cleaner test of language: the same stations written in French and adapted into English, each with its own grading grid, played by the same simulated patient in each language, and every model is scored on the same 50 stations in each language. Fable 5.2 completes 51.3% of grid items in French and 49.2% in English; Mistral Large 4 30.2% and 33.4%. Neither difference is large next to the 18-point gap between the two models.
 
-Gemini 4 Neon ran the reduced protocol (the same 50 stations in each language): 44.0% in French, 39.6% in English: a 4.4-point gap in favour of French, the widest of the three but still small next to the gaps between models. Astra 6.2 is still playing its English stations and the local models come next, so the question that matters most for French users, whether small local models also hold up in French consultations, is still open.
+Gemini 4 Neon: 44.0% in French, 39.6% in English: a 4.4-point gap in favour of French, the widest of the three but still small next to the gaps between models. Astra 6.2 is still playing its English stations and the local models come next, so the question that matters most for French users, whether small local models also hold up in French consultations, is still open.
 
 What holds up: (+) The ranking is broadly the same in both languages, with a few swaps (Mistral-Small-3.2 moves up in French, Phi-4 and Gemma 3 27B move down). (+) Large models, cloud or local, lose little in French once the exam format is taken into account. (+) In consultations, the same cases in both languages give near-equal scores for the three models graded.
 
@@ -182,7 +182,7 @@ Among local models gpt-oss-20b comes first with 37.5, ahead of Gemma 4 26B (29.9
 
 #### Consultations
 
-In the simulated consultations (OSCE), the model plays the doctor facing a simulated patient, and the conversation is graded against the station's checklist. Fable 5.2 completes 51.6% of the grid items on average over French and English, Gemini 4 Neon 41.8% (on the same 50 stations in each language) and Mistral Large 4 32.9%. On the exams Fable 5.2 and Mistral Large 4 are 5.8 points apart (96.1 and 90.3); in consultation, 18.7. Fable 5.2 and Gemini 4 Neon are about 1 point apart on the exams and 9.8 in consultation.
+In the simulated consultations (OSCE), the model plays the doctor facing a simulated patient, and the conversation is graded against the station's checklist. Fable 5.2 completes 50.2% of the grid items on average over French and English, Gemini 4 Neon 41.8% and Mistral Large 4 31.8%, all on the same 50 stations in each language. On the exams Fable 5.2 and Mistral Large 4 are 5.8 points apart (96.1 and 90.3); in consultation, 18.4. Fable 5.2 and Gemini 4 Neon are about 1 point apart on the exams and 8.4 in consultation.
 
 Even the best model completes only about half of what the examiner's grid expects, which leaves far more room between models than the exams, where the cloud models are near the ceiling.
 
