@@ -40,6 +40,180 @@ MedQA (USMLE, EN, 1,273 items, accuracy); FrenchMedMCQA (French pharmacy exams, 
 
 ## Blog articles
 
+### Medical vs general models: the specialist no longer wins
+
+Analysis, published 2026-12-05, updated 2026-12-05.
+
+Six medical models in this benchmark can be set against a general model of the same size, four of them against the very model they were built from. Only one of the six scores higher than its general counterpart, and it is the oldest pairing. In 2026 the general models improved faster than the medical versions built on them.
+
+#### Pair by pair
+
+The fairest test of medical training is a model against its own base: same architecture, same size, same memory, one extra round of training on medical text. Four such pairs were tested. MedGemma-27B (May 2025) beats its base Gemma 3 27B by 5.9 points on the mean of the two exams (64.9 against 59.0). The three others go the wrong way: OpenBioLLM-8B trails Llama 3 8B by 4.5 points, MedGemma 2 26B trails Gemma 4 26B by 3.5, and MedGemma 2 E4B trails Gemma 4 E4B by 8.4.
+
+Two more pairs compare models of the same size from different families. MedGemma-27B stays 1.7 points behind Mistral-Small-3.2 (24 B), and MedGemma-4B is 2.2 points behind Qwen3-4B. BioMistral-7B, the oldest medical model here (February 2024), has the lowest exam score of all, 31.0, but its base model was not tested, so it has no pair.
+
+#### MedGemma 2 26B against every general model
+
+Every model answers the same questions, so each comparison can be paired: an exact McNemar test counts only the questions where the two models disagree, and the p-values are Holm-corrected for the number of comparisons. On MedQA, seven general models score significantly higher than MedGemma 2 26B (78.8%): the four cloud models, by 16 to 20 points, then Qwen3.6 (+7.0), Qwen4 (+6.4) and Gemma 4 26B (+3.1, p = 0.003). gpt-oss-20b (+1.9) and Qwen3-30B-A3B (−2.1) cannot be told apart from it. Every other general model run locally scores significantly lower, from Mistral-Small-3.2 (−7.2) down to Mistral Nemo (−23.8).
+
+On the French exams the picture is flatter: only the cloud models are significantly ahead. Qwen3.6 (+4.8), Gemma 4 26B (+4.0) and Qwen4 (+2.2) lead without reaching significance after correction, and gpt-oss-20b, Qwen3-30B-A3B and Mistral-Small-3.2 are within 3.2 points. MedGemma 2 is competitive for its memory class in French, but it is not the best model you can fit in 16 GB.
+
+#### Beyond the exams
+
+The clinical tasks do not rescue the medical models. MedGemma 2 26B and Gemma 4 26B are level on the mean of MedCalc, EHRSQL and MEDEC (29.1 against 29.9): MedGemma writes better database queries over patient records (18.2 against 12.2 on EHRSQL) and does worse at finding errors in clinical notes (52.8 against 59.6 on MEDEC). On RaceBias the base model is ahead (82.0 against 78.4).
+
+The small medical models share one weakness with small general ones: MedGemma-4B, MedGemma 2 E4B and OpenBioLLM-8B score close to zero on MedHallu, the hallucination test, but so does Gemma 4 E4B. At this size the failure is in following the answer format, not in medicine, and it should not be read as an effect of medical training.
+
+What holds up: (+) The comparisons are paired: same questions, same prompts, same 4-bit setting, so the differences are not noise between test sets. (+) The pattern holds across generations: medical training helped Gemma 3 27B (+5.9) but costs points on Llama 3 8B, Gemma 4 E4B and Gemma 4 26B. (+) On MedQA, MedGemma 2 26B is significantly behind three general models that fit the same or a slightly larger machine (Gemma 4 26B, Qwen3.6, Qwen4).
+
+Caveats: (−) Text only. MedGemma's main selling point includes images, which the multimodal track will test; nothing here says the medical versions are worse at reading an X-ray. (−) A medical fine-tune could still help on tasks not measured here, such as writing in a hospital's own style. (−) Six pairs, four of them with the true base model, is a small sample. (−) The local models' consultations (OSCE) are not graded yet and may change the picture for MedGemma 2.
+
+Bottom line: On text, a medical label is no longer a shortcut. In 2025 medical training still added points to a weaker base; in 2026 the general models improved faster, and the medical versions built on them now score lower on the exams and no better on clinical tasks. For a local model on medical text, take the strongest general model your memory allows, and treat medical fine-tunes as candidates to test, not as defaults.
+
+### English vs French: the exam gap is mostly a small-model problem
+
+Analysis, published 2026-12-05, updated 2026-12-05.
+
+Every model scores lower on the French exams than on the American one, from 2 points for the best cloud models to 40 for the smallest local ones. Part of that gap comes from the test, not the language. In the simulated consultations, where the French and English stations are the same cases, the two cloud models graded so far lose almost nothing in French.
+
+#### What the exam gap measures
+
+The two exams differ in more than language. MedQA asks for one answer among four or five options. FrenchMedMCQA, built from French pharmacy exams, has one to five correct answers among five, and a question counts only if all of them are found. Partial credit (Hamming score) tells a gentler story: Fable 5.2 goes from 97.0 to 93.9 when exact match is required, Qwen3.6 from 84.5 to 69.6. The gap between MedQA and FrenchMedMCQA mixes language, subject (pharmacy weighs heavily) and format, so its size says more than its existence.
+
+With that caveat, the gap follows model size. The cloud models lose 2.3 (Gemini 4 Neon) to 8.6 points (Mistral Large 4). The larger local models lose 10 to 18: Mistral-Small-3.2 10.0, Gemma 4 26B 13.1, MedGemma 2 26B 14.0, Qwen3.6 16.2, gpt-oss-20b 17.5, Qwen4 18.2. Below 10 GB the gap widens to 20 to 40 points, with MedGemma 2 E4B (39.9), Llama 3 8B (38.5) and Qwen3-4B (35.0) the furthest below the line. Mistral-Small-3.2, from a French company, has the smallest gap of any local model.
+
+#### At the bedside, French costs little
+
+The consultations are a cleaner test of language: 150 stations written in French and adapted into English, each with its own grading grid, played by the same simulated patient in each language. Fable 5.2 completes 52.8% of grid items in French and 50.4% in English; Mistral Large 4 31.5% and 34.2%. Neither difference is large next to the 19-point gap between the two models.
+
+Only these two cloud models have run and been graded on all 300 stations. Astra 6.2 and Gemini 4 Neon ran the reduced protocol (the same 50 stations in each language) and the local models come next, so the question that matters most for French users, whether small local models also hold up in French consultations, is still open.
+
+What holds up: (+) The ranking is broadly the same in both languages, with a few swaps (Mistral-Small-3.2 moves up in French, Phi-4 and Gemma 3 27B move down). (+) Large models, cloud or local, lose little in French once the exam format is taken into account. (+) In consultations, the same cases in both languages give near-equal scores for the two models graded.
+
+Caveats: (−) MedQA and FrenchMedMCQA are different exams; the gap is not a pure language effect. (−) Only two graded models in the consultation comparison, both cloud. (−) Consultations are graded by a language model (Claude Opus 5.5), without physician validation yet.
+
+Bottom line: Language is a real cost only for small models. The larger local models keep roughly their rank in French, and the cloud models are close to bilingual. If you work in French on a small machine, look at the French scores, not the English ones: below 10 GB, the English exam overstates what you will get by 20 points or more.
+
+### Size and knowledge: newer beats bigger
+
+Analysis, published 2026-12-05, updated 2026-12-05.
+
+On a home computer, memory is the limit. Across the local models, more gigabytes do buy more medical knowledge, but the model's generation matters more: Gemma 4 26B scores 16 points higher than Gemma 3 27B in the same 16 to 17 GB.
+
+#### Knowledge per gigabyte
+
+The exam score here is the mean of MedQA and FrenchMedMCQA. Under 6 GB, no local model passes 50; the best is Gemma 4 E4B (48.7, 5 GB). At 9 GB, Phi-4 reaches 60.8. From 13 to 22 GB the best models reach 72 to 78: gpt-oss-20b 72.0 in 13 GB, Gemma 4 26B 75.3 in 16 GB, Qwen3.6 77.7 in 22 GB.
+
+Two comparisons at nearly equal memory show how much the generation matters. Gemma 3 27B (March 2025) and Gemma 4 26B (March 2026) take 17 and 16 GB; the newer one scores 75.3 against 59.0. Qwen3-30B-A3B (July 2025) and Qwen3.6 (April 2026) share the same layout; 18 against 22 GB, 69.2 against 77.7. Qwen4 goes the other way: its file is 36 GB, 14 more than Qwen3.6, for 1.6 points less.
+
+#### Parameters used per word
+
+Mixture-of-experts models (hollow dots) store many parameters but use only a few for each word: Qwen3.6 holds 35 B and computes about 3 B per word. Memory follows the total; speed, and largely cost, follow the active part. Plotted against active parameters, Qwen3.6 with 3 B beats every dense model of 12 to 27 B. Mistral Large 4, with about 50 B active out of 1,050 B, reaches 90.3. Fable 5.2 and Astra 6.2 do not publish their size and are left out.
+
+This does not prove that experts beat dense layers. In this benchmark every mixture-of-experts model dates from mid-2025 or later, and most dense ones are older, so architecture and release date are tangled. What the data do show is that a model computing 3 B parameters per word in 2026 knows more medicine than a 27 B dense model from early 2025.
+
+What holds up: (+) Same hardware, same 4-bit setting and same questions for every local model; memory is the real size of the files used. (+) Equal-memory pairs from the same developer (Gemma 3 and Gemma 4, Qwen3 and Qwen3.6) isolate the effect of the newer generation. (+) A clear practical rule: within a memory budget, the newest strong model usually wins.
+
+Caveats: (−) Architecture and release date are confounded: all mixture-of-experts models here are recent. (−) Exams only; size may matter differently for clinical tasks and consultations. (−) The large open models (70 to 120 B) do not fit on the benchmark's machines and are missing from the top of the curve.
+
+Bottom line: Bigger helps, but newer helps more. For a local medical assistant, start from your memory budget and take the most recent strong model that fits: in 16 GB today that is Gemma 4 26B, in 22 GB Qwen3.6. Size alone is not worth paying for: Qwen4 needs 36 GB for slightly less than Qwen3.6 delivers in 22.
+
+### Local vs cloud: a gap of 13 to 20 points on medical exams
+
+Analysis, published 2026-12-05, updated 2026-12-05.
+
+The models you can run on your own computer have improved quickly: the best local exam score rose from 60.8 at the end of 2024 to 77.7 in April 2026. The cloud models released this autumn moved too, and now sit between 90 and 96.
+
+#### The gap today
+
+On the mean of the American and French exams, Fable 5.2 scores 96.1, Gemini 4 Neon 94.8, Astra 6.2 94.5 and Mistral Large 4 90.3. The best local models are Qwen3.6 (77.7), Qwen4 (76.1) and Gemma 4 26B (75.3). Between the best local model and the cloud models the distance is 12.6 to 18.4 points; between Qwen4 and Fable 5.2 it is 20.
+
+The gap is widest in French: on FrenchMedMCQA the cloud models score 86 to 94, the local models 70 at best. On MedQA alone it is narrower (85.8 against 94.6 to 98.3).
+
+#### How fast local models catch up
+
+Taking the best local model available at each date: Phi-4 (December 2024) 60.8, gpt-oss-20b (August 2025) 72.0, Qwen3.6 (April 2026) 77.7. That is about 17 points in 16 months on hardware that did not change. Qwen4 (December 2026) did not move the line.
+
+The cloud scores are close to the ceiling of these exams: Fable 5.2 answers 98.3% of MedQA correctly. Exams can no longer separate the cloud models from one another, and the remaining gap is better measured on clinical tasks and consultations, where even the best cloud model completes only about half of the grid items.
+
+What holds up: (+) Same questions and scoring for local and cloud models; cloud models are called through their own interfaces at medium reasoning. (+) The local trend uses models run on the same PC and Mac with the same settings, so the progress is not a hardware effect. (+) A 13-point gap is large in practice: it separates a model that misses about one exam question in five from one that misses one in twenty.
+
+Caveats: (−) Local models are limited to what fits in 12 to 32 GB at 4 bits; the large open-weight models, which may close much of the gap, could not be tested. (−) 4-bit quantization costs local models some accuracy against their full-precision versions. (−) Public exam questions may have been seen in training, which would favour models trained on the most data; the size of that effect is unknown. (−) Cloud model sizes are undisclosed, and providers can change a model behind the same name.
+
+Bottom line: The cloud is still clearly ahead on medical knowledge, by 13 to 20 points. Local models are closing in at a steady pace but are not there yet. If privacy requires a local model, choose it knowing it will miss about one exam question in five, against one in twenty for the best cloud models.
+
+### Exams vs clinical work: knowing the answers is not doing the job
+
+Analysis, published 2026-12-05, updated 2026-12-05.
+
+A high exam score does not predict how well a model computes a clinical score, queries a patient record or runs a consultation. Among local models the exam leader is not the task leader, and between two cloud models a 6-point exam gap becomes a 19-point gap in consultation.
+
+#### Clinical tasks
+
+The clinical-task domain is the mean of three MedHELM tests: MedCalc-Bench (compute a clinical score or dose from a patient note), EHRSQL (write a database query over health records) and MEDEC (find and correct an error in a clinical note). Scores are low everywhere: Fable 5.2 leads with 49.3, Mistral Large 4 follows with 39.5.
+
+Among local models gpt-oss-20b comes first with 37.5, ahead of Gemma 4 26B (29.9), MedGemma 2 26B (29.1) and Qwen3.6 (27.1), although Qwen3.6 has the best exam score. The difference comes from the two tasks that require working rather than recalling: gpt-oss-20b reasons in writing before it answers, and scores 30.7 on MedCalc and 28.8 on EHRSQL against 16.7 and 8.6 for Qwen3.6. On EHRSQL it matches Fable 5.2 (28.5).
+
+#### Consultations
+
+In the simulated consultations (OSCE), the model plays the doctor facing a simulated patient, and the conversation is graded against the station's checklist. Fable 5.2 completes 51.6% of the grid items on average over French and English, Mistral Large 4 32.9%. On the exams they are 5.8 points apart (96.1 and 90.3); in consultation, 18.7.
+
+Even the best model completes only about half of what the examiner's grid expects, which leaves far more room between models than the exams, where the cloud models are near the ceiling.
+
+What holds up: (+) The clinical tasks are public MedHELM tests run through Stanford's own HELM framework, the same way for every model. (+) The consultation gap between Fable 5.2 and Mistral Large 4 is three times their exam gap, over 300 stations each. (+) The tasks reward the reasoning model: gpt-oss-20b, mid-table on the exams, is the best local model at clinical work.
+
+Caveats: (−) Consultations are graded by Claude Opus 5.5, and Fable 5.2 also comes from Anthropic: a grader can favour models like itself. A second grader and physician review would settle it. (−) Only two models have graded consultations so far; the local models come next. (−) Some task scores are partly format failures (Qwen4 on MedCalc, small models at 0), not only clinical errors. (−) Astra 6.2's EHRSQL run failed and is being redone, so it has no task score yet.
+
+Bottom line: Exams are necessary but not sufficient. They rank models well on knowledge and much less well on the work a clinician does with it. When choosing a model for a clinical tool, look at the task and consultation scores, not the exam score: among local models, that points to gpt-oss-20b for calculations and structured data, even though three local models know more.
+
+### Speed and energy: the fastest strong local model is also the most accurate
+
+Analysis, published 2026-12-05, updated 2026-12-05.
+
+Timed on the benchmark's PC (12 GB graphics card), Qwen3.6 answers a French exam question in half a second and gives 100 correct answers for about 7 watt-hours. Reasoning and dense models cost far more for no better score.
+
+#### Seconds per question
+
+Six local models were timed on the same 622 French questions, model alone, one run each. Qwen3-4B is the fastest (0.14 s) but scores 25.6. Qwen3.6 takes 0.49 s for 69.6, the best French score of the six. gpt-oss-20b takes 1.68 s, more than three times as long, because it writes out its reasoning first, and scores 63.2. Qwen3-30B-A3B (2.5 s), Mistral-Small-3.2 (3.0 s) and MedGemma-27B (4.1 s) are slower still and score lower.
+
+The 12 GB card explains part of the order. Models that do not fit spill onto the processor; for a dense 27 B model like MedGemma-27B, every word then goes through all the weights. Qwen3-30B-A3B has the same mixture-of-experts layout as Qwen3.6 yet took five times longer, which the architecture alone does not explain: single runs like these give orders of magnitude, not precise ratios.
+
+#### Energy per correct answer
+
+Multiplying the measured time by the PC's draw under load (about 350 W) gives the energy for 100 correct French answers: about 5 Wh for Qwen3-4B, 7 Wh for Qwen3.6, 26 Wh for gpt-oss-20b, 39 Wh for Qwen3-30B-A3B, 47 Wh for Mistral-Small-3.2 and 70 Wh for MedGemma-27B. Between Qwen3.6 and MedGemma-27B there is a factor of ten.
+
+These are small amounts: 7 Wh is less than half a smartphone battery charge. They matter when a model answers thousands of questions a day, and they show that on the same machine, models differ as much in efficiency as in accuracy.
+
+What holds up: (+) All timings on the same PC, same questions, model alone, nothing else running. (+) Energy is derived from measured time with a stated assumption (350 W), so it can be recomputed with another figure. (+) The best accuracy and the best efficiency meet in Qwen3.6, which makes the choice easy on this kind of machine.
+
+Caveats: (−) One run per model and six models: indicative, not precise. (−) 350 W is an estimate for the whole PC under load, not a metered value. (−) Results are specific to a 12 GB card; on a Mac with shared memory or a larger card the order could change. (−) Cloud models are not comparable: their time depends on the provider's load and their energy is not published.
+
+Bottom line: On a consumer PC, speed and energy vary tenfold between models of similar quality, and the most accurate model of the six, Qwen3.6, is also the fastest among the strong ones. Reasoning before answering (gpt-oss-20b) triples the time without helping on exam questions, though it pays off on calculations. Dense models of 24 to 27 B are the worst fit for a 12 GB card.
+
+### Calibration: which models know when they are wrong?
+
+Analysis, published 2026-12-05, updated 2026-12-05.
+
+A model that says it is 90% sure should be right 90% of the time. Of 20 local models measured on MedQA, two come close: Qwen4 and Qwen3.6. All the others are overconfident, some by more than 30 points, and medical training does not reliably help.
+
+#### How it is measured
+
+For each MedQA question, a local model gives a probability to each answer letter before writing anything. Grouping the answers by that confidence and checking how many in each group are right gives a reliability curve; a perfect model follows the diagonal. The expected calibration error (ECE) is the average distance from the diagonal, weighted by the number of answers. Cloud models and gpt-oss-20b do not return these probabilities and are not included.
+
+#### What the curves show
+
+Qwen4 (ECE 2.9) and Qwen3.6 (4.0) are well calibrated: when they are 98% sure, they are right 96% of the time. The next best, Mistral-Small-3.2, is already at 14.7. Gemma 4 26B and MedGemma 2 26B (16.3 each) are 98 to 99% sure of answers that are right 84 to 85% of the time.
+
+The worst are small or older models that are almost always sure of themselves: MedGemma-4B (ECE 38.4) is on average 94% confident for 56% accuracy, Qwen3-4B (35.0) 95% for 60%, Gemma 3 12B (33.0) 96% for 63%. The change within the Qwen family is striking: Qwen3-30B-A3B (July 2025) had an ECE of 20.3, Qwen3.6 nine months later 4.0, with a similar layout and size.
+
+Medical training does not consistently improve calibration: MedGemma 2 26B is exactly as overconfident as its base Gemma 4 26B, MedGemma-27B (20.3) is better than its base Gemma 3 27B (28.3), and MedGemma-4B is the least calibrated model of all.
+
+What holds up: (+) 1,273 questions per model, using the full probability over the answer letters rather than a stated confidence. (+) The separation is large: two models are clearly calibrated and the rest clearly are not. (+) Calibration is distinct from accuracy: Qwen4 and Gemma 4 26B are 3 points apart on MedQA but 13 apart in calibration error.
+
+Caveats: (−) These are internal probabilities on the first word; what a model writes in a chat ("I am fairly sure") is a different thing and was not measured. (−) Multiple-choice only; calibration on open questions can differ. (−) 4-bit quantization may shift calibration slightly compared with the full models.
+
+Bottom line: Calibration is rare and valuable. Only Qwen4 and Qwen3.6 can be trusted when they signal doubt; for every other local model, a confident answer means little. For a clinical tool that should send uncertain answers for human review, these are the only two local models here that make it possible.
+
 ### Qwen4: the same exam score as Qwen3.6, a better sense of its own limits, and a much heavier file
 
 Published 2026-12-04 (model release day), updated 2026-12-05. Verdict: +.

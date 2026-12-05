@@ -10,6 +10,13 @@
 
 ## Blog
 
+- [Medical vs general models: the specialist no longer wins](https://docornot.org/blog-medical-vs-general.html) (2026-12-05, analysis)
+- [English vs French: the exam gap is mostly a small-model problem](https://docornot.org/blog-english-vs-french.html) (2026-12-05, analysis)
+- [Size and knowledge: newer beats bigger](https://docornot.org/blog-size-and-knowledge.html) (2026-12-05, analysis)
+- [Local vs cloud: a gap of 13 to 20 points on medical exams](https://docornot.org/blog-local-vs-cloud.html) (2026-12-05, analysis)
+- [Exams vs clinical work: knowing the answers is not doing the job](https://docornot.org/blog-exams-vs-clinical-work.html) (2026-12-05, analysis)
+- [Speed and energy: the fastest strong local model is also the most accurate](https://docornot.org/blog-speed-and-energy.html) (2026-12-05, analysis)
+- [Calibration: which models know when they are wrong?](https://docornot.org/blog-calibration.html) (2026-12-05, analysis)
 - [Qwen4: the same exam score as Qwen3.6, a better sense of its own limits, and a much heavier file](https://docornot.org/blog-qwen4.html) (2026-12-04, verdict +)
 - [MedGemma 2: a clear step up from MedGemma, and still a step behind the general model it is built on](https://docornot.org/blog-medgemma-2.html) (2026-12-01, verdict −)
 

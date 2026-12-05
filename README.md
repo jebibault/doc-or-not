@@ -82,6 +82,16 @@ One article per new model on the results page (Blog tab), dated on the model's r
 - 1 December 2026: MedGemma 2, a clear step up from MedGemma, still behind its base Gemma 4 on text (verdict: −).
 - 4 December 2026: Qwen4, the same exam score as Qwen3.6, better calibrated, a much heavier file (verdict: +).
 
+Analyses across models (5 December 2026), each with its interactive figures (these replace the comparison charts that were on the Models page):
+
+- Medical vs general models: the specialist no longer wins.
+- English vs French: the exam gap is mostly a small-model problem.
+- Size and knowledge: newer beats bigger.
+- Local vs cloud: a gap of 13 to 20 points on medical exams.
+- Exams vs clinical work: knowing the answers is not doing the job.
+- Speed and energy: the fastest strong local model is also the most accurate.
+- Calibration: which models know when they are wrong?
+
 ## Method
 
 - **Multiple choice, local models:** the option letter with the highest first-token log-probability after `Answer:` (MedQA), or the letters written after `Réponse :` (FrenchMedMCQA). `qcm_app.py`
