@@ -354,7 +354,7 @@ table.about th,table.about td{padding:8px 10px;border-bottom:1px solid var(--rul
 table.about th:first-child,table.about td:first-child{text-align:left}
 table.about thead th{font:400 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 [data-i=n_aboutl] a{color:var(--cloud)}
-.tfig{margin:22px 0 6px}.tfig .xc{margin-top:4px;max-width:760px}.tfig[data-f=pairs] .xc{padding-left:100px;max-width:860px}.tfig .grid2{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}.pgroup+.pgroup{margin-top:26px}
+.tfig{margin:22px 0 6px}.tfig .xc{margin-top:4px;max-width:760px}.tfig[data-f=pairs] .xc{max-width:760px}.tfig .grid2{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}.pgroup+.pgroup{margin-top:26px}
 .ah3{font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
 table.about tr.tot td{font-weight:500;border-top:2px solid var(--rule)}
 /* detail pages (#b/<benchmark>, #m/<model>) */
@@ -1198,8 +1198,22 @@ const artDate=(d,long)=>new Intl.DateTimeFormat(L==="en"?"en-GB":"fr-FR",long?{d
 const vcol=v=>v==="+"?"var(--local)":v?"var(--ds)":"var(--cloud)";
 const TOPIC={kind:"Analysis",plus:"What holds up",minus:"Caveats",concl:"Bottom line"};
 function figBlock(k){if(k==="gm")return `<div class="tfig" data-f="gm"><h3 class="ah3">${T[L].t_gm} · ${L==="en"?"paired tests against MedGemma 2 26B":""}</h3><p class="note">${T[L].n_gm}</p><div class="grid2"></div><div class="legend"><span><i style="background:var(--local)"></i>${T[L].gm_l1}</span><span><i style="background:var(--pend)"></i>${T[L].gm_l2}</span></div></div>`;
- const v=XV.find(x=>x.k===k);return `<div class="tfig" data-f="${k}"><h3 class="ah3">${tr(v.t)}</h3><div class="xc"></div><div class="legend"><span><i style="background:var(--local)"></i>local</span><span><i style="background:var(--cloud)"></i>cloud</span>${v.hollow?`<span><i style="background:var(--paper);border:2px solid var(--local)"></i>${T[L].x_moe}</span>`:""}</div><p class="note">${tr(v.n)}</p></div>`}
-function wireTopic(){document.querySelectorAll(".tfig").forEach(e=>{const k=e.dataset.f;if(k==="gm")drawGM(e.querySelector(".grid2"));else xPlot(e.querySelector(".xc"),XV.find(x=>x.k===k))})}
+ const v=XV.find(x=>x.k===k);if(k==="pairs")return `<div class="tfig" data-f="pairs"><h3 class="ah3">${tr(v.t)}</h3><div class="xc"></div><p class="note">Open dot: the general model. Filled dot: the medical model built on it, or of the same size. Green: the medical model scores higher; red: lower.</p></div>`;return `<div class="tfig" data-f="${k}"><h3 class="ah3">${tr(v.t)}</h3><div class="xc"></div><div class="legend"><span><i style="background:var(--local)"></i>local</span><span><i style="background:var(--cloud)"></i>cloud</span>${v.hollow?`<span><i style="background:var(--paper);border:2px solid var(--local)"></i>${T[L].x_moe}</span>`:""}</div><p class="note">${tr(v.n)}</p></div>`}
+// 05/12: dedicated pairs chart for articles: one row per pair, names and scores above the line, so nothing overlaps at any width
+function drawPairs(host){const P=PAIRS.filter(p=>typeof p[0]==="string"&&typeof p[1]==="string").map(([a,b,cap])=>[M.find(m=>m.n===a),M.find(m=>m.n===b),cap]).filter(p=>p[0]&&p[1]);
+ const kq=m=>(m.s[0]+m.s[1])/2,W=Math.max(300,host.clientWidth||600),rh=58,pt=6,pb=36,H=pt+P.length*rh+pb,x0=8,x1=W-58,d0=30,d1=80,sx=v=>x0+(v-d0)/(d1-d0)*(x1-x0),s=svg(W,H);
+ s.style.width="100%";s.style.height="auto";
+ [30,40,50,60,70,80].forEach(v=>{el(s,"line",{x1:sx(v),x2:sx(v),y1:pt,y2:H-pb+4,stroke:"var(--rule)"});el(s,"text",{x:sx(v),y:H-pb+20,"text-anchor":"middle",class:"val"},v)});
+ el(s,"text",{x:(x0+x1)/2,y:H-4,"text-anchor":"middle",class:"val"},"Exams EN + FR (mean)");
+ P.forEach(([g,m,cap],i)=>{const y=pt+i*rh,ly=y+16,dy=y+38,a=kq(g),b=kq(m),up=b>=a,c=up?"var(--local)":"var(--ds)",xa=sx(a),xb=sx(b),dir=xb>xa?1:-1;
+  el(s,"text",{x:x0,y:ly,class:"lbl"},`${g.n} ${a.toFixed(1)} → ${m.n} ${b.toFixed(1)}`);
+  if(W>=520)el(s,"text",{x:W-4,y:ly,"text-anchor":"end",class:"val"},tr(cap));
+  if(Math.abs(xb-xa)>14){el(s,"line",{x1:xa,x2:xb-dir*12,y1:dy,y2:dy,stroke:c,"stroke-width":3});el(s,"path",{d:`M${xb-dir*13} ${dy-6}L${xb-dir*5} ${dy}L${xb-dir*13} ${dy+6}Z`,fill:c})}
+  el(s,"circle",{cx:xa,cy:dy,r:6,fill:"var(--paper)",stroke:"var(--muted)","stroke-width":2});
+  el(s,"circle",{cx:xb,cy:dy,r:6,fill:c});
+  el(s,"text",{x:x1+12,y:dy+4,class:"pv",style:`fill:${c};font-weight:600`},`${up?"+":"−"}${Math.abs(b-a).toFixed(1)}`)});
+ host.replaceChildren(s)}
+function wireTopic(){document.querySelectorAll(".tfig").forEach(e=>{const k=e.dataset.f;if(k==="gm")drawGM(e.querySelector(".grid2"));else if(k==="pairs")drawPairs(e.querySelector(".xc"));else xPlot(e.querySelector(".xc"),XV.find(x=>x.k===k))})}
 function topicPage(a){const x=a[L];
  return `<article class="art"><div class="dhead" style="--c:var(--cloud)"><div class="eyebrow">Blog · ${TOPIC.kind} · ${artDate(a.date,true)}</div><h1>${x.t}</h1>
   <div class="chips">${a.models.map(n=>M.find(y=>y.n===n)?`<a class="chip" href="#m/${slug(n)}">${n}</a>`:`<span class="chip">${n}</span>`).join("")}<span class="chip">${GT[L].upd} ${artDate(a.upd,true)}</span></div></div>
