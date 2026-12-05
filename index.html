@@ -407,6 +407,17 @@ a.chip{text-decoration:none}a.chip:hover{border-color:var(--cloud);color:var(--c
 .cmpk button:hover{color:var(--ink)}
 .cmpadd{font:400 13px var(--sans);padding:6px 10px;border-radius:999px;border:1px dashed var(--muted);background:var(--paper);color:var(--ink);max-width:100%}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px 28px}
+.radar{margin:4px auto 10px;max-width:520px}.radar svg{width:100%;height:auto;display:block;overflow:visible}
+.radar figcaption{text-align:left;margin-top:2px}
+@media (max-width:560px){.radar .rl{font-size:15.5px;letter-spacing:.02em}.radar .rl .nr{font-size:12.5px}.radar .rv{font-size:12px}}
+.c2bar{display:flex;align-items:center;gap:10px;margin:8px 0 6px}
+.c2bar>span{font:500 15px var(--sans);color:var(--muted);flex:none}
+.c2bar select{flex:1 1 0;min-width:0;font:600 15px var(--sans);padding:10px 34px 10px 16px;border-radius:999px;border:0;background:var(--k) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 14px center/12px 8px;color:#fff;-webkit-appearance:none;appearance:none;cursor:pointer;text-overflow:ellipsis}
+.c2bar select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.c2t{width:100%;max-width:640px;border-collapse:collapse;font:400 13.5px var(--sans);margin:4px 0 14px}
+.c2t th,.c2t td{padding:7px 6px;border-bottom:1px solid var(--rule);text-align:right}
+.c2t th:first-child,.c2t td:first-child{text-align:left}
+.c2t th{font:500 12px var(--sans);color:var(--muted)}.c2t td.na{color:var(--muted)}.c2t td b{font-weight:600}
 .cdom{grid-column:1/-1;font:400 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dc);border-top:1px solid var(--rule);padding-top:14px;margin-top:4px}
 .cg h4{margin:0 0 6px;font:500 13.5px var(--sans);display:flex;justify-content:space-between;gap:8px}
 .cg h4 small{font:400 10.5px var(--mono);color:var(--muted)}
@@ -508,6 +519,7 @@ div.pick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
 
 <section data-tab="scores"><h2 data-i="t_helm"></h2><p class="note" data-i="n_helm"></p><div class="scroll"><div id="c_helm" style="min-width:640px"></div></div></section>
 
+<section data-tab="compare" id="compare"><h2>Compare models</h2><p class="note">How two models compare on each dimension. Pick any two; the model pages compare up to five.</p><div id="cmp2"></div></section>
 <section data-tab="models" id="models"><h2>All models, by release year</h2><p class="note">Every model tested so far, newest first. The number is its composite score (or the mean of the domains measured so far).</p><div id="byyear"></div></section>
 
 <section data-tab="next" id="next-models"><h2 data-i="t_next"></h2><div class="qbar" id="qbar"></div><div class="next" id="next"></div>
@@ -1368,7 +1380,7 @@ function showPage(p,anchor,scroll){PAGE=p;const t=document.getElementById("top")
  document.getElementById("mcur").textContent=PGL[p];setMenu(false);
  document.querySelectorAll("#tablist button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===p));
  document.title=(p==="home"?"Doc or Not? Medical AI benchmark: local and cloud models, English and French":PGL[p]+" · Doc or Not?");
- if(p==="models")drawExplorer();
+ if(p==="models"){drawExplorer();drawCmp2()}
  if(anchor){const a=document.getElementById(anchor);if(a)setTimeout(()=>a.scrollIntoView({behavior:"smooth",block:"start"}),30)}
  else if(scroll)scrollTo(0,p==="home"?0:Math.min(scrollY,document.getElementById("main").offsetTop))}
 function setMenu(open){const n=document.getElementById("tabs");n.classList.toggle("open",open);document.getElementById("mbtn").setAttribute("aria-expanded",open)}
@@ -1504,7 +1516,7 @@ function render(){
    <div><h3>${blink(BINFO.find(b=>b.key===n).id,n)}</h3><div class="chips"><span class="chip d">${t.d[d][0]}</span><span class="chip">${lg}</span><span class="chip">${it} ${L==="en"?"items":"items"}</span></div></div></div>
    <p>${w}</p>${COL[n]==null?`<div class="chip" style="width:fit-content;margin:10px 0">${L==="en"?"Run on every model · results to come":"Passé sur chaque modèle · résultats à venir"}</div>`:`<div class="strip">${strip(COL[n],dl+200)}</div>`}
    <details><summary>${L==="en"?"How it is scored":"Comment c'est noté"}</summary><p>${h}</p><p>${sc}</p></details><a class="bmore" href="#b/${BINFO.find(b=>b.key===n).id}">${DT[L].see}</a></div>`}).join("");
- drawComp(); drawGen(); drawBlog(); drawMM(); drawMMB(); drawHome(); drawLb(); drawModels(); drawNut(); drawNext(); drawExplorer(); drawCI(); drawGM(); drawDon(); drawTabs(); fromHash(false); drawSocial();
+ drawComp(); drawGen(); drawBlog(); drawMM(); drawMMB(); drawHome(); drawLb(); drawModels(); drawNut(); drawNext(); drawExplorer(); drawCmp2(); drawCI(); drawGM(); drawDon(); drawTabs(); fromHash(false); drawSocial();
  const minis=(id,arr,cols)=>document.getElementById(id).innerHTML=arr.map(([b,txt],i)=>`<div class="mini" style="--c:${cols[i%cols.length]}"><b>${b}</b><p>${txt}</p></div>`).join("");
  document.getElementById("estim").innerHTML="Estimates. The projected total includes app tests, grading and the planned multimodal first wave, whose rows are projections from the plan (to be replaced by measured values after a pilot). Multimodal tokens count the image as the model encodes it. "+t.est.map(([b,p])=>`<b>${b}</b>: ${p}`).join(" ");
  minis("meth",t.meth,["var(--local)","var(--cloud)","var(--dk)","var(--ds)"]);
@@ -1765,7 +1777,47 @@ function cmpHTML(ms,self,removable){const t=T[L],d=DT[L],e=L==="en",all=[...M].s
  const bname=j=>{const bi=BINFO.find(x=>x.id===JB[j]);return blink(JB[j],j===2?(e?"FrenchMedMCQA · partial":"FrenchMedMCQA · partiel"):j===10?`${d.osce} (OSCE)`:(bi?bi.n:B[j]))};
  let h=`<div class="cgrid">`+grp(`<b>${d.comp}</b>`,e?"0–100":"0–100",sc)+Object.keys(DOM).map(k=>grp(`<span style="color:${DCC[k]}">●</span> ${t.d[k][0]}`,"",m=>m.dom[k])).join("");
  for(const k of Object.keys(DOM)){h+=`<div class="cdom" style="--dc:${DCC[k]}">${t.d[k][0]}</div>`+DOM[k].map(j=>grp(bname(j),"",m=>m.s[j])).join("")}
- return key+h+`</div><p class="note">${e?"Composite: models still missing a domain use the domains measured so far; · = not measured yet. Bold: best of the models shown.":"Score composite : les modèles à qui il manque un domaine utilisent les domaines déjà mesurés ; · = pas encore mesuré. En gras : le meilleur des modèles affichés."}</p>`}
+ return key+(ms.length>1?radarSVG(ms,K):"")+h+`</div><p class="note">${e?"Composite: models still missing a domain use the domains measured so far; · = not measured yet. Bold: best of the models shown.":"Score composite : les modèles à qui il manque un domaine utilisent les domaines déjà mesurés ; · = pas encore mesuré. En gras : le meilleur des modèles affichés."}</p>`}
+// 05/12 (user: radar for comparisons): profile radar, 0–100 per axis; an axis not measured for every model shown is
+// greyed and left out of all the shapes, so that the shapes compare the same tests.
+const RAX=[[["English","exams"],["Examens","anglais"],m=>{const v=[0,4,5].map(i=>m.s[i]);return v.every(x=>x!=null)?avg(v):null}],
+ [["French","exams"],["Examens","français"],m=>m.s[1]],
+ [["Clinical","tasks"],["Tâches","cliniques"],m=>m.dom.tasks],
+ [["Safety","& bias"],["Sécurité","et biais"],m=>m.dom.safety],
+ [["Consultation"],["Consultation"],m=>m.s[10]],
+ [["Health","advice"],["Conseils","santé"],m=>m.s[11]],
+ [["Agentic"],["Agentique"],m=>m.s[12]]];
+function radarSVG(ms,K){const e=L==="en",W=520,H=430,cx=W/2,cy=H/2+6,R=128,n=RAX.length,f=v=>v.toFixed(1);
+ const ang=i=>-Math.PI/2+2*Math.PI*i/n,P=(i,v)=>[cx+R*v/100*Math.cos(ang(i)),cy+R*v/100*Math.sin(ang(i))];
+ const ok=RAX.map(a=>ms.every(m=>a[2](m)!=null));
+ let g=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--soft)" stroke="var(--muted)" stroke-width="1.2"/>`;
+ for(const r of [25,50,75])g+=`<circle cx="${cx}" cy="${cy}" r="${R*r/100}" fill="none" stroke="var(--rule)"/>`;
+ RAX.forEach((a,i)=>{const [x,y]=P(i,100);g+=`<line x1="${cx}" y1="${cy}" x2="${f(x)}" y2="${f(y)}" stroke="var(--rule)"/>`;
+  const c=Math.cos(ang(i)),sn=Math.sin(ang(i)),lx=cx+(R+16)*c,ly=cy+(R+16)*sn,anc=c>.3?"start":c<-.3?"end":"middle";
+  const lines=[...a[e?0:1]];if(!ok[i])lines.push(e?"not run yet":"pas encore");
+  const y0=sn<-.5?ly-(lines.length-1)*15-2:sn>.5?ly+12:ly-(lines.length-1)*7.5+4;
+  g+=`<text x="${f(lx)}" y="${f(y0)}" text-anchor="${anc}" class="rl${ok[i]?"":" off"}">${lines.map((t,k)=>`<tspan x="${f(lx)}" dy="${k?15:0}"${k===lines.length-1&&!ok[i]?' class="nr"':""}>${t}</tspan>`).join("")}</text>`});
+ for(const r of [25,50,75,100])g+=`<text x="${cx+4}" y="${f(cy-R*r/100-3)}" class="rv">${r}</text>`;
+ const idx=RAX.map((_,i)=>i).filter(i=>ok[i]);
+ if(idx.length>=3)ms.forEach(m=>{const pts=idx.map(i=>P(i,RAX[i][2](m)));
+  g+=`<polygon points="${pts.map(([x,y])=>f(x)+","+f(y)).join(" ")}" fill="${K.get(m)}" fill-opacity=".14" stroke="${K.get(m)}" stroke-width="2.2" stroke-linejoin="round"/>`
+   +pts.map(([x,y],k)=>`<circle cx="${f(x)}" cy="${f(y)}" r="4.2" fill="${K.get(m)}"><title>${m.n} · ${RAX[idx[k]][e?0:1].join(" ")}: ${nf(RAX[idx[k]][2](m))}</title></circle>`).join("")});
+ return `<figure class="radar"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${e?"Radar: ":"Radar : "}${ms.map(m=>m.n).join(" vs ")}"><style>.rl{font:500 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;fill:var(--ink)}.rl.off{fill:var(--muted);opacity:.7}.rl .nr{font-size:10.5px;text-transform:none;letter-spacing:0}.rv{font:400 10px var(--mono);fill:var(--muted)}</style>${g}</svg>
+  <figcaption class="note">${e?"Each axis from 0 to 100. English exams: mean of MedQA, Medbullets and PubMedQA; French exams: FrenchMedMCQA; clinical tasks and safety: the domain means of the composite; consultation: OSCE (the same 50 stations for every model); health advice: HealthBench; agentic: AgentClinic. Grey axes are not measured yet for at least one of these models and are left out of every shape, so the shapes always compare the same tests. Shapes depend on the order of the axes: read the values, not the areas.":"Chaque axe va de 0 à 100. Examens anglais : moyenne de MedQA, Medbullets et PubMedQA ; examens français : FrenchMedMCQA ; tâches cliniques et sécurité : moyennes des domaines du score composite ; consultation : ECOS (les mêmes 50 stations pour tous) ; conseils santé : HealthBench ; agentique : AgentClinic. Les axes gris ne sont pas encore mesurés pour au moins un des modèles et sont exclus de toutes les formes. Lisez les valeurs, pas les surfaces."}</figcaption></figure>`}
+// Models page: two models side by side (radar + gaps per axis + the detailed bars of cmpHTML)
+let CMP2=null;
+function drawCmp2(){const box=document.getElementById("cmp2");if(!box)return;const e=L==="en",all=[...M].sort((a,b)=>rk2(b)-rk2(a));
+ if(!CMP2||!CMP2.every(m=>M.includes(m))){const nax=m=>RAX.filter(x=>x[2](m)!=null).length,loc=all.filter(m=>m.w==="local"),mx=Math.max(...loc.map(nax));CMP2=[all.find(m=>m.w==="cloud"),loc.find(m=>nax(m)===mx)]}   // default: best cloud vs the best local with the most axes measured
+ const [A,B2]=CMP2,sel=(id,cur,c)=>`<select id="${id}" style="--k:${c}" aria-label="${e?"Model":"Modèle"} ${id==="c2a"?1:2}">${all.map(m=>`<option value="${slug(m.n)}"${m===cur?" selected":""}>${m.n}</option>`).join("")}</select>`;
+ let h=`<div class="c2bar">${sel("c2a",A,CPAL[0])}<span>vs</span>${sel("c2b",B2,CPAL[1])}</div>`;
+ if(A===B2)h+=`<p class="note">${e?"Pick two different models.":"Choisissez deux modèles différents."}</p>`;
+ else{const K=new Map([[A,CPAL[0]],[B2,CPAL[1]]]);
+  h+=radarSVG([A,B2],K)+`<table class="c2t"><thead><tr><th></th><th>${A.n}</th><th>${B2.n}</th><th>${e?"Gap":"Écart"}</th></tr></thead><tbody>`
+   +RAX.map(a=>{const x=a[2](A),y=a[2](B2),best=x!=null&&y!=null?(x>y?0:y>x?1:-1):-1;
+    return `<tr><td>${a[e?0:1].join(" ")}</td>${[x,y].map((v,k)=>`<td class="${v==null?"na":""}">${v==null?"·":best===k?`<b>${nf(v)}</b>`:nf(v)}</td>`).join("")}<td class="${x==null||y==null?"na":""}">${x==null||y==null?"·":(x-y>0?"+":x-y<0?"−":"")+nf(Math.abs(x-y))}</td></tr>`}).join("")
+   +`</tbody></table><p class="note">${e?`Gap: ${A.n} minus ${B2.n}. · = not measured yet. Detail per benchmark and up to five models on <a href="#m/${slug(A.n)}/vs/${slug(B2.n)}">${A.n}'s page</a>.`:`Écart : ${A.n} moins ${B2.n}. · = pas encore mesuré. Détail par benchmark et jusqu'à cinq modèles sur <a href="#m/${slug(A.n)}/vs/${slug(B2.n)}">la page de ${A.n}</a>.`}</p>`}
+ box.innerHTML=h;
+ ["c2a","c2b"].forEach((id,k)=>document.getElementById(id).onchange=ev=>{const x=M.find(y=>slug(y.n)===ev.target.value);if(x){CMP2[k]=x;drawCmp2()}})}
 // model page comparison: #m/<slug>/vs/<slug>,<slug>; default: its paired models and its neighbours in the ranking
 const CMPMAX=4;
 function cmpDefault(m){const all=[...M].sort((a,b)=>rk2(b)-rk2(a)),i=all.indexOf(m);
