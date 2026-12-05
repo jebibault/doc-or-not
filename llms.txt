@@ -1,0 +1,27 @@
+# Doc or Not?
+
+> Doc or Not? (https://docornot.org/) is an independent, living meta-benchmark of medical AI by Jean-Emmanuel Bibault, MD, PhD. It runs the same published tests, the same way, on open-weight models run locally (4-bit, Ollama, greedy decoding, on a 12 GB PC and a 32 GB Mac) and on cloud models, in English and in French. Composite score = mean of four domains (knowledge, clinical tasks, safety & bias, consultation), each the mean of its benchmarks (0–100). 95% Wilson confidence intervals; paired exact McNemar tests, Holm-corrected. Results are provisional while runs finish. For research and information only; not medical advice.
+
+## Main pages
+
+- [Results page (interactive, EN/FR)](https://docornot.org/): composite ranking, all scores, comparisons, coming next, benchmark descriptions, method.
+- [Full results in Markdown](https://docornot.org/llms-full.txt): every model, every benchmark, and the blog articles in full.
+- [Source code and README](https://github.com/jebibault/doc-or-not)
+
+## Blog
+
+- [Qwen4: the same exam score as Qwen3.6, a better sense of its own limits, and a much heavier file](https://docornot.org/blog-qwen4.html) (2026-12-04, verdict +); French: [Qwen4 : le même score aux examens que Qwen3.6, un meilleur sens de ses limites et un fichier bien plus lourd](https://docornot.org/blog-qwen4-fr.html)
+- [MedGemma 2: a clear step up from MedGemma, and still a step behind the general model it is built on](https://docornot.org/blog-medgemma-2.html) (2026-12-01, verdict −); French: [MedGemma 2 : un vrai progrès sur MedGemma, et toujours un pas derrière le modèle généraliste dont il est issu](https://docornot.org/blog-medgemma-2-fr.html)
+
+## Current top 10 (updated 2026-12-05)
+
+1. Fable 5.2 (cloud): 71.6
+2. Mistral Large 4 (cloud): 60.9
+3. gpt-oss-20b (local): 63.5 (3 domains, consultations not graded yet)
+4. Gemma 4 26B (local): 62.6 (3 domains, consultations not graded yet)
+5. MedGemma 2 26B (local): 61.2 (3 domains, consultations not graded yet)
+6. Qwen4-35B-A3B (local): 60.9 (3 domains, consultations not graded yet)
+7. Qwen3-30B-A3B (local): 59.9 (3 domains, consultations not graded yet)
+8. Mistral-Small-3.2 (local): 57.8 (3 domains, consultations not graded yet)
+9. Gemma 3 27B (local): 57.6 (3 domains, consultations not graded yet)
+10. Qwen3.6-35B-A3B (local): 56.7 (3 domains, consultations not graded yet)

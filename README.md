@@ -42,11 +42,11 @@ Results are provisional while the last runs finish (MedHELM for Astra 6.2 and Ge
 | Llama 3 8B | local | Meta | 8 B dense | off |
 | OpenBioLLM-8B | local | Saama AI | 8 B dense | off (medical model) |
 
-**Models released before 2026 are frozen since 5 December 2026:** their results stay, but they get no new tests (HealthBench, AgentClinic, consultations, images). New tests run on the 2026 models only. The page can show 2026 models, frozen models, or both.
+The results page groups models by release year (2026, 2025, 2024).
 
 ### Coming next
 
-- **Local:** Qwen3-32B (2025: exams only, then frozen) and Muse Glimmer 30B (Meta, August 2026).
+- **Local:** Qwen3-32B and Muse Glimmer 30B (Meta).
 - **Dropped: local reasoning models.**
   - Phi-4-reasoning had still not answered a test question after 12,000 tokens. Its first 50 answers, cut off by an earlier 2,048-token limit, are not published.
   - DeepSeek-R1-Distill-Qwen-14B, DeepSeek-R1-Distill-Qwen-32B and QwQ-32B answered with an 8,192-token budget. Thinking before every answer would have taken about four days for the 14 B model and three weeks for each 32 B model on this hardware.
@@ -73,7 +73,7 @@ MedHELM tasks run through Stanford's [HELM](https://github.com/stanford-crfm/hel
 
 **Composite score** = mean of four domains (knowledge, clinical tasks, safety & bias, consultation), each the mean of its benchmarks (0–100). Until a model's consultations are graded, the page shows the mean of its other three domains and ranks it after the full composites.
 
-Also run on the 2026 models, model alone (results to come): HealthBench safety conversations and AgentClinic-MedQA simulated consultations.
+Also run on every model, model alone (results to come): HealthBench safety conversations and AgentClinic-MedQA simulated consultations.
 
 ## Blog
 
@@ -98,8 +98,8 @@ One article per new model on the results page (Blog tab), dated on the model's r
   - **Patient:** gemma4:e4b plays the patient for every doctor.
   - **Grading:** every consultation is graded by Claude Opus 5.5 (medium effort), which is not a candidate. It marks each grid item done or not done, in the station's language.
   - **Who runs the full set:** Fable 5.2 and Mistral Large 4 ran all 150 stations in each language.
-  - **Reduced protocol:** Astra 6.2, Gemini 4 Neon and the local models run the same 50 stations in each language. The 50 were drawn once, stratified by theme with a fixed seed, before any local model ran. On the two doctors graded on all 150, the 50-station mean is within 1.5 points of the full mean.
-  - **Local doctors:** the local models released in 2026: Qwen3.6, Qwen4, Gemma 4 26B and E4B, MedGemma 2 26B and E4B, Muse Glimmer 30B. Until 5 December 2026 the rule was the five best local models plus one; it changed when the pre-2026 models were frozen, before any local consultation had run.
+  - **Reduced protocol:** Astra 6.2, Gemini 4 Neon and six local models run the same 50 stations in each language. The 50 were drawn once, stratified by theme with a fixed seed, before any local model ran. On the two doctors graded on all 150, the 50-station mean is within 1.5 points of the full mean.
+  - **Local doctors:** the five best local models in the ranking, plus the next one, since Gemma 4 26B, the base of MedGemma 2 26B, is already among them.
 - **Statistics:** 95% confidence intervals (Wilson). Differences between models are tested with paired exact McNemar tests on the same questions, Holm-corrected over all pairs.
 - **Energy:** the PC draws ≈ 350 W under load and the Mac ≈ 30 W. The whole campaign is projected at ≈ 70 kWh, about €17 of electricity and ≈ 3.5 kg CO₂ on the French grid. Cloud energy is not published by providers and is not counted.
 
@@ -125,6 +125,7 @@ Datasets are not redistributed. MedQA and FrenchMedMCQA come from their official
 
 ```
 index.html            results page (single self-contained file, EN/FR)
+blog-*.html, llms.txt, llms-full.txt, sitemap.xml, robots.txt   static pages for search engines and LLM crawlers (site_seo.py)
 bench/                benchmark harness
   run_all.py          local queue: QCM → HealthBench → AgentClinic → MedHELM → report
   qcm_app.py          MedQA / FrenchMedMCQA (alone and through the app layer)
