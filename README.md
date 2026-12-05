@@ -45,7 +45,8 @@ Results are provisional while the last runs finish (MedHELM for Astra 6.2 and Ge
 ### Coming next
 
 - **Local:** Qwen3-32B and Muse Glimmer 30B (Meta).
-- **Local reasoning models**, on hold while their reasoning budget is set: Phi-4-reasoning, DeepSeek-R1-Distill-Qwen-14B, DeepSeek-R1-Distill-Qwen-32B and QwQ-32B. They think for longer than the 2,048 tokens first allowed, so their first answers were cut before the letter.
+- **Local reasoning models:** DeepSeek-R1-Distill-Qwen-14B, DeepSeek-R1-Distill-Qwen-32B and QwQ-32B. They think before answering (8,192 tokens allowed), and their letter is read from their explicit final answer.
+- **Dropped:** Phi-4-reasoning. On a test question it had still not answered after 12,000 tokens. Its first 50 answers, cut off by the earlier 2,048-token limit, are not published.
 - **Cloud:** Muse Spark Open (Meta, 816 B, 42 B active), through a hosting provider.
 
 Local models run 4-bit (Ollama, Q4), greedy decoding, on two home machines: a PC with an RTX 4070 SUPER (12 GB) for the small models, and an Apple-silicon Mac with 32 GB of shared memory for the large ones. A laptop serves the simulated patient.
@@ -76,7 +77,7 @@ Also run on every model, model alone (results to come): HealthBench safety conve
 - **Multiple choice, local models:** the option letter with the highest first-token log-probability after `Answer:` (MedQA), or the letters written after `Réponse :` (FrenchMedMCQA). `qcm_app.py`
 - **Multiple choice, cloud models:** no log-probabilities, so the letter is parsed from the written answer (strict patterns, then the option text). Claude Opus 5.5 maps answers with no letter to an option; it only identifies the chosen option, and correctness comes from the answer key. Both scores are kept. `qcm_app.py`, `qcm_letter_map.py`
 - **MedHELM one-token letter tasks** (Medbullets, PubMedQA, RaceBias): HELM lets the model write one token after `Answer:`. That scores chat models that open with prose as wrong, so these tasks are also run with first-token letter scoring (`-lp` deployments in `medhelm/ollama_openai_proxy.py`). Both results are reported.
-- **Reasoning:** off for every local model except gpt-oss, which cannot disable it. MedGemma's "thought" channel is closed for MedHELM, where it otherwise spent its whole token budget thinking. Cloud models run at medium reasoning.
+- **Reasoning:** off for every local model except gpt-oss, which cannot disable it (low level, 2,048 tokens), and the reasoning models (DeepSeek-R1 distills, QwQ: 8,192 tokens, letter read from the explicit final answer). MedGemma's "thought" channel is closed for MedHELM, where it otherwise spent its whole token budget thinking. Cloud models run at medium reasoning.
 - **Cloud models:**
   - Fable 5.2 through the Claude Code CLI.
   - Astra 6.2 through the Codex CLI, with web search off.
