@@ -551,7 +551,7 @@ a.chip{text-decoration:none}a.chip:hover{border-color:var(--cloud);color:var(--c
       <p class="fby" data-i="fby"></p><div class="social" id="social"></div></div>
     <div class="disc"><b data-i="disc_t"></b><p data-i="disc"></p></div>
   </div>
-  <div class="wrap fcopy"><span>© 2026 <a href="https://prbibault.fr/" rel="author">Jean-Emmanuel Bibault</a>, MD, PhD</span><span data-i="fupd"></span></div>
+  <div class="wrap fcopy"><span>© 2026 Jean-Emmanuel Bibault, MD, PhD</span><span data-i="fupd"></span></div>
 </footer>
 
 <script>
@@ -652,7 +652,7 @@ const T={en:{
  disc:"For research and information only. Nothing here is medical advice, and no score means a model is safe or approved for clinical use: always rely on a qualified health professional. Results describe specific model versions, settings and dates, and models change. Several measures rely on automated grading by a language model and on simulated patients, without physician validation yet. Model names and trademarks belong to their owners; this benchmark is not affiliated with or endorsed by any model provider.",
  indep:"Independent benchmark",
  t_meth:"Method",t_cost:"What the campaign costs",n_contact:"Suggest a model or a benchmark, offer help, or ask anything. Every suggested model goes through the same protocol.",
- n_aboutl:"Doc or Not? is an independent benchmark of AI models in medicine, run by <a href=\"https://prbibault.fr/\" rel=\"author\">Jean-Emmanuel Bibault</a>, MD, PhD. It goes beyond exam questions: clinical tasks such as dose calculations and record queries, safety and bias, health conversations, simulated consultations with a patient, and next, medical images, ECGs and sounds, in English and French. Models you can run on your own computer and cloud models get the same tests, prompts and scoring, and every result is published here.",
+ n_aboutl:"Doc or Not? is an independent benchmark of AI models in medicine, run by Jean-Emmanuel Bibault, MD, PhD. It goes beyond exam questions: clinical tasks such as dose calculations and record queries, safety and bias, health conversations, simulated consultations with a patient, and next, medical images, ECGs and sounds, in English and French. Models you can run on your own computer and cloud models get the same tests, prompts and scoring, and every result is published here.",
  est:[["Time","From the run logs of each machine."],["Tokens","Items × typical prompt length (MedQA ≈ 250, FrenchMedMCQA ≈ 200, MedHELM ≈ 600 tokens) plus answers; reasoning tokens included for cloud models."],["Energy","PC under load ≈ 350 W (GPU ≈ 220 W + CPU and system): ≈ 90 kWh projected for the whole campaign, multimodal first wave included, about €22 of electricity and ≈ 4.5 kg CO₂ on the French grid (≈ 50 g/kWh), mostly the PC's; the Mac (Apple silicon) draws ≈ 30 W."],["Cloud","Providers do not publish per-request energy, so cloud energy is not counted (n/d)."]],
  meth:[["Local models","Ollama, 4-bit weights, greedy decoding. Multiple-choice letters read from first-token scores."],["Cloud models","Called through their own interfaces at medium reasoning; letters read from the written answer."],["Statistics","95% confidence intervals (Wilson). Differences between models tested with paired exact McNemar tests, Holm-corrected."],["Independence","Run outside the model providers, with the same protocol, prompts and scoring for every model."]],
  reason:"reasoning",
