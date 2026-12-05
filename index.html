@@ -275,6 +275,7 @@ footer{display:none}
 .tabs::-webkit-scrollbar{display:none}
 /* 05/12: no opaque strip under the status bar (it doubled the top bar on iPhone/foldables); the nav sticks just below the safe area */
 @media (pointer:coarse){.tabs{padding-block:7px;margin-block:12px 10px}}
+.tabs.stuck{box-shadow:0 calc(-1 * env(safe-area-inset-top,0px)) 0 0 var(--bg)}   /* pinned: the bar also covers the status-bar area above it */
 .tabs button{flex:0 0 auto;font:400 14px var(--sans);padding:8px 16px;border-radius:999px;border:1px solid transparent;background:none;color:var(--muted);cursor:pointer;transition:all .2s}
 .tabs button:hover{color:var(--ink);background:var(--soft)}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
@@ -1331,6 +1332,7 @@ function showPage(p,anchor,scroll){PAGE=p;const t=document.getElementById("top")
  if(anchor){const a=document.getElementById(anchor);if(a)setTimeout(()=>a.scrollIntoView({behavior:"smooth",block:"start"}),30)}
  else if(scroll)scrollTo(0,p==="home"?0:Math.min(scrollY,document.getElementById("main").offsetTop))}
 function setMenu(open){const n=document.getElementById("tabs");n.classList.toggle("open",open);document.getElementById("mbtn").setAttribute("aria-expanded",open)}
+addEventListener("scroll",()=>{const t=document.getElementById("tabs");if(t)t.classList.toggle("stuck",t.getBoundingClientRect().top<=parseFloat(getComputedStyle(t).top)+.5&&scrollY>0)},{passive:true});
 function drawTabs(){document.getElementById("tablist").innerHTML=PAGES.map(k=>`<button type="button" data-k="${k}" aria-selected="${PAGE===k}">${PGL[k]}</button>`).join("");
  document.getElementById("mcur").textContent=PGL[PAGE];
  document.getElementById("mbtn").onclick=e=>{e.stopPropagation();setMenu(!document.getElementById("tabs").classList.contains("open"))};
