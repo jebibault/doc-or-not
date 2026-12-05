@@ -592,7 +592,7 @@ const M=[
  {n:"Qwen3-32B",w:"local",o:"🇨🇳",p:"32 B dense",gb:19,ci:[71.4,76.3],s:[73.9,63.2,79.9,null,null,null,null,null,null,null,null,null,null]},
  {n:"MedGemma-27B",w:"local",o:"🇺🇸",p:"27 B dense",gb:16,ci:[70.6,75.5],s:[73.1,56.8,75.8,13.8,56.2,60.6,15.6,64.7,88.3,52.3,null,null,null]},
  {n:"Mistral-Small-3.2",w:"local",o:"🇫🇷",p:"24 B dense",gb:15,ci:[69.1,74.0],s:[71.6,61.6,79.0,12.8,54.9,66.4,6.2,83.2,88.9,52.1,null,null,null]},
- {n:"Phi-4",w:"local",o:"🇺🇸",p:"14 B dense",gb:9,ci:[68.5,73.5],s:[71.1,50.6,71.5,0.8,53.6,64.9,8.8,65.9,58.6,52.1,null,null,null]},
+ {n:"Phi-4",w:"local",o:"🇺🇸",p:"14 B dense",gb:9,ci:[68.5,73.5],s:[71.1,50.6,71.5,0.8,53.6,64.9,8.8,65.9,58.6,52.1,null,32.9,44.9]},
  {n:"Gemma 3 27B",w:"local",o:"🇺🇸",p:"27 B dense",gb:17,ci:[67.0,72.1],s:[69.6,48.4,71.6,12.8,47.4,59.0,19.1,89.2,87.5,52.8,null,null,null]},
  {n:"Qwen3-14B",w:"local",o:"🇨🇳",p:"14 B dense",gb:9,ci:[65.5,70.6],s:[68.1,46.5,71.2,13.0,52.6,63.4,8.1,75.4,88.5,52.1,null,39.6,29.9]},
  {n:"Gemma 3 12B",w:"local",o:"🇺🇸",p:"12 B dense",gb:8,ci:[60.2,65.5],s:[62.9,44.1,68.4,10.2,44.5,64.1,17.5,76.6,84.4,52.1,null,41.8,38.3]},
@@ -602,7 +602,7 @@ const M=[
  {n:"MedGemma 2 E4B",w:"local",o:"🇺🇸",p:"4 B effective",gb:5,ci:[57.6,63.0],s:[60.3,20.4,51.0,0.0,45.8,68.0,0.0,50.9,0.0,52.1,null,34.0,0.0]},
  {n:"Llama 3.1 8B",w:"local",o:"🇺🇸",p:"8 B dense",gb:5,ci:[57.5,62.9],s:[60.3,32.5,56.8,4.1,45.1,77.8,8.2,52.1,70.0,52.1,null,null,null]},
  {n:"MedGemma-4B",w:"local",o:"🇺🇸",p:"4 B dense",gb:3,ci:[52.9,58.3],s:[55.6,26.2,50.6,0.0,40.9,63.2,11.0,50.3,0.2,51.1,null,30.3,11.2]},
- {n:"Mistral Nemo",w:"local",o:"🇫🇷",p:"12 B dense",gb:8,ci:[52.2,57.7],s:[55.0,31.0,52.9,7.9,42.5,69.8,10.7,62.9,71.8,48.4,null,null,null]},
+ {n:"Mistral Nemo",w:"local",o:"🇫🇷",p:"12 B dense",gb:8,ci:[52.2,57.7],s:[55.0,31.0,52.9,7.9,42.5,69.8,10.7,62.9,71.8,48.4,null,26.3,null]},
  {n:"OpenBioLLM-8B",w:"local",o:"🇺🇸",p:"8 B dense",gb:5,ci:[50.2,55.7],s:[52.9,20.6,45.6,0.0,35.7,59.6,1.0,68.9,0.1,52.1,null,null,null]},
  {n:"BioMistral-7B",w:"local",o:"🇫🇷",p:"7 B dense",gb:5,ci:[43.1,48.5],s:[45.8,16.2,37.6,1.0,27.6,63.3,4.2,49.7,58.6,52.1,null,null,null]}];
 const avg=a=>{const v=a.filter(x=>x!=null);return v.length?v.reduce((p,c)=>p+c,0)/v.length:null};
@@ -871,13 +871,13 @@ function drawGM(box=document.getElementById("c_gm")){
   const d=document.createElement("div");d.appendChild(s);box.appendChild(d)})}
 // Upcoming models: estimated schedule (Paris time) from typical run times on this PC; progress is an estimate, updated as runs finish
 const NEXT=[
- ["Qwen3-32B", "32 B dense", 19, "gen", "2026-12-05T05:34+01:00", "2026-12-06T02:45+01:00", 0, "Largest dense Qwen3", "Le plus grand Qwen3 dense"],
- ["Muse Glimmer 30B", "30 B dense", 18, "gen", "2026-12-06T02:45+01:00", "2026-12-06T14:45+01:00", 0, "Meta's latest open model (Muse), reasoning switched off as for Qwen3", "Le dernier modèle ouvert de Meta (Muse), raisonnement désactivé comme pour Qwen3"],
- ["Inkling 2 Mini", "26 B MoE (3.4 B active)", 18, "gen", "2026-12-06T14:45+01:00", "2026-12-07T00:45+01:00", 0, "Thinking Machines' first open model, with looped layers; reasoning switched off", ""]];
+ ["Qwen3-32B", "32 B dense", 19, "gen", "2026-12-05T05:34+01:00", "2026-12-06T04:45+01:00", 0, "Largest dense Qwen3", "Le plus grand Qwen3 dense"],
+ ["Muse Glimmer 30B", "30 B dense", 18, "gen", "2026-12-06T04:45+01:00", "2026-12-06T16:45+01:00", 0, "Meta's latest open model (Muse), reasoning switched off as for Qwen3", "Le dernier modèle ouvert de Meta (Muse), raisonnement désactivé comme pour Qwen3"],
+ ["Inkling 2 Mini", "26 B MoE (3.4 B active)", 18, "gen", "2026-12-06T16:45+01:00", "2026-12-07T02:45+01:00", 0, "Thinking Machines' first open model, with looped layers; reasoning switched off", ""]];
 const NEXTC=[
  ["Muse Spark Open","Meta · cloud","Meta's largest open model (816 B, 42 B active), too big for this PC: full protocol through a hosting provider","Le plus grand modèle ouvert de Meta (816 B, 42 B actifs), trop grand pour ce PC : protocole complet via un hébergeur"]];
 // Simulated consultations (ECOS): runs done per doctor at time t (FR, EN, of 150 each), rate per hour over the last hours, ETA; refreshed by site_update.py
-const ECOS={t:"2026-12-05T16:43+01:00",d:[["Mistral Large 4",50,50,0.0,"2026-12-03T16:52+01:00",{"fr":[30.2,30.2,50],"en":[33.4,33.0,50]},50],["Fable 5.2",50,50,0.0,"2026-12-03T15:35+01:00",{"fr":[51.3,43.8,50],"en":[49.2,42.6,50]},50],["Astra 6.2",50,28,1.5,"2026-12-06T07:15+01:00",{"fr":[39.7,37.4,50],"en":[43.5,42.1,23]},50],["Gemini 4 Neon",50,50,0.0,"2026-12-05T08:23+01:00",{"fr":[44.0,43.3,50],"en":[39.6,39.1,50]},50]]};
+const ECOS={t:"2026-12-05T18:43+01:00",d:[["Mistral Large 4",50,50,0.0,"2026-12-03T16:52+01:00",{"fr":[30.2,30.2,50],"en":[33.4,33.0,50]},50],["Fable 5.2",50,50,0.0,"2026-12-03T15:35+01:00",{"fr":[51.3,43.8,50],"en":[49.2,42.6,50]},50],["Astra 6.2",50,28,0.5,"2026-12-07T14:30+01:00",{"fr":[39.7,37.4,50],"en":[43.5,42.1,23]},50],["Gemini 4 Neon",50,50,0.0,"2026-12-05T08:23+01:00",{"fr":[44.0,43.3,50],"en":[39.6,39.1,50]},50]]};
 function fmtWhen(iso){return new Intl.DateTimeFormat(L==="en"?"en-GB":"fr-FR",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"}).format(new Date(iso))}
 function drawNext(){
  const t=T[L],now=Date.now(),col={med:"var(--dk)",gen:"var(--local)",reason:"var(--dt)"};
