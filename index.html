@@ -348,6 +348,8 @@ table.about{border-collapse:collapse;width:100%;min-width:640px;font-size:13px;f
 table.about th,table.about td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
 table.about th:first-child,table.about td:first-child{text-align:left}
 table.about thead th{font:400 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+[data-i=n_aboutl] a{color:var(--cloud)}
+.ah3{font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
 table.about tr.tot td{font-weight:500;border-top:2px solid var(--rule)}
 /* detail pages (#b/<benchmark>, #m/<model>) */
 .detail{padding-top:8px}
@@ -520,9 +522,12 @@ a.chip{text-decoration:none}a.chip:hover{border-color:var(--cloud);color:var(--c
 
 <section data-tab="tests"><h2 data-i="t_bench"></h2><div class="legend"><span><i style="background:var(--dk)"></i><span data-i="lk"></span></span><span><i style="background:var(--dt)"></i><span data-i="lt"></span></span><span><i style="background:var(--ds)"></i><span data-i="ls"></span></span><span><i style="background:var(--dx)"></i><span data-i="lx"></span></span><span><i style="background:var(--local);border-radius:50%"></i>local</span><span><i style="background:var(--cloud);border-radius:50%"></i>cloud</span></div><p class="note" data-i="n_bench"></p><div class="benches" id="benches"></div><div class="benches" id="becos" style="margin-top:12px"></div><p class="note" id="bextra"></p></section>
 
-<section data-tab="about"><h2 data-i="t_about"></h2>
-  <div class="benches" id="about"></div>
-  <div class="minis" id="estim"></div></section>
+<section data-tab="about"><h2 data-i="t_about"></h2><p class="note" data-i="n_aboutl" style="font-size:16px;max-width:70ch;color:var(--ink)"></p>
+  <h3 class="ah3" data-i="t_meth"></h3><div class="minis" id="meth"></div></section>
+
+<section data-tab="about"><h2 data-i="t_cost"></h2>
+  <div style="overflow-x:auto"><table class="about" id="about"></table></div>
+  <p class="note" id="estim"></p></section>
 
 <section class="donate" id="support" data-tab="about"><h2 data-i="t_don"></h2><p class="note" data-i="n_don"></p>
   <div id="c_don"></div>
@@ -530,7 +535,7 @@ a.chip{text-decoration:none}a.chip:hover{border-color:var(--cloud);color:var(--c
 </section>
 
 <section id="contact" class="contact" data-tab="about"><h2 data-i="t_contact"></h2>
-  <div class="minis"><div class="mini" style="--c:var(--cloud)"><b data-i="ct1"></b><p data-i="ct1p"></p></div><div class="mini" style="--c:var(--ds)"><b data-i="ct2"></b><p data-i="ct2p"></p></div></div>
+  <p class="note" data-i="n_contact"></p>
   <form id="cform" class="cform" novalidate>
     <label><span data-i="f_topic"></span><select name="topic" id="f-topic"><option value="model" data-i="f_t1"></option><option value="bench" data-i="f_t4"></option><option value="support" data-i="f_t2"></option><option value="other" data-i="f_t3"></option></select></label>
     <label><span data-i="f_name"></span><input name="name" maxlength="100" autocomplete="name"></label>
@@ -540,7 +545,6 @@ a.chip{text-decoration:none}a.chip:hover{border-color:var(--cloud);color:var(--c
     <div class="wide frow"><button type="submit" class="cta c1" data-i="f_send"></button><span class="note" data-i="f_priv"></span></div>
     <p class="wide note" id="fstatus" role="status" aria-live="polite"></p>
   </form></section>
-<section data-tab="about"><h2 data-i="t_meth"></h2><div class="minis" id="meth"></div></section>
 </div>
 <div class="wrap detail" id="detail" hidden></div>
 
@@ -616,7 +620,7 @@ const T={en:{
  t_size:"Size vs knowledge (local models)",n_size:"Memory needed at 4-bit (GB) against the knowledge core. Mixture-of-experts models (hollow) compute only 3 to 4 B parameters per word.",
  t_lang:"English vs French",n_lang:"MedQA (English) vs FrenchMedMCQA exact match (French, 1–5 correct answers among 5, much harder to get fully right). Below the dashed line: relatively weaker in French.",
  t_helm:"MedHELM profiles",n_helm:"The seven automatic MedHELM tasks for the models that have completed them.",
- t_about:"About this benchmark",
+ t_about:"About Doc or Not?",
  n_about2:"Estimates. Compute time from the run logs. Tokens from items × typical prompt length (MedQA ≈ 250, FrenchMedMCQA ≈ 200, MedHELM ≈ 600 tokens) plus answers, reasoning tokens included for cloud models. Energy: PC under load ≈ 350 W (GPU ≈ 220 W + CPU and system); Mac (Apple silicon) ≈ 30 W; the patient's laptop ≈ 20 W. Projected for the whole campaign: ≈ 70 kWh, about €17 of electricity and ≈ 3.5 kg CO₂ on the French grid (≈ 50 g/kWh); most of it is the PC's, the Mac drawing ten times less. Local consultations: 6 models on 50 stations per language (reduced protocol). Projection: measured time per consultation for the cloud doctors (1.4 to 4 min); for local doctors, an estimate from their speed on this PC, replaced by measured values as runs finish. Cloud providers do not publish per-request energy, so cloud energy is not counted (n/d).",
  t_nut:"Results in a nutshell",
  t_x:"Eleven stories in one chart",n_x:"Each dot is a model. Pick a question on the left, or press ▶ for a guided tour: the dots move to their new place.",
@@ -650,7 +654,8 @@ const T={en:{
  fby:"An independent benchmark by <a href=\"https://prbibault.fr/\" rel=\"author\">Jean-Emmanuel Bibault</a>, MD, PhD.",fupd:"Last updated December 2026",disc_t:"Disclaimer",
  disc:"For research and information only. Nothing here is medical advice, and no score means a model is safe or approved for clinical use: always rely on a qualified health professional. Results describe specific model versions, settings and dates, and models change. Several measures rely on automated grading by a language model and on simulated patients, without physician validation yet. Model names and trademarks belong to their owners; this benchmark is not affiliated with or endorsed by any model provider.",
  indep:"Independent benchmark",
- t_meth:"Method",
+ t_meth:"Method",t_cost:"What the campaign costs",n_contact:"Suggest a model or a benchmark, offer help, or ask anything. Every suggested model goes through the same protocol.",
+ n_aboutl:"Doc or Not? is an independent benchmark of AI models on medical questions, in English and French, run by <a href=\"https://prbibault.fr/\" rel=\"author\">Jean-Emmanuel Bibault</a>, MD, PhD. Models you can run on your own computer and cloud models get the same questions, prompts and scoring, and every result is published here.",
  est:[["Time","From the run logs of each machine."],["Tokens","Items × typical prompt length (MedQA ≈ 250, FrenchMedMCQA ≈ 200, MedHELM ≈ 600 tokens) plus answers; reasoning tokens included for cloud models."],["Energy","PC under load ≈ 350 W (GPU ≈ 220 W + CPU and system): ≈ 70 kWh projected for the whole campaign, about €17 of electricity and ≈ 3.5 kg CO₂ on the French grid (≈ 50 g/kWh), mostly the PC's; the Mac (Apple silicon) draws ≈ 30 W."],["Cloud","Providers do not publish per-request energy, so cloud energy is not counted (n/d)."]],
  meth:[["Local models","Ollama, 4-bit weights, greedy decoding. Multiple-choice letters read from first-token scores."],["Cloud models","Called through their own interfaces at medium reasoning; letters read from the written answer."],["Statistics","95% confidence intervals (Wilson). Differences between models tested with paired exact McNemar tests, Holm-corrected."],["Independence","Run outside the model providers, with the same protocol, prompts and scoring for every model."]],
  reason:"reasoning",
@@ -851,7 +856,7 @@ const NEXT=[
 const NEXTC=[
  ["Muse Spark Open","Meta · cloud","Meta's largest open model (816 B, 42 B active), too big for this PC: full protocol through a hosting provider","Le plus grand modèle ouvert de Meta (816 B, 42 B actifs), trop grand pour ce PC : protocole complet via un hébergeur"]];
 // Simulated consultations (ECOS): runs done per doctor at time t (FR, EN, of 150 each), rate per hour over the last hours, ETA; refreshed by site_update.py
-const ECOS={t:"2026-12-05T08:15+01:00",d:[["Mistral Large 4",150,150,0.0,"2026-12-03T16:54+01:00",{"fr":[31.5,31.3,150],"en":[34.2,33.9,150]}],["Fable 5.2",150,150,0.0,"2026-12-03T15:36+01:00",{"fr":[52.8,47.1,150],"en":[50.4,45.0,150]}],["Astra 6.2",50,23,0.0,null,null,50],["Gemini 4 Neon",50,48,18.0,"2026-12-05T08:15+01:00",null,50]]};
+const ECOS={t:"2026-12-05T08:23+01:00",d:[["Mistral Large 4",150,150,0.0,"2026-12-03T16:54+01:00",{"fr":[31.5,31.3,150],"en":[34.2,33.9,150]}],["Fable 5.2",150,150,0.0,"2026-12-03T15:36+01:00",{"fr":[52.8,47.1,150],"en":[50.4,45.0,150]}],["Astra 6.2",50,23,0.0,null,null,50],["Gemini 4 Neon",50,49,17.5,"2026-12-05T08:15+01:00",null,50]]};
 function fmtWhen(iso){return new Intl.DateTimeFormat(L==="en"?"en-GB":"fr-FR",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"}).format(new Date(iso))}
 function drawNext(){
  const t=T[L],now=Date.now(),col={med:"var(--dk)",gen:"var(--local)",reason:"var(--dt)"};
@@ -1337,10 +1342,9 @@ function render(){
  document.getElementById("facts").innerHTML=[[String(M.length+NEXT.filter(e=>!M.some(m=>m.n===e[0])).length+NEXTC.filter(e=>typeof e[0]==="string").length),t.f[0],"var(--ink)"],[String(B.length-1+2),t.f[3],"var(--dk)"]/* 04/12: B counts FrenchMedMCQA partial credit apart (same benchmark); + HealthBench and AgentClinic, which run but have no column yet */,[L==="en"?"≈7,300":"≈7 300",t.f[4],"var(--dt)"],["2",t.f[5],"var(--ds)"]].map(([b,s,c,h],i)=>h?`<a class="fact" href="${h}" style="--c:${c};--dl:${i*80}ms"><b>${b}</b><span>${s} →</span></a>`:`<div class="fact" style="--c:${c};--dl:${i*80}ms"><b>${b}</b><span>${s}</span></div>`).join("");
  const ah=L==="en"?["hours","M tokens","kWh","models","items"]:["heures","M tokens","kWh","modèles","items"];
  const rows=[...ABOUT,[{en:"Whole campaign · projected",fr:"Campagne entière · projection"},"31","≈ 225,000","≈ 430","≈ 275","≈ 70"]];
- document.getElementById("about").innerHTML=rows.map((r,i)=>{const tot=i===rows.length-1,lab=r[0][L]||r[0],c=tot?"var(--local)":lab.includes("cloud")?"var(--cloud)":"var(--dk)";
-   return `<div class="bench" style="--c:${c};--dl:${i*70}ms"><h3 style="font:400 17px var(--sans);margin:0">${lab}</h3>
-   <div class="chips"><span class="chip">${r[1]} ${ah[3]}</span><span class="chip">${r[2]} ${ah[4]}</span>${tot?`<span class="chip d">${L==="en"?"incl. app tests & grading":"tests dans l'app & notation compris"}</span>`:""}</div>
-   <div class="stats"><div><b>${r[3]}</b><span>${ah[0]}</span></div><div><b>${r[4]}</b><span>${ah[1]}</span></div><div><b>${r[5]}</b><span>${ah[2]}</span></div></div></div>`}).join("");
+ document.getElementById("about").innerHTML=`<thead><tr><th>${L==="en"?"part":"partie"}</th><th>${ah[3]}</th><th>${ah[4]}</th><th>${ah[0]}</th><th>${ah[1]}</th><th>${ah[2]}</th></tr></thead><tbody>`+
+  rows.map((r,i)=>{const tot=i===rows.length-1,lab=r[0][L]||r[0],c=tot?"var(--local)":lab.includes("cloud")?"var(--cloud)":"var(--local)";
+   return `<tr${tot?' class="tot"':""}><td><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${c};margin-right:9px"></span>${lab}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`}).join("")+"</tbody>";
  const DC={knowledge:"var(--dk)",tasks:"var(--dt)",safety:"var(--ds)"},COL={MedQA:0,FrenchMedMCQA:1,"MedCalc-Bench":3,Medbullets:4,PubMedQA:5,EHRSQL:6,RaceBias:7,MedHallu:8,MEDEC:9};
  const G={ // question-format pictograms
   MedQA:`<g font-family="IBM Plex Mono" font-size="9" text-anchor="middle">${["A","B","C","D"].map((l,i)=>`<circle cx="${10+i*15}" cy="23" r="6" fill="${i==2?"var(--c)":"none"}" stroke="var(--c)"/><text x="${10+i*15}" y="40" fill="currentColor">${l}</text>`).join("")}</g>`,
@@ -1368,7 +1372,7 @@ function render(){
  document.getElementById("bextra").innerHTML=`${DT[L].also} ${BINFO.filter(b=>b.j==null).map(b=>blink(b.id,b.n)).join(" · ")}`;
  drawComp(); drawGen(); drawBlog(); drawMM(); drawHome(); drawLb(); drawModels(); drawNut(); drawNext(); drawExplorer(); drawCI(); drawGM(); drawDon(); drawTabs(); fromHash(false); drawSocial();
  const minis=(id,arr,cols)=>document.getElementById(id).innerHTML=arr.map(([b,txt],i)=>`<div class="mini" style="--c:${cols[i%cols.length]}"><b>${b}</b><p>${txt}</p></div>`).join("");
- minis("estim",t.est,["var(--dk)","var(--dt)","var(--local)","var(--cloud)"]);
+ document.getElementById("estim").innerHTML="Estimates. The projected total includes app tests and grading. "+t.est.map(([b,p])=>`<b>${b}</b>: ${p}`).join(" ");
  minis("meth",t.meth,["var(--local)","var(--cloud)","var(--dk)","var(--ds)"]);
  // 04/12 (user: "kind of broken having this many models on a single table"): the hero shows the top 8, the rest in the tabs
  document.getElementById("heroviz").innerHTML=[...M].sort((a,b)=>b.kq-a.kq).slice(0,8).map((m,i)=>{const v=m.kq;
