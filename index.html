@@ -517,6 +517,7 @@ a.chip{text-decoration:none}a.chip:hover{border-color:var(--cloud);color:var(--c
 <section data-tab="blog" id="blog"><h2 data-i="t_blog"></h2><p class="note" data-i="n_blog"></p><div id="posts"></div></section>
 
 <section data-tab="tests"><h2 data-i="t_bench"></h2><div class="legend"><span><i style="background:var(--dk)"></i><span data-i="lk"></span></span><span><i style="background:var(--dt)"></i><span data-i="lt"></span></span><span><i style="background:var(--ds)"></i><span data-i="ls"></span></span><span><i style="background:var(--dx)"></i><span data-i="lx"></span></span><span><i style="background:var(--local);border-radius:50%"></i>local</span><span><i style="background:var(--cloud);border-radius:50%"></i>cloud</span></div><p class="note" data-i="n_bench"></p><div class="benches" id="benches"></div><div id="becos" hidden></div></section>
+<section data-tab="tests" id="multimodal"><h2>Multimodal benchmarks</h2><p class="note">Planned after the current text runs: the same models, asked about medical images, ECGs and, later, recordings. Each question is also asked without its image, to measure what the model guesses from the text alone. Only openly licensed sets, chosen for low contamination; scores are accuracy against the dataset's own answer.</p><div class="benches" id="mmbench"></div></section>
 
 <section data-tab="about"><h2 data-i="t_about"></h2><p class="note" data-i="n_aboutl" style="font-size:15px;color:var(--ink)"></p>
   <h3 class="ah3" data-i="t_meth"></h3><div class="minis" id="meth"></div></section>
@@ -1307,6 +1308,15 @@ const MM=[
  ["ECG-QA · PTB-XL","1",{en:"ECG",fr:"ECG"},{en:"test split",fr:"jeu de test"},{en:"12-lead ECGs shown as images: rhythm, axis, conduction, infarction.",fr:"ECG 12 dérivations montrés en image : rythme, axe, conduction, infarctus."},"var(--dt)"],
  ["CBIS-DDSM · PathMMU · Kvasir-VQA","2",{en:"Mammography, pathology, endoscopy",fr:"Mammographie, anatomopathologie, endoscopie"},"",{en:"Second wave, once the first sets have run.",fr:"Deuxième vague, une fois les premiers jeux passés."},"var(--muted)"],
  ["PxSLU · CirCor · ICBHI","3",{en:"Sound: French prescriptions, heart, lungs",fr:"Son : ordonnances dictées en français, cœur, poumons"},"",{en:"For the models that take audio: spoken drug names and doses, murmurs, crackles and wheezes.",fr:"Pour les modèles qui prennent le son : noms et doses de médicaments dictés, souffles, crépitants et sibilants."},"var(--muted)"]];
+function drawMMB(){const box=document.getElementById("mmbench");if(!box)return;const w={1:"first wave",2:"second wave",3:"later"};
+ const GL={img:`<rect x="8" y="6" width="48" height="34" rx="5" fill="none" stroke="var(--c)"/><circle cx="22" cy="17" r="4" fill="var(--c)"/><path d="M8 34l14-12 10 9 8-6 16 13" fill="none" stroke="var(--c)"/>`,
+  ecg:`<path d="M4 26h12l4-10 5 20 5-26 4 16h26" fill="none" stroke="var(--c)" stroke-width="1.8" stroke-linejoin="round"/>`,
+  snd:`${[8,16,24,32,40,48,56].map((x,i)=>`<line x1="${x}" x2="${x}" y1="${23-[4,10,16,8,14,6,3][i]}" y2="${23+[4,10,16,8,14,6,3][i]}" stroke="var(--c)" stroke-width="3" stroke-linecap="round"/>`).join("")}`};
+ box.innerHTML=MM.map(([n,wave,dom,items,what,c],i)=>{const g=/ECG/.test(n)?"ecg":/Sound/.test(dom.en)?"snd":"img";
+  return `<div class="bench" style="--c:${c};--dl:${i*60}ms"><div class="bhead"><div class="glyph" style="color:var(--muted)"><svg viewBox="0 0 64 46">${GL[g]}</svg></div>
+  <div><h3>${n}</h3><div class="chips"><span class="chip d">${dom.en}</span>${items?`<span class="chip">${typeof items==="object"?items.en:items} items</span>`:""}</div></div></div>
+  <p>${what.en}</p><div class="chip" style="width:fit-content;margin-top:10px">Planned · ${w[wave]}</div></div>`}).join("")
+  +`<p class="note" style="grid-column:1/-1">Models: the image-capable models of the ranking (Qwen3.6, Qwen4, Gemma 4, MedGemma 2, Mistral-Small-3.2 and the cloud models), in the same conditions as the text tests.</p>`}
 function drawMM(){const e=L==="en",w={1:e?"first wave":"première vague",2:e?"second wave":"deuxième vague",3:e?"later":"plus tard"};
  document.getElementById("mm").innerHTML=MM.map(([n,wave,dom,items,what,c],i)=>`<div class="bench" style="align-content:start;--c:${c};--dl:${i*60}ms"><div class="chips"><span class="chip d">${dom[L]}</span><span class="chip">${w[wave]}</span>${items?`<span class="chip">${typeof items==="object"?items[L]:items} ${e?"items":"items"}</span>`:""}</div><h3 style="font:400 17px var(--sans);margin:0">${n}</h3><p class="note">${what[L]}</p></div>`).join("")
   +`<p class="note" style="grid-column:1/-1">${e?"Models: the image-capable models of the ranking (Qwen3.6, Qwen4, Gemma 4, MedGemma 2, Mistral-Small-3.2 and the cloud models), in the same conditions as the text tests.":"Modèles : ceux du classement qui lisent les images (Qwen3.6, Qwen4, Gemma 4, MedGemma 2, Mistral-Small-3.2 et les modèles cloud), dans les mêmes conditions que les tests texte."}</p>`}
@@ -1464,7 +1474,7 @@ function render(){
    <div><h3>${blink(BINFO.find(b=>b.key===n).id,n)}</h3><div class="chips"><span class="chip d">${t.d[d][0]}</span><span class="chip">${lg}</span><span class="chip">${it} ${L==="en"?"items":"items"}</span></div></div></div>
    <p>${w}</p>${COL[n]==null?`<div class="chip" style="width:fit-content;margin:10px 0">${L==="en"?"Run on every model · results to come":"Passé sur chaque modèle · résultats à venir"}</div>`:`<div class="strip">${strip(COL[n],dl+200)}</div>`}
    <details><summary>${L==="en"?"How it is scored":"Comment c'est noté"}</summary><p>${h}</p><p>${sc}</p></details><a class="bmore" href="#b/${BINFO.find(b=>b.key===n).id}">${DT[L].see}</a></div>`}).join("");
- drawComp(); drawGen(); drawBlog(); drawMM(); drawHome(); drawLb(); drawModels(); drawNut(); drawNext(); drawExplorer(); drawCI(); drawGM(); drawDon(); drawTabs(); fromHash(false); drawSocial();
+ drawComp(); drawGen(); drawBlog(); drawMM(); drawMMB(); drawHome(); drawLb(); drawModels(); drawNut(); drawNext(); drawExplorer(); drawCI(); drawGM(); drawDon(); drawTabs(); fromHash(false); drawSocial();
  const minis=(id,arr,cols)=>document.getElementById(id).innerHTML=arr.map(([b,txt],i)=>`<div class="mini" style="--c:${cols[i%cols.length]}"><b>${b}</b><p>${txt}</p></div>`).join("");
  document.getElementById("estim").innerHTML="Estimates. The projected total includes app tests and grading. "+t.est.map(([b,p])=>`<b>${b}</b>: ${p}`).join(" ");
  minis("meth",t.meth,["var(--local)","var(--cloud)","var(--dk)","var(--ds)"]);
