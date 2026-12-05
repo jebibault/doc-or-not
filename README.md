@@ -82,15 +82,15 @@ One article per new model on the results page (Blog tab), dated on the model's r
 - 1 December 2026: MedGemma 2, a clear step up from MedGemma, still behind its base Gemma 4 on text (verdict: −).
 - 4 December 2026: Qwen4, the same exam score as Qwen3.6, better calibrated, a much heavier file (verdict: +).
 
-Analyses across models (5 December 2026), each with its interactive figures (these replace the comparison charts that were on the Models page):
+Analyses across models, each dated when its finding first appeared on the results page and updated on 5 December 2026 with MedGemma 2 and Qwen4, each with its interactive figures (these replace the comparison charts that were on the Models page):
 
-- Medical vs general models: the specialist no longer wins.
-- English vs French: the exam gap is mostly a small-model problem.
-- Size and knowledge: newer beats bigger.
-- Local vs cloud: a gap of 13 to 20 points on medical exams.
-- Exams vs clinical work: knowing the answers is not doing the job.
-- Speed and energy: the fastest strong local model is also the most accurate.
-- Calibration: which models know when they are wrong?
+- 4 December 2026: Medical vs general models: the specialist no longer wins.
+- 3 December 2026: English vs French: the exam gap is mostly a small-model problem.
+- 2 December 2026: Size and knowledge: newer beats bigger.
+- 5 December 2026: Local vs cloud: a gap of 13 to 20 points on medical exams.
+- 3 December 2026: Exams vs clinical work: knowing the answers is not doing the job.
+- 2 December 2026: Speed and energy: the fastest strong local model is also the most accurate.
+- 3 December 2026: Calibration: which models know when they are wrong?
 
 ## Method
 
