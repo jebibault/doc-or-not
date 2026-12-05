@@ -35,6 +35,7 @@ MedQA (USMLE, EN, 1,273 items, accuracy); FrenchMedMCQA (French pharmacy exams, 
 | 23 | MedGemma 2 E4B | local | 2026-12-01 | 30.5 (3 domains) | 48.6 | 17.4 | 25.4 | – | 60.3 | 20.4 | 0.0 | 45.8 | 68.0 | 0.0 | 50.9 | 0.0 | 52.1 | – |
 | 24 | Gemini 4 Neon | cloud | 2026-11-18 | – | – | – | – | 41.8 | 96.0 | 93.7 | – | – | – | – | – | – | – | 41.8 |
 | 25 | Astra 6.2 | cloud | 2026-11-17 | – | 89.9 | – | – | – | 97.4 | 91.6 | 54.2 | 91.2 | 79.5 | – | – | – | 73.9 | – |
+| 26 | Qwen3-32B | local | 2025-04-29 | – | – | – | – | – | 73.9 | 63.2 | – | – | – | – | – | – | – | – |
 
 – = not measured yet. Composite needs all four domains; '(3 domains)' = consultations not graded yet.
 
@@ -309,9 +310,11 @@ This reverses the previous generation. MedGemma 1 27B beat its base Gemma 3 27B 
 
 MedGemma 2 E4B drops to 20.4% exact answers on the French exams, against 26.2% for MedGemma-4B and 35.5% for its own base Gemma 4 E4B (p < 0.001). The cause is visible in its answers: where one to five options are correct (1.9 on average), it ticks 3.8 on average. Its partial-credit score is unchanged (51.0 against 50.6), so it is not less knowledgeable; it no longer follows the instruction to select only the correct options. On three MedHELM tasks (MedCalc, EHRSQL, MedHallu) it scores 0, because it starts reasoning in plain text ("The user wants me to…") and is cut off by HELM's short output limit. Gemma 4 E4B fails the same way on all three, so this is a trait of the E4B architecture under HELM's constraints, not a lack of knowledge. It still matters for anyone building on it.
 
+The same habit sinks it in the AgentClinic consultations: instead of speaking to the patient, it writes out its plan and numbered lists of questions. It reaches no correct diagnosis in 107 cases, and 82 never end with a diagnosis at all. On HealthBench, where it answers a single message, it scores 34.0, against 30.3 for MedGemma-4B.
+
 #### Limits of this review
 
-Four-bit weights (Unsloth UD-Q4_K_XL), greedy decoding, the thought channel closed for MedHELM. A medical fine-tune may suffer more from quantization than its base; we have not measured that. MedGemma 2 is multimodal, and images (radiology, dermatology, pathology, fundus) are probably where its medical training pays off; our image track will test exactly that on the 2026 models. HealthBench and AgentClinic for E4B are still running; this article will be updated.
+Four-bit weights (Unsloth UD-Q4_K_XL), greedy decoding, the thought channel closed for MedHELM. A medical fine-tune may suffer more from quantization than its base; we have not measured that. MedGemma 2 is multimodal, and images (radiology, dermatology, pathology, fundus) are probably where its medical training pays off; our image track will test exactly that on the 2026 models.
 
 For: (+) Clear progress over MedGemma 1 on every text test (+5.7 MedQA, +8.0 French exams). (+) Same memory, far less compute per token (4 B active instead of 27 B dense). (+) Better on biomedical literature (PubMedQA) and health records (EHRSQL) than its base.
 
