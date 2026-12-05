@@ -2,9 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://docornot.org/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://docornot.org/blog-qwen4.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://docornot.org/blog-qwen4-fr.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://docornot.org/blog-medgemma-2.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://docornot.org/blog-medgemma-2-fr.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://docornot.org/llms.txt</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://docornot.org/llms-full.txt</loc><lastmod>2026-12-05</lastmod></url>
 </urlset>
