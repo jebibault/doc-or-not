@@ -772,12 +772,12 @@ function drawGM(){
   const d=document.createElement("div");d.appendChild(s);box.appendChild(d)})}
 // Upcoming models: estimated schedule (Paris time) from typical run times on this PC; progress is an estimate, updated as runs finish
 const NEXT=[
- ["Qwen3-32B", "32 B dense", 19, "gen", "2026-12-05T05:34+01:00", "2026-12-05T17:34+01:00", 0, "Largest dense Qwen3", "Le plus grand Qwen3 dense"],
- ["Muse Glimmer 30B", "30 B dense", 18, "gen", "2026-12-05T17:34+01:00", "2026-12-06T05:34+01:00", 0, "Meta's latest open model (Muse), reasoning switched off as for Qwen3", "Le dernier modèle ouvert de Meta (Muse), raisonnement désactivé comme pour Qwen3"]];
+ ["Qwen3-32B", "32 B dense", 19, "gen", "2026-12-05T05:34+01:00", "2026-12-05T18:30+01:00", 0, "Largest dense Qwen3", "Le plus grand Qwen3 dense"],
+ ["Muse Glimmer 30B", "30 B dense", 18, "gen", "2026-12-05T18:30+01:00", "2026-12-06T06:30+01:00", 0, "Meta's latest open model (Muse), reasoning switched off as for Qwen3", "Le dernier modèle ouvert de Meta (Muse), raisonnement désactivé comme pour Qwen3"]];
 const NEXTC=[
  ["Muse Spark Open","Meta · cloud","Meta's largest open model (816 B, 42 B active), too big for this PC: full protocol through a hosting provider","Le plus grand modèle ouvert de Meta (816 B, 42 B actifs), trop grand pour ce PC : protocole complet via un hébergeur"]];
 // Simulated consultations (ECOS): runs done per doctor at time t (FR, EN, of 150 each), rate per hour over the last hours, ETA; refreshed by site_update.py
-const ECOS={t:"2026-12-05T05:34+01:00",d:[["Mistral Large 4",150,150,0.0,"2026-12-03T16:54+01:00",{"fr":[31.5,31.3,150],"en":[34.2,33.9,150]}],["Fable 5.2",150,150,0.0,"2026-12-03T15:36+01:00",{"fr":[52.8,47.1,150],"en":[50.4,45.0,150]}],["Astra 6.2",50,22,0.0,null,null,50],["Gemini 4 Neon",50,12,9.0,"2026-12-05T09:45+01:00",null,50]]};
+const ECOS={t:"2026-12-05T06:43+01:00",d:[["Mistral Large 4",150,150,0.0,"2026-12-03T16:54+01:00",{"fr":[31.5,31.3,150],"en":[34.2,33.9,150]}],["Fable 5.2",150,150,0.0,"2026-12-03T15:36+01:00",{"fr":[52.8,47.1,150],"en":[50.4,45.0,150]}],["Astra 6.2",50,23,0.0,null,null,50],["Gemini 4 Neon",50,21,4.5,"2026-12-05T13:00+01:00",null,50]]};
 function fmtWhen(iso){return new Intl.DateTimeFormat(L==="en"?"en-GB":"fr-FR",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"}).format(new Date(iso))}
 function drawNext(){
  const t=T[L],now=Date.now(),col={med:"var(--dk)",gen:"var(--local)",reason:"var(--dt)"};
