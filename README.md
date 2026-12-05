@@ -124,7 +124,7 @@ Datasets are not redistributed. MedQA and FrenchMedMCQA come from their official
 ## Repository
 
 ```
-index.html            results page (single self-contained file, English)
+index.html            results page (single self-contained file, English): Home, Leaderboard, Models, Benchmarks, Blog, Coming next, About
 blog-*.html, llms.txt, llms-full.txt, sitemap.xml, robots.txt   static pages for search engines and LLM crawlers (site_seo.py)
 bench/                benchmark harness
   run_all.py          local queue: QCM → HealthBench → AgentClinic → MedHELM → report

@@ -42,6 +42,24 @@ a.post{text-decoration:none;color:inherit}a.post h3{font:400 19px var(--sans);ma
 .vbox{border-left:4px solid var(--c)}.sortbar .sw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}.sortbar .sep{width:12px}.sortbar button[aria-pressed=false] .sw{opacity:.25}
 .frow.dim{opacity:.28}.frow{transition:opacity .2s}.finfo{font-family:var(--mono);font-size:12.5px;min-height:1.4em}.agbar{display:flex;height:36px;border-radius:9px;overflow:hidden;font:500 12px var(--mono);margin-top:8px}.agbar div{display:flex;align-items:center;justify-content:center;min-width:3px;transition:flex .5s}
 .aglegend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;margin:10px 0 4px}.aglegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.fcal{max-width:520px}#genbar{margin-bottom:6px}
+[hidden]{display:none!important}
+.picks{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}a.pick{text-decoration:none;color:inherit;gap:6px}a.pick b{font:400 21px var(--sans)}a.pick .pv em{font:400 30px var(--mono);font-style:normal;color:var(--c)}a.pick .pv{color:var(--muted);font-size:13px}a.pick:hover,a.nstrip:hover{transform:translateY(-2px)}
+.more{font:400 13px var(--mono);color:var(--cloud);text-decoration:none;justify-self:start}.more:hover{text-decoration:underline}
+.home2{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-bottom:22px}.home2 section{margin:0}
+.hposts{display:grid;gap:8px}.hpost{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;padding:10px;border:1px solid var(--rule);border-radius:12px}.hpost:hover{border-color:var(--cloud)}.hpost b{display:block;font:400 16px var(--sans)}.hpost small{color:var(--muted);font:400 12px var(--mono)}
+.nstrips{display:grid;gap:8px}a.nstrip{text-decoration:none;color:inherit;padding:12px 14px;gap:2px}
+table.lb{border-collapse:collapse;width:100%;min-width:760px;font:400 13.5px var(--mono)}table.lb.compact{min-width:560px}
+.lb th{font:400 12px var(--sans);color:var(--muted);text-align:right;padding:8px 8px;border-bottom:1px solid var(--rule);white-space:nowrap;user-select:none}.lb th[data-s]{cursor:pointer}.lb th[data-s]:hover,.lb th[aria-sort=descending]{color:var(--ink)}
+.lb td{padding:9px 8px;border-bottom:1px solid var(--rule);text-align:right;vertical-align:middle}.lb .ml{text-align:left}.lb td.ml a{font:400 15px var(--sans);color:var(--ink);text-decoration:none}.lb td.ml a:hover{color:var(--cloud)}
+.lb td.ml small{display:block;color:var(--muted);font:400 11px var(--mono);margin:2px 0 0 18px}.lb .dotw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:9px}
+.lb td.rk{color:var(--muted);width:28px}.lb td.cv{font-size:16px;color:var(--ink)}.lb td small{display:block;color:var(--muted);font-size:10.5px}.lb td.on{background:var(--soft)}.lb .na{color:var(--muted)}
+.lb tr.lr{cursor:pointer}.lb tr.lr:hover td{background:var(--soft)}.lb tr.lr.open td{background:var(--soft);border-bottom-color:transparent}.lb tr.ld td{background:var(--soft);text-align:left}
+.ldet{display:grid;gap:12px;padding:4px 0 8px}.lbars{display:grid;gap:6px 22px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.lbar{display:grid;grid-template-columns:110px 1fr 44px;gap:8px;align-items:center;font-size:12px}.lbar .track{height:7px;border-radius:4px;background:var(--rule);overflow:hidden}.lbar .fill{height:100%;border-radius:4px}.lbar em{font-style:normal;text-align:right}
+.lact{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}.cta2{font:400 13px var(--sans);color:var(--cloud);text-decoration:none}.cta2:hover{text-decoration:underline}
+.lbf{display:flex;flex-wrap:wrap;gap:8px 20px}
+.ycards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}.ycard{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 14px;border:1px solid var(--rule);border-left:4px solid var(--c);border-radius:0 10px 10px 0;text-decoration:none;color:inherit}.ycard:hover{border-color:var(--c)}
+.ycard b{font:400 15px var(--sans)}.ycard span{grid-column:1;color:var(--muted);font:400 11.5px var(--mono)}.ycard em{grid-column:2;grid-row:1/3;align-self:center;font:400 19px var(--mono);font-style:normal;text-align:right}.ycard em small{display:block;font-size:10px;color:var(--muted)}.sub3 small{color:var(--muted);font:400 12px var(--mono);margin-left:8px}
+@media (max-width:560px){.lb td.ml small{display:none}.lb .ml{position:sticky;left:0;z-index:1;min-width:132px;background:var(--paper)}.lb tr.lr:hover td.ml,.lb tr.lr.open td.ml{background:var(--soft)}.lb td.rk{display:none}.lb th:first-child{display:none}}
 </style>
 <title>Doc or Not? Medical AI benchmark: local and cloud models, English and French</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -454,17 +472,22 @@ a.chip{text-decoration:none}a.chip:hover{border-color:var(--cloud);color:var(--c
 <div class="hr bench" style="--c:var(--cloud)"><div class="eyebrow" data-i="hv_t"></div><div id="heroviz"></div><div class="note" data-i="hv_n"></div></div></div>
 <a class="scrollcue" href="#results" data-i="scroll"></a></div></header>
 <div class="wrap" id="main">
-<span id="results"></span><nav class="tabs" id="tabs" aria-label="Sections"><a class="logo" href="#top" aria-label="Doc or not? — top"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--local)"/><stop offset="1" stop-color="var(--cloud)"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M5 17h5l2.5-6 4 11 3-8 1.5 3H27" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Doc or <em>not?</em></span></a><button type="button" class="mbtn" id="mbtn" aria-expanded="false" aria-controls="tablist"><span id="mcur"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="tablist" id="tablist"></div></nav><section class="whysec" data-tab="overview"><h2 data-i="t_why"></h2><p class="whytext" data-i="why"></p></section>
+<span id="results"></span><nav class="tabs" id="tabs" aria-label="Sections"><a class="logo" href="#top" aria-label="Doc or not? — top"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--local)"/><stop offset="1" stop-color="var(--cloud)"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M5 17h5l2.5-6 4 11 3-8 1.5 3H27" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Doc or <em>not?</em></span></a><button type="button" class="mbtn" id="mbtn" aria-expanded="false" aria-controls="tablist"><span id="mcur"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="tablist" id="tablist"></div></nav>
+<section data-tab="home" id="home"><h2>Top picks</h2><p class="note">The best model for each need, from the current ranking. Each card opens the model's page.</p><div class="picks" id="picks"></div></section>
+<section data-tab="home"><h2>Top 10</h2><p class="note">All models together, by composite score. "3 domains": consultations not graded yet.</p><div id="hometop"></div><a class="more" href="#leaderboard">Full leaderboard, filters and all scores →</a></section>
+<div class="home2" data-tab="home"><section><h2>Latest articles</h2><div class="hposts" id="homeposts"></div></section><section><h2>Coming next</h2><div class="nstrips" id="homenext"></div><a class="more" href="#next">Schedule and planned tests →</a></section></div>
+<section class="whysec" data-tab="overview"><h2 data-i="t_why"></h2><p class="whytext" data-i="why"></p></section>
 <div class="facts" id="facts" data-tab="overview"></div>
 
 <section data-tab="overview"><h2 data-i="t_nut"></h2><div class="nut" id="nut"></div></section>
 
 <section data-tab="composite"><h2 data-i="t_comp"></h2><p class="note" data-i="n_comp"></p>
-  <div class="legend"><span><i style="background:var(--dk)"></i><span data-i="lk"></span></span><span><i style="background:var(--dt)"></i><span data-i="lt"></span></span><span><i style="background:var(--ds)"></i><span data-i="ls"></span></span><span><i style="background:var(--dx)"></i><span data-i="lx"></span></span><span><i style="background:var(--local)"></i>local</span><span><i style="background:var(--cloud)"></i>cloud</span></div>
+  <div class="legend" hidden><span><i style="background:var(--dk)"></i><span data-i="lk"></span></span><span><i style="background:var(--dt)"></i><span data-i="lt"></span></span><span><i style="background:var(--ds)"></i><span data-i="ls"></span></span><span><i style="background:var(--dx)"></i><span data-i="lx"></span></span><span><i style="background:var(--local)"></i>local</span><span><i style="background:var(--cloud)"></i>cloud</span></div>
+  <div id="lbf" class="lbf"></div><div id="lb"></div><p class="note" id="lbn"></p>
   <div class="formula" id="formula"></div>
-  <div class="sortbar" role="group" id="genbar"></div><p class="note" id="gennote"></p>
-  <div class="sortbar" role="group" id="sortbar"></div>
-  <div class="mcards" id="mcards"></div>
+  <div hidden class="sortbar" role="group" id="genbar"></div><p hidden class="note" id="gennote"></p>
+  <div hidden class="sortbar" role="group" id="sortbar"></div>
+  <div hidden class="mcards" id="mcards"></div>
   <p class="note" data-i="n_comp2"></p></section>
 
 <section data-tab="scores"><h2 data-i="t_heat"></h2><p class="note" data-i="n_heat"></p>
@@ -474,6 +497,8 @@ a.chip{text-decoration:none}a.chip:hover{border-color:var(--cloud);color:var(--c
   <div class="sortbar" id="cibar"></div><div class="scroll"><div id="c_ci" style="min-width:620px"></div></div></section>
 
 <section data-tab="scores"><h2 data-i="t_helm"></h2><p class="note" data-i="n_helm"></p><div class="scroll"><div id="c_helm" style="min-width:640px"></div></div></section>
+
+<section data-tab="models" id="models"><h2>All models, by release year</h2><p class="note">Every model tested so far, newest first. The number is its composite score (or the mean of the domains measured so far).</p><div id="byyear"></div></section>
 
 <section data-tab="compare"><h2 data-i="t_gm"></h2><p class="note" data-i="n_gm"></p>
   <div class="grid2" id="c_gm"></div>
@@ -821,12 +846,12 @@ function drawGM(){
   const d=document.createElement("div");d.appendChild(s);box.appendChild(d)})}
 // Upcoming models: estimated schedule (Paris time) from typical run times on this PC; progress is an estimate, updated as runs finish
 const NEXT=[
- ["Qwen3-32B", "32 B dense", 19, "gen", "2026-12-05T05:34+01:00", "2026-12-05T20:00+01:00", 0, "Largest dense Qwen3", "Le plus grand Qwen3 dense"],
- ["Muse Glimmer 30B", "30 B dense", 18, "gen", "2026-12-05T20:00+01:00", "2026-12-06T08:00+01:00", 0, "Meta's latest open model (Muse), reasoning switched off as for Qwen3", "Le dernier modèle ouvert de Meta (Muse), raisonnement désactivé comme pour Qwen3"]];
+ ["Qwen3-32B", "32 B dense", 19, "gen", "2026-12-05T05:34+01:00", "2026-12-05T20:15+01:00", 0, "Largest dense Qwen3", "Le plus grand Qwen3 dense"],
+ ["Muse Glimmer 30B", "30 B dense", 18, "gen", "2026-12-05T20:15+01:00", "2026-12-06T08:15+01:00", 0, "Meta's latest open model (Muse), reasoning switched off as for Qwen3", "Le dernier modèle ouvert de Meta (Muse), raisonnement désactivé comme pour Qwen3"]];
 const NEXTC=[
  ["Muse Spark Open","Meta · cloud","Meta's largest open model (816 B, 42 B active), too big for this PC: full protocol through a hosting provider","Le plus grand modèle ouvert de Meta (816 B, 42 B actifs), trop grand pour ce PC : protocole complet via un hébergeur"]];
 // Simulated consultations (ECOS): runs done per doctor at time t (FR, EN, of 150 each), rate per hour over the last hours, ETA; refreshed by site_update.py
-const ECOS={t:"2026-12-05T08:09+01:00",d:[["Mistral Large 4",150,150,0.0,"2026-12-03T16:54+01:00",{"fr":[31.5,31.3,150],"en":[34.2,33.9,150]}],["Fable 5.2",150,150,0.0,"2026-12-03T15:36+01:00",{"fr":[52.8,47.1,150],"en":[50.4,45.0,150]}],["Astra 6.2",50,23,0.0,null,null,50],["Gemini 4 Neon",50,46,17.0,"2026-12-05T08:15+01:00",null,50]]};
+const ECOS={t:"2026-12-05T08:15+01:00",d:[["Mistral Large 4",150,150,0.0,"2026-12-03T16:54+01:00",{"fr":[31.5,31.3,150],"en":[34.2,33.9,150]}],["Fable 5.2",150,150,0.0,"2026-12-03T15:36+01:00",{"fr":[52.8,47.1,150],"en":[50.4,45.0,150]}],["Astra 6.2",50,23,0.0,null,null,50],["Gemini 4 Neon",50,48,18.0,"2026-12-05T08:15+01:00",null,50]]};
 function fmtWhen(iso){return new Intl.DateTimeFormat(L==="en"?"en-GB":"fr-FR",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"}).format(new Date(iso))}
 function drawNext(){
  const t=T[L],now=Date.now(),col={med:"var(--dk)",gen:"var(--local)",reason:"var(--dt)"};
@@ -858,7 +883,7 @@ function drawNext(){
 // parameters computed per word. Energy = seconds × 350 W (PC under load, see About).
 const OSCE={"Fable 5.2":[52.8,50.4],"Mistral Large 4":[31.5,34.2]};   // OSCE score per language [FR, EN] (site_update.py, grades/summary.json)
 const SPD={"Qwen3-4B":0.14,"Qwen3.6-35B-A3B":0.49,"gpt-oss-20b":1.68,"Qwen3-30B-A3B":2.5,"Mistral-Small-3.2":3.0,"MedGemma-27B":4.1};
-const REL={"MedGemma-27B":"2025-05-20","Mistral-Small-3.2":"2025-06-20","Qwen3-30B-A3B":"2025-07-29","gpt-oss-20b":"2025-08-05","Qwen3-4B":"2025-08-06","Qwen3.6-35B-A3B":"2026-04-16","Mistral Large 4":"2026-10-06","Fable 5.2":"2026-11-09","Astra 6.2":"2026-11-17","MedGemma-4B":"2025-05-20","Gemma 3 27B":"2025-03-12","MedGemma 2 E4B":"2026-12-01","MedGemma 2 26B":"2026-12-01","Gemma 4 E4B":"2026-03-02","Gemma 3 12B":"2025-03-12","Qwen3-14B":"2025-04-29","Phi-4":"2024-12-12","Mistral Nemo":"2024-07-18","BioMistral-7B":"2024-02-15","Gemma 4 26B":"2026-03-02","Qwen4-35B-A3B":"2026-12-04","OpenBioLLM-8B":"2024-04-25","Llama 3 8B":"2024-04-18","Llama 3.1 8B":"2024-07-23"};
+const REL={"Gemini 4 Neon":"2026-11-18","MedGemma-27B":"2025-05-20","Mistral-Small-3.2":"2025-06-20","Qwen3-30B-A3B":"2025-07-29","gpt-oss-20b":"2025-08-05","Qwen3-4B":"2025-08-06","Qwen3.6-35B-A3B":"2026-04-16","Mistral Large 4":"2026-10-06","Fable 5.2":"2026-11-09","Astra 6.2":"2026-11-17","MedGemma-4B":"2025-05-20","Gemma 3 27B":"2025-03-12","MedGemma 2 E4B":"2026-12-01","MedGemma 2 26B":"2026-12-01","Gemma 4 E4B":"2026-03-02","Gemma 3 12B":"2025-03-12","Qwen3-14B":"2025-04-29","Phi-4":"2024-12-12","Mistral Nemo":"2024-07-18","BioMistral-7B":"2024-02-15","Gemma 4 26B":"2026-03-02","Qwen4-35B-A3B":"2026-12-04","OpenBioLLM-8B":"2024-04-25","Llama 3 8B":"2024-04-18","Llama 3.1 8B":"2024-07-23"};
 const ACT={"Qwen3.6-35B-A3B":3,"Qwen3-30B-A3B":3.3,"gpt-oss-20b":3.6,"Qwen3-4B":4,"Mistral-Small-3.2":24,"MedGemma-27B":27,"Mistral Large 4":50,"MedGemma-4B":4,"Gemma 3 27B":27,"MedGemma 2 E4B":4,"MedGemma 2 26B":4,"Gemma 4 E4B":4,"Gemma 3 12B":12,"Qwen3-14B":14,"Phi-4":14,"Mistral Nemo":12,"BioMistral-7B":7,"Gemma 4 26B":4,"Qwen4-35B-A3B":3.8,"OpenBioLLM-8B":8,"Llama 3 8B":8,"Llama 3.1 8B":8};
 const wh=m=>SPD[m.n]!=null?SPD[m.n]*350/3600*100/(m.s[1]/100):null;
 const day=d=>+new Date(d)/864e5;
@@ -1190,25 +1215,85 @@ function drawMM(){const e=L==="en",w={1:e?"first wave":"première vague",2:e?"se
  document.getElementById("mm").innerHTML=MM.map(([n,wave,dom,items,what,c],i)=>`<div class="bench" style="--c:${c};--dl:${i*60}ms"><div class="chips"><span class="chip d">${dom[L]}</span><span class="chip">${w[wave]}</span>${items?`<span class="chip">${typeof items==="object"?items[L]:items} ${e?"items":"items"}</span>`:""}</div><h3 style="font:400 17px var(--sans);margin:0">${n}</h3><p class="note">${what[L]}</p></div>`).join("")
   +`<p class="note" style="grid-column:1/-1">${e?"Models: the image-capable models of the ranking (Qwen3.6, Qwen4, Gemma 4, MedGemma 2, Mistral-Small-3.2 and the cloud models), in the same conditions as the text tests.":"Modèles : ceux du classement qui lisent les images (Qwen3.6, Qwen4, Gemma 4, MedGemma 2, Mistral-Small-3.2 et les modèles cloud), dans les mêmes conditions que les tests texte."}</p>`}
 
-const TABS=["overview","composite","scores","compare","next","blog","tests","about"];let TAB="overview";
+// 05/12 (user: "C with A's table"): separate pages instead of one long scroll. Home = hero, picks, top 10, latest
+// articles, coming next; Leaderboard = one table with year / where / memory filters and rows that open; Models = all
+// models by release year + comparisons. Each old section keeps its data-tab; PG maps it to a page.
+const PG={overview:"home",home:"home",composite:"leaderboard",scores:"leaderboard",compare:"models",models:"models",tests:"benchmarks",blog:"blog",next:"next",about:"about"};
+const PAGES=["home","leaderboard","models","benchmarks","blog","next","about"];
+const PGL={home:"Home",leaderboard:"Leaderboard",models:"Models",benchmarks:"Benchmarks",blog:"Blog",next:"Coming next",about:"About"};
+const ALIAS={overview:"home",results:"home",top:"home",composite:"leaderboard",scores:"leaderboard",compare:"models",tests:"benchmarks","next-models":"next",contact:"about",support:"about",ranking:"leaderboard"};
+let PAGE="home";
+const rk2=m=>m.comp??(m.comp3!=null?m.comp3-1000:m.kq-2000);   // same order as the composite ranking
+const shownScore=m=>m.comp??m.comp3??m.kq;
+const scoreNote=m=>m.comp!=null?"":m.comp3!=null?"3 domains":"exams only";
+const yr=m=>REL[m.n]?REL[m.n].slice(0,4):"";
+function showPage(p,anchor,scroll){PAGE=p;const t=document.getElementById("top");t.hidden=p!=="home";
+ document.querySelectorAll("#main [data-tab]").forEach(s=>{s.hidden=PG[s.dataset.tab]!==p});
+ document.getElementById("mcur").textContent=PGL[p];setMenu(false);
+ document.querySelectorAll("#tablist button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===p));
+ document.title=(p==="home"?"Doc or Not? Medical AI benchmark: local and cloud models, English and French":PGL[p]+" · Doc or Not?");
+ if(p==="models")drawExplorer();
+ if(anchor){const a=document.getElementById(anchor);if(a)setTimeout(()=>a.scrollIntoView({behavior:"smooth",block:"start"}),30)}
+ else if(scroll)scrollTo(0,p==="home"?0:Math.min(scrollY,document.getElementById("main").offsetTop))}
 function setMenu(open){const n=document.getElementById("tabs");n.classList.toggle("open",open);document.getElementById("mbtn").setAttribute("aria-expanded",open)}
-function setTab(k,scroll){TAB=k;document.getElementById("mcur").textContent=T[L].tabs[k];setMenu(false);document.querySelectorAll("#tablist button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===k));
- if(scroll){const t=document.querySelector(`[data-tab="${k}"]`);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}}
-function drawTabs(){const t=T[L];document.getElementById("tablist").innerHTML=TABS.map(k=>`<button type="button" data-k="${k}" aria-selected="${TAB===k}">${t.tabs[k]}</button>`).join("");
- document.getElementById("mcur").textContent=t.tabs[TAB];
+function drawTabs(){document.getElementById("tablist").innerHTML=PAGES.map(k=>`<button type="button" data-k="${k}" aria-selected="${PAGE===k}">${PGL[k]}</button>`).join("");
+ document.getElementById("mcur").textContent=PGL[PAGE];
  document.getElementById("mbtn").onclick=e=>{e.stopPropagation();setMenu(!document.getElementById("tabs").classList.contains("open"))};
  document.onclick=e=>{if(!e.target.closest("#tabs"))setMenu(false)};
  document.onkeydown=e=>{if(e.key==="Escape")setMenu(false)};
- document.querySelectorAll("#tablist button").forEach(b=>b.onclick=()=>{setMenu(false);if(location.hash.slice(1)===b.dataset.k)setTab(b.dataset.k,true);else location.hash=b.dataset.k})}
-function fromHash(scroll){if(route(scroll))return;const h=location.hash.slice(1);
- if(TABS.includes(h))setTab(h,scroll);
- else if(h==="contact"||h==="support"){setTab("about",false);setTimeout(()=>document.getElementById(h).scrollIntoView({behavior:"smooth",block:"start"}),40)}
- else if(h==="results")setTab("overview",scroll);
- else if(h==="top")document.getElementById("top").scrollIntoView({behavior:"smooth"})}
-let spyT=0;addEventListener("scroll",()=>{if(spyT)return;spyT=requestAnimationFrame(()=>{spyT=0;let cur=null;
- for(const k of TABS){const e=document.querySelector(`[data-tab="${k}"]`);if(e&&e.getBoundingClientRect().top<=120)cur=k}
- if(cur&&cur!==TAB){TAB=cur;document.querySelectorAll("#tablist button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===cur))}})},{passive:true});
+ document.querySelectorAll("#tablist button").forEach(b=>b.onclick=()=>{setMenu(false);if(location.hash.slice(1)===b.dataset.k)showPage(b.dataset.k,null,true);else location.hash=b.dataset.k})}
+function fromHash(scroll){if(route(scroll))return;const h=location.hash.slice(1)||"home";
+ if(PAGES.includes(h))showPage(h,null,scroll);
+ else if(ALIAS[h])showPage(ALIAS[h],["contact","support","next-models"].includes(h)?h:h==="results"?"home":null,scroll);
+ else if(h==="blog")showPage("blog",null,scroll);
+ else showPage("home",null,false)}
 addEventListener("hashchange",()=>fromHash(true));
+
+// ── Home ──
+function drawHome(){const ranked=[...M].sort((a,b)=>rk2(b)-rk2(a)),loc=ranked.filter(m=>m.w==="local");
+ const best=ranked[0],bl=loc[0],small=loc.filter(m=>m.gb!=null&&m.gb<=8)[0],fr=[...M].filter(m=>m.s[1]!=null&&m.w==="local").sort((a,b)=>b.s[1]-a.s[1])[0];
+ const pick=(lab,m,val,sub,c)=>m?`<a class="bench pick" href="#m/${slug(m.n)}" style="--c:${c}"><span class="eyebrow">${lab}</span><b>${m.n}</b><span class="pv"><em>${nf(val)}</em> ${sub}</span><span class="note">${m.w} · ${DEV(m.n)}${m.gb?` · ${m.gb} GB`:""}</span></a>`:"";
+ document.getElementById("picks").innerHTML=pick("Best overall",best,shownScore(best),scoreNote(best)?`composite, ${scoreNote(best)}`:"composite","var(--cloud)")
+  +pick("Best you can run at home",bl,shownScore(bl),scoreNote(bl)?`composite, ${scoreNote(bl)}`:"composite","var(--local)")
+  +pick("Best small model (≤ 8 GB)",small,shownScore(small),scoreNote(small)?`composite, ${scoreNote(small)}`:"composite","var(--dt)")
+  +pick("Best local model in French",fr,fr.s[1],"French exam","var(--dk)");
+ document.getElementById("hometop").innerHTML=lbTable(ranked.slice(0,10),{compact:true});wireLb("hometop");
+ document.getElementById("homeposts").innerHTML=[...ART].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3).map(a=>`<a class="hpost" href="#a/${a.id}"><span class="chip verdict" style="--c:${vcol(a.v)}">${a.v}</span><span><b>${a.en.t.split(":")[0]}</b><small>${artDate(a.date)} · ${a.en.t.split(":").slice(1).join(":").trim()}</small></span></a>`).join("")+`<a class="more" href="#blog">All articles →</a>`;
+ const ec=(typeof ECOS!=="undefined"?ECOS.d:[]),done=ec.reduce((s,r)=>s+r[1]+r[2],0),tot=ec.reduce((s,r)=>s+2*(r[6]||150),0);
+ document.getElementById("homenext").innerHTML=[["Text tests",`${NEXT.length} model${NEXT.length>1?"s":""} in the queue`,"var(--dk)"],["Simulated consultations",tot?`${Math.round(100*done/tot)}% of cloud consultations done`:"running","var(--dx)"],["Images, ECG and sound","planned after the current runs","var(--muted)"]]
+  .map(([h,s,c])=>`<a class="bench nstrip" href="#next" style="--c:${c}"><b>${h}</b><span class="note">${s}</span></a>`).join("")}
+
+// ── Leaderboard (one table) ──
+const LB={year:"all",where:"all",mem:"all",sort:"comp",open:null};
+const LBC=[["comp","Composite",m=>shownScore(m)],["knowledge","Knowledge",m=>m.dom.knowledge],["tasks","Clinical tasks",m=>m.dom.tasks],["safety","Safety & bias",m=>m.dom.safety],["consultation","Consultation",m=>m.dom.consultation],["en","MedQA (EN)",m=>m.s[0]],["fr","French exam",m=>m.s[1]]];
+function lbRows(){return M.filter(m=>(LB.year==="all"||yr(m)===LB.year)&&(LB.where==="all"||m.w===LB.where)&&(LB.mem==="all"||(m.gb!=null&&m.gb<=+LB.mem)))
+ .sort((a,b)=>{if(LB.sort==="comp")return rk2(b)-rk2(a);const f=LBC.find(c=>c[0]===LB.sort)[2],x=f(a),y=f(b);if(x==null&&y==null)return rk2(b)-rk2(a);if(x==null)return 1;if(y==null)return -1;return y-x})}
+function lbTable(rows,o={}){const cols=o.compact?LBC.slice(0,5):LBC;
+ return `<div class="scroll"><table class="lb${o.compact?" compact":""}"><thead><tr><th>#</th><th class="ml">Model</th>${cols.map(([k,l])=>`<th${o.compact?"":` data-s="${k}" tabindex="0" aria-sort="${LB.sort===k?"descending":"none"}"`}>${l}${!o.compact&&LB.sort===k?" ↓":""}</th>`).join("")}${o.compact?"":"<th>Memory</th>"}</tr></thead><tbody>`
+ +rows.map((m,i)=>{const id=slug(m.n),open=!o.compact&&LB.open===id;
+  return `<tr class="lr${open?" open":""}" data-m="${id}" tabindex="0"><td class="rk">${i+1}</td><td class="ml"><i class="dotw" style="background:${col(m.w)}"></i><a href="#m/${id}">${m.n}</a><small>${m.w} · ${yr(m)}${m.p&&m.p!=="undisclosed"?" · "+m.p:""}</small></td>`
+   +cols.map(([k,,f],j)=>{const v=f(m);return `<td class="${j===0?"cv":""}${LB.sort===k&&!o.compact?" on":""}">${v==null?'<span class="na">·</span>':nf(v)}${j===0&&scoreNote(m)?`<small>${scoreNote(m)}</small>`:""}</td>`}).join("")
+   +(o.compact?"":`<td>${m.gb!=null?m.gb+" GB":'<span class="na">cloud</span>'}</td>`)+`</tr>`
+   +(open?`<tr class="ld"><td></td><td colspan="${cols.length+2}">${lbDetail(m)}</td></tr>`:"")}).join("")+`</tbody></table></div>`}
+function lbDetail(m){const a=ART.find(x=>x.models.includes(m.n)),bs=[0,1,4,5,3,6,9,7,8,10];
+ return `<div class="ldet"><div class="lbars">${bs.map(j=>`<div class="lbar"><span>${B[j]}</span><div class="track"><div class="fill" style="width:${m.s[j]??0}%;background:${col(m.w)}"></div></div><em>${m.s[j]==null?"·":nf(m.s[j])}</em></div>`).join("")}</div>
+  <div class="lact">${m.ci?`<span class="note">MedQA 95% CI ${nf(m.ci[0])}–${nf(m.ci[1])}</span>`:""}<a class="cta2" href="#m/${slug(m.n)}">Model page →</a>${a?`<a class="cta2" href="#a/${a.id}">Article: ${a.en.t.split(":")[0]} →</a>`:""}</div></div>`}
+function wireLb(id){const box=document.getElementById(id);
+ box.querySelectorAll("th[data-s]").forEach(th=>{const go=()=>{LB.sort=th.dataset.s;drawLb()};th.onclick=go;th.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
+ if(id!=="lb")return;
+ box.querySelectorAll("tr.lr").forEach(tr=>{const go=e=>{if(e.target.closest("a"))return;LB.open=LB.open===tr.dataset.m?null:tr.dataset.m;drawLb()};tr.onclick=go;tr.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();go(e)}}})}
+function drawLb(){const f=document.getElementById("lbf");
+ const grp=(k,opts)=>`<div class="sortbar" role="group">${opts.map(([v,l])=>`<button type="button" data-f="${k}" data-v="${v}" aria-pressed="${LB[k]===v}">${l}</button>`).join("")}</div>`;
+ f.innerHTML=grp("year",[["all","All years"],["2026","2026"],["2025","2025"],["2024","2024"]])+grp("where",[["all","Local and cloud"],["local","Local"],["cloud","Cloud"]])+grp("mem",[["all","Any memory"],["16","Fits 16 GB"],["8","Fits 8 GB"]]);
+ f.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{LB[b.dataset.f]=b.dataset.v;if(b.dataset.f==="year"){GF=b.dataset.v;drawHeat()}drawLb()});
+ const rows=lbRows();document.getElementById("lb").innerHTML=rows.length?lbTable(rows):`<p class="note">No model matches these filters.</p>`;wireLb("lb");
+ document.getElementById("lbn").textContent=`${rows.length} model${rows.length>1?"s":""}. Click a column to sort, a row to open it. "3 domains": consultations not graded yet; "exams only": MedHELM still running.`}
+
+// ── Models, by release year ──
+function drawModels(){const by={};M.forEach(m=>{(by[yr(m)||"?"]??=[]).push(m)});
+ document.getElementById("byyear").innerHTML=Object.keys(by).sort().reverse().map(y=>`<h3 class="sub3">${y} <small>${by[y].length} models</small></h3><div class="ycards">${by[y].sort((a,b)=>rk2(b)-rk2(a)).map(m=>`<a class="ycard" href="#m/${slug(m.n)}" style="--c:${col(m.w)}"><b>${m.n}</b><span>${DEV(m.n)} · ${m.w}${m.gb?` · ${m.gb} GB`:""}</span><em>${nf(shownScore(m))}<small>${scoreNote(m)||"composite"}</small></em></a>`).join("")}</div>`).join("")}
+Object.assign(T.en,{t_comp:"Leaderboard · provisional ranking",n_comp:"One table for every model, local and cloud. The composite is the mean of four domains; until its consultations are graded, a model shows the mean of its other three domains and ranks after the full composites."});
+
 
 // social links: fill the URLs (empty = hidden)
 const SOCIAL=[["GitHub","https://github.com/jebibault"],["LinkedIn","https://www.linkedin.com/in/jebibault"],["X / Twitter","https://x.com/jebibault"],["Instagram","https://www.instagram.com/jebibault"],["TikTok","https://www.tiktok.com/@jebibault"],["Homepage",""]];
@@ -1281,7 +1366,7 @@ function render(){
    <p>${w}</p><div class="strip">${strip(COL[n],dl+200)}</div>
    <details><summary>${L==="en"?"How it is scored":"Comment c'est noté"}</summary><p>${h}</p><p>${sc}</p></details><a class="bmore" href="#b/${BINFO.find(b=>b.key===n).id}">${DT[L].see}</a></div>`}).join("");
  document.getElementById("bextra").innerHTML=`${DT[L].also} ${BINFO.filter(b=>b.j==null).map(b=>blink(b.id,b.n)).join(" · ")}`;
- drawComp(); drawGen(); drawBlog(); drawMM(); drawNut(); drawNext(); drawExplorer(); drawCI(); drawGM(); drawDon(); drawTabs(); fromHash(false); drawSocial();
+ drawComp(); drawGen(); drawBlog(); drawMM(); drawHome(); drawLb(); drawModels(); drawNut(); drawNext(); drawExplorer(); drawCI(); drawGM(); drawDon(); drawTabs(); fromHash(false); drawSocial();
  const minis=(id,arr,cols)=>document.getElementById(id).innerHTML=arr.map(([b,txt],i)=>`<div class="mini" style="--c:${cols[i%cols.length]}"><b>${b}</b><p>${txt}</p></div>`).join("");
  minis("estim",t.est,["var(--dk)","var(--dt)","var(--local)","var(--cloud)"]);
  minis("meth",t.meth,["var(--local)","var(--cloud)","var(--dk)","var(--ds)"]);
@@ -1502,8 +1587,8 @@ function modelPage(m){const t=T[L],d=DT[L],e=L==="en",i=MINFO[m.n]||{},dev=DEV(m
 const dlink=(dev,txt)=>`<a class="mlink" href="#d/${slug(dev)}">${txt??dev}</a>`;
 const DEVS=()=>[...new Set(M.map(m=>DEV(m.n)).filter(Boolean))].sort();
 const rkey=x=>x.comp??(x.comp3!=null?x.comp3-1000:x.kq-2000);
-function devPage(dev){const t=T[L],d=DT[L],e=L==="en",ms=M.filter(m=>DEV(m.n)===dev).sort((a,b)=>rkey(b)-rkey(a));
- const all=[...M].sort((a,b)=>rkey(b)-rkey(a)),rk=m=>all.indexOf(m)+1;
+function devPage(dev){const t=T[L],d=DT[L],e=L==="en",ms=M.filter(m=>DEV(m.n)===dev).sort((a,b)=>rk2(b)-rk2(a));
+ const all=[...M].sort((a,b)=>rk2(b)-rk2(a)),rk=m=>all.indexOf(m)+1;
  const next=[...NEXT.map(x=>x[0]),...NEXTC.map(x=>x[0]).filter(x=>typeof x==="string")].filter(n=>DEV(n)===dev&&!M.some(m=>m.n===n));
  const sc=m=>m.comp??m.comp3??m.kq;
  // summary
@@ -1531,7 +1616,7 @@ function devPage(dev){const t=T[L],d=DT[L],e=L==="en",ms=M.filter(m=>DEV(m.n)===
 // side-by-side table + domain cards (developer pages; model pages' « compare », 04/12 user: « compare it to a few
 // other models of our choice »). Bold: best of the models shown. self: the model whose page this is.
 const CPAL=["#16a37f","#5b6ef0","#e0892a","#d6467f","#2f9bd6","#8a9a1f","#a05cd6","#c0582a","#4fb3a9","#7b8494"];
-function cmpHTML(ms,self,removable){const t=T[L],d=DT[L],e=L==="en",all=[...M].sort((a,b)=>rkey(b)-rkey(a)),rk=m=>all.indexOf(m)+1,sc=m=>m.comp??m.comp3??m.kq;
+function cmpHTML(ms,self,removable){const t=T[L],d=DT[L],e=L==="en",all=[...M].sort((a,b)=>rk2(b)-rk2(a)),rk=m=>all.indexOf(m)+1,sc=m=>m.comp??m.comp3??m.kq;
  const K=new Map(ms.map((m,i)=>[m,CPAL[i%CPAL.length]]));
  const key=`<div class="cmpk">${ms.map(m=>`<span class="${m===self?"self":""}" style="--k:${K.get(m)}"><i></i>${mlink(m)}<small>${m.comp==null&&m.comp3==null?"–":"#"+rk(m)}</small>${removable&&m!==self?`<button type="button" data-rm="${slug(m.n)}" aria-label="${e?"Remove":"Retirer"} ${m.n}">×</button>`:""}</span>`).join("")}</div>`;
  const grp=(title,sub,f)=>{const vs=ms.map(f),best=Math.max(...vs.filter(v=>v!=null));
@@ -1543,10 +1628,10 @@ function cmpHTML(ms,self,removable){const t=T[L],d=DT[L],e=L==="en",all=[...M].s
  return key+h+`</div><p class="note">${e?"Composite: models still missing a domain use the domains measured so far; · = not measured yet. Bold: best of the models shown.":"Score composite : les modèles à qui il manque un domaine utilisent les domaines déjà mesurés ; · = pas encore mesuré. En gras : le meilleur des modèles affichés."}</p>`}
 // model page comparison: #m/<slug>/vs/<slug>,<slug>; default: its paired models and its neighbours in the ranking
 const CMPMAX=4;
-function cmpDefault(m){const all=[...M].sort((a,b)=>rkey(b)-rkey(a)),i=all.indexOf(m);
+function cmpDefault(m){const all=[...M].sort((a,b)=>rk2(b)-rk2(a)),i=all.indexOf(m);
  const p=PAIRS.filter(x=>typeof x[0]==="string"&&typeof x[1]==="string"&&(x[0]===m.n||x[1]===m.n)).map(x=>M.find(y=>y.n===(x[0]===m.n?x[1]:x[0])));
  return [...new Set([...p,all[i-1],all[i+1]].filter(x=>x&&x!==m))].slice(0,3)}
-function cmpSection(m,sel){const e=L==="en",all=[...M].sort((a,b)=>rkey(b)-rkey(a)),shown=[m,...sel],full=sel.length>=CMPMAX;
+function cmpSection(m,sel){const e=L==="en",all=[...M].sort((a,b)=>rk2(b)-rk2(a)),shown=[m,...sel],full=sel.length>=CMPMAX;
  const add=`<select class="cmpadd" aria-label="${e?"Add a model":"Ajouter un modèle"}"${full?" disabled":""}><option value="">${full?(e?`${CMPMAX} models at most: remove one to add another`:`${CMPMAX} modèles au plus : retirez-en un pour en ajouter`):(e?"+ Add a model…":"+ Ajouter un modèle…")}</option>${all.filter(x=>x!==m&&!sel.includes(x)).map(x=>`<option value="${slug(x.n)}">${x.n}</option>`).join("")}</select>`;
  return `<section id="cmp"><h2>${e?"Compare with other models":"Comparer avec d'autres modèles"}</h2><p class="note">${e?`Add up to ${CMPMAX} models; × removes one. The link of this page keeps your choice.`:`Ajoutez jusqu'à ${CMPMAX} modèles ; × en retire un. Le lien de cette page garde votre choix.`}</p>
   <div>${add}</div><div id="cmpb">${cmpHTML(shown,m,true)}</div></section>`}
